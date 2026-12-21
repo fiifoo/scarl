@@ -1,20 +1,19 @@
 import React from 'react'
-import { Button, MenuItem, SplitButton } from 'react-bootstrap'
+import { Button, MenuItem, SplitButton } from 'ui-kit'
 import { getItemActions } from '../../game/inventory'
 
-const ActionButton = ({action, id}) => (
+const ActionButton = ({action}) => (
     action.subs.isEmpty() ? (
         <Button
-            bsSize="xsmall"
-            bsStyle={action.active ? 'primary' : undefined}
+            size="xs"
+            variant={action.active ? 'primary' : 'default'}
             onClick={action.execute}>
             {action.label}
         </Button>
     ) : (
         <SplitButton
-            id={id}
-            bsSize="xsmall"
-            bsStyle={action.active ? 'primary' : undefined}
+            size="xs"
+            variant={action.active ? 'primary' : 'default'}
             dropup
             title={action.label}
             onClick={action.execute}>
@@ -34,7 +33,7 @@ const Item = ({equipments, item, kind, selected, tab, select, actions}) => (
         onClick={select}>
         {getItemActions(actions, equipments, tab)(item).map((action, index) => (
             <td key={index}>
-                <ActionButton action={action} id={`action-${item.id}-${index}`} />
+                <ActionButton action={action} />
             </td>
         ))}
         <td className="full-width">{kind.name}</td>

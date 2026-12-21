@@ -1,5 +1,5 @@
 import React from 'react'
-import { Tab, Tabs } from 'react-bootstrap'
+import { Tab, Tabs } from 'ui-kit'
 import * as tabs from '../../const/summaryTabs'
 import CombatPowerSummary from './CombatPowerSummary.jsx'
 import EquipmentCombatPowerSummary from './EquipmentCombatPowerSummary.jsx'
@@ -12,7 +12,7 @@ const Summary = ({creature, summary, tab, changeTab, selectCreature}) => {
 
     return (
         <div className="left-content">
-            <Tabs id="summary-tabs" activeKey={tab} onSelect={changeTab}>
+            <Tabs activeKey={tab} onSelect={changeTab}>
                 <Tab eventKey={tabs.TEMPLATES} title="Templates">
                     <TemplateSummary templates={summary.templates} />
                 </Tab>

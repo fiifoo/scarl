@@ -1,5 +1,4 @@
 import React from 'react'
-import { Col, Row } from 'react-bootstrap'
 
 const CreatureSummary = ({combatPower, creature}) => (
     <div>
@@ -76,14 +75,14 @@ const AverageSummary = ({combatPower, creature, selectCreature}) => (
 )
 
 const CombatPowerSummary = ({combatPower, creature, selectCreature}) => (
-    <Row>
-        <Col md={6}>
+    <div className="row">
+        <div className="col-md-6">
             <AverageSummary combatPower={combatPower} creature={creature} selectCreature={selectCreature} />
-        </Col>
-        <Col md={6}>
+        </div>
+        <div className="col-md-6">
             {creature ? <CreatureSummary combatPower={combatPower} creature={creature} /> : null}
-        </Col>
-    </Row>
+        </div>
+    </div>
 )
 
 export default CombatPowerSummary

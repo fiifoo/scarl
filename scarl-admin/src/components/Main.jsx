@@ -1,5 +1,4 @@
 import React from 'react'
-import { Col, Row } from 'react-bootstrap'
 import {SortableContainer, SortableElement} from 'react-sortable-hoc'
 import ItemAddContainer from './ItemAddContainer'
 import ItemFormContainer from './ItemFormContainer'
@@ -175,10 +174,10 @@ const Selects = ({model}) => (
         </FormRow>
         { model && (
             <FormRow label="Select item">
-                <Row>
-                    <Col sm={6}><ItemSelectContainer /></Col>
-                    <Col sm={6}><ItemAddContainer /></Col>
-                </Row>
+                <div className="row">
+                    <div className="col-sm-6"><ItemSelectContainer /></div>
+                    <div className="col-sm-6"><ItemAddContainer /></div>
+                </div>
             </FormRow>
         )}
     </div>
@@ -186,19 +185,19 @@ const Selects = ({model}) => (
 
 const Main = ({model, tab, sortTabSets, ...props}) => {
     return (
-        <Row>
-            <Col sm={3}>
+        <div className="row">
+            <div className="col-sm-3">
                 <TabSets
                     distance={10}
                     onSortEnd={sortTabSets}
 
                     activeTab={tab}
                     {...props} />
-            </Col>
-            <Col sm={9}>
+            </div>
+            <div className="col-sm-9">
                 <Content key={tab} model={model} />
-            </Col>
-        </Row>
+            </div>
+        </div>
     )
 }
 

@@ -1,6 +1,6 @@
 import { Map, Range } from 'immutable'
 import React from 'react'
-import { Button } from 'react-bootstrap'
+import { Button } from 'ui-kit'
 import { slots } from '../../game/equipment'
 
 const Empty = () => <i>Empty</i>
@@ -60,7 +60,7 @@ const Equipped = ({equipmentSet, equipments, inventory, kinds, selected, recycle
                 <td>
                     {item && recycleItem && (
                         <Button
-                            bsSize="xsmall"
+                            size="xs"
                             onClick={() => recycleItem(item)}>
                             Recycle
                         </Button>

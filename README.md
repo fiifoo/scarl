@@ -12,6 +12,8 @@ Scala.js and runs in a Web Worker. Saves are kept in the browser (IndexedDB). No
 | `scarl-tools/` | JVM-only. Generates `scarl-admin/public/models.json` (needs runtime reflection). |
 | `scarl-ui/` | Game UI (React). |
 | `scarl-admin/` | Data editor (React). |
+| `ui-kit/` | Base styles and widgets (buttons, navs, tabs, dialog) shared by both frontends. |
+| `tools/` | Vite helpers shared by both frontends. |
 | `data/` | Game data: `data.json`, `simulations.json`. |
 
 ## Requirements

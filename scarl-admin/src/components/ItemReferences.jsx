@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from 'react-bootstrap'
+import { Modal } from 'ui-kit'
 
 const NoReferences = () => <i className="text-muted">No references</i>
 
@@ -22,17 +22,12 @@ const ItemReferences = ({references, hideItemReferences, showReferenceItem}) => 
     )
 
     return  (
-        <Modal show={!!references} onHide={hideItemReferences} bsSize="large" animation={false}>
-            <Modal.Header closeButton>
-                <Modal.Title>{title}</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                {references && !references.references.isEmpty() ? (
-                    references.references.map(renderReference).toArray()
-                ) : (
-                    <NoReferences />
-                )}
-            </Modal.Body>
+        <Modal show={!!references} onHide={hideItemReferences} size="lg" title={title}>
+            {references && !references.references.isEmpty() ? (
+                references.references.map(renderReference).toArray()
+            ) : (
+                <NoReferences />
+            )}
         </Modal>
     )
 }

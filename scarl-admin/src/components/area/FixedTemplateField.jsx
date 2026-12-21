@@ -1,5 +1,5 @@
 import React from 'react'
-import { Nav, NavItem } from 'react-bootstrap'
+import { Nav, NavItem } from 'ui-kit'
 import FilteredFormField from '../field/FilteredFormField.jsx'
 import FormRow from '../form/FormRow.jsx'
 import AreaEditorContainer from './AreaEditorContainer'
@@ -19,7 +19,7 @@ const FixedTemplateField = ({
     return (
         <div>
             <FormRow label={null}>
-                <Nav bsStyle="pills" activeKey={tab} onSelect={changeTab} style={{marginTop: '1em', marginBottom: '1em'}}>
+                <Nav activeKey={tab} onSelect={changeTab} style={{marginTop: '1em', marginBottom: '1em'}}>
                     <NavItem eventKey={TAB_FORM}>
                         Values
                     </NavItem>

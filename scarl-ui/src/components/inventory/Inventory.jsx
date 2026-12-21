@@ -1,5 +1,5 @@
 import React from 'react'
-import { Nav, NavItem } from 'react-bootstrap'
+import { Nav, NavItem } from 'ui-kit'
 import { getItemActionsFlat, getTabItems, tabs } from '../../game/inventory'
 import Equipped from './Equipped.jsx'
 import ItemDetails from './ItemDetails.jsx'
@@ -94,7 +94,7 @@ const Inventory = ({
     return (
         <div className="inventory">
 
-            <Nav bsStyle="pills" activeKey={ui.tab} onSelect={setTab}>
+            <Nav activeKey={ui.tab} onSelect={setTab}>
                 {tabs.map((tab, index) => (
                     <NavItem key={index} eventKey={index}>
                         {tab.label}

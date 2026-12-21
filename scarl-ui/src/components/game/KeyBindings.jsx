@@ -1,6 +1,6 @@
 import { Map } from 'immutable'
 import React from 'react'
-import { Tab, Tabs } from 'react-bootstrap'
+import { Tab, Tabs } from 'ui-kit'
 import * as modes from '../../game/modes'
 import * as keycodes from '../../keyboard/keycodes'
 import bindings from '../../keyboard/bindings'
@@ -39,7 +39,7 @@ const KeyBindings = () =>  {
     )
 
     return (
-        <Tabs id="key-bindings-tabs" bsStyle="pills">
+        <Tabs variant="pills">
             {Map(modes)
                 .filterNot(mode => bindings[mode].isEmpty())
                 .map(renderMode)

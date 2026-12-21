@@ -1,6 +1,5 @@
 import React from 'react'
-import { Button } from 'react-bootstrap'
-import { Nav, NavItem } from 'react-bootstrap'
+import { Button, Nav, NavItem } from 'ui-kit'
 import { getTabRecipes, hasCraftingResources, tabs } from '../../game/crafting'
 import Equipped from '../inventory/Equipped.jsx'
 import ItemDetails from '../inventory/ItemDetails.jsx'
@@ -35,7 +34,7 @@ const Recipes = ({inventory, kinds, player, recipes, ui, craftItem, setRow}) => 
                 onClick={select}>
                 <td>
                     <Button
-                        bsSize="xsmall"
+                        size="xs"
                         onClick={() => craftItem(recipe.id)}
                         disabled={disabled}>
                         Craft
@@ -147,7 +146,7 @@ const RecycledItems = ({kinds, player, cancelRecycleItem}) => {
                 <td className="full-width">{kind.name}</td>
                 <td>
                     <Button
-                        bsSize="xsmall"
+                        size="xs"
                         onClick={() => cancelRecycleItem(item)}
                         disabled={! hasResources(kind)}>
                         Cancel
@@ -173,7 +172,7 @@ const Crafting = props => {
         <div>
             <div className="clearfix">
                 <div className="pull-left">
-                    <Nav bsStyle="pills" activeKey={ui.tab} onSelect={setTab}>
+                    <Nav activeKey={ui.tab} onSelect={setTab}>
                         {tabs.map((tab, index) => (
                             <NavItem key={index} eventKey={index}>
                                 {tab.label}

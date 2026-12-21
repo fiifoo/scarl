@@ -46,7 +46,10 @@ export const sharedConfig = {
     resolve: {
         alias: {
             'scarl-engine': engine,
+            'ui-kit': path.join(root, 'ui-kit'),
         },
+        // ui-kit lives outside the apps: resolve its react imports from the app, so there is one React.
+        dedupe: ['react', 'react-dom'],
     },
     worker: {
         format: 'es',
