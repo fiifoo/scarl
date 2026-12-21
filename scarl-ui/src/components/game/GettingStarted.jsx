@@ -33,6 +33,23 @@ const GettingStarted = () => (
             </tbody>
         </table>
 
+        <h4>Inventory and quick slots</h4>
+        <ul>
+            <li>
+                <Key>I</Key> opens the inventory. <Key>←</Key> <Key>→</Key> switch tabs, <Key>↑</Key> <Key>↓</Key> pick
+                an item, <Key>Enter</Key> uses or equips it, <Key>Ctrl</Key> lists every action (drop, recycle).
+            </li>
+            <li>
+                On a usable item, press a number <Key>1</Key>&ndash;<Key>0</Key> to put it in that quick slot. On the
+                map, press the number to use it.
+            </li>
+            <li>
+                <b>Put your medkit in a quick slot right away and use it whenever you are hurt.</b> It is not used
+                up: each use heals 30 for 30 energy and 30 materials. Energy regenerates, materials come from
+                recycling. You will not survive without it.
+            </li>
+        </ul>
+
         <h4>The assault</h4>
         <ol>
             <li>Walk next to the Scippe liaison <b>f</b> and talk (<Key>T</Key>) for a briefing.</li>
