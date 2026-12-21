@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity._
 import io.github.fiifoo.scarl.core.kind.ItemKindId
 import io.github.fiifoo.scarl.core.test_assets.{TestActiveStatus, TestCreatureFactory, TestItemFactory}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class RemovableEntityMutationSpec extends FlatSpec with Matchers {
+class RemovableEntityMutationSpec extends AnyFlatSpec with Matchers {
 
   "RemovableEntityMutation" should "schedule entity removal" in {
     val initial = TestCreatureFactory.generate(State(), 2)

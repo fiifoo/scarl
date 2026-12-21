@@ -1,5 +1,5 @@
 import { isCommunicationEvent } from '../game/utils'
-import WebSocket from '../utils/WebSocket'
+import EngineConnection from '../utils/EngineConnection'
 import * as types from './actionTypes'
 import { debugReceiveMessage } from './debugActions'
 
@@ -71,7 +71,7 @@ export const openConnection = () => (dispatch, getState) => {
         type: types.CONNECTION_CLOSED,
     })
 
-    connection = WebSocket('localhost:9000/ws', {
+    connection = EngineConnection({
         onOpen,
         onMessage,
         onClose,

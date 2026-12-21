@@ -5,10 +5,12 @@ import io.github.fiifoo.scarl.area.template.Template
 import io.github.fiifoo.scarl.area.theme.ThemeId
 import io.github.fiifoo.scarl.world.WorldAssets
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class BurrowFeatureSpec extends FlatSpec with Matchers {
+class BurrowFeatureSpec extends AnyFlatSpec with Matchers {
 
   private val assets = WorldAssets()
   private val theme = ThemeId("")

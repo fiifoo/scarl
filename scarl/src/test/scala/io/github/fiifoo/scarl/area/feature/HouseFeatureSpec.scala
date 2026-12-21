@@ -7,10 +7,12 @@ import io.github.fiifoo.scarl.area.theme.ThemeId
 import io.github.fiifoo.scarl.core.kind.{ItemKindId, WallKindId}
 import io.github.fiifoo.scarl.world.WorldAssets
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class HouseFeatureSpec extends FlatSpec with Matchers {
+class HouseFeatureSpec extends AnyFlatSpec with Matchers {
 
   private val assets = WorldAssets()
   private val theme = ThemeId("")

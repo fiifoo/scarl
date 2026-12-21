@@ -3,10 +3,12 @@ package io.github.fiifoo.scarl.area.template
 import io.github.fiifoo.scarl.area.shape.Rectangle
 import io.github.fiifoo.scarl.core.geometry.Location
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class CalculateRouteSpec extends FlatSpec with Matchers {
+class CalculateRouteSpec extends AnyFlatSpec with Matchers {
 
   "CalculateRoute" should "calculate route from one location to another" in {
     val random = new Random(1)

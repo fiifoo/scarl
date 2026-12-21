@@ -1,10 +1,12 @@
 package io.github.fiifoo.scarl.core.geometry
 
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class OctantSpec extends FlatSpec with Matchers {
+class OctantSpec extends AnyFlatSpec with Matchers {
 
   "Octant" should "calculate line octants" in {
     Octant(Location(0, 0), Location(0, 0)) should ===(Octant(0))

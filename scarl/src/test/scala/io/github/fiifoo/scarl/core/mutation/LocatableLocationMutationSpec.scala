@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity.CreatureId
 import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class LocatableLocationMutationSpec extends FlatSpec with Matchers {
+class LocatableLocationMutationSpec extends AnyFlatSpec with Matchers {
 
   "EntityLocationMutation" should "mutate entity" in {
     val location = Location(5, 5)

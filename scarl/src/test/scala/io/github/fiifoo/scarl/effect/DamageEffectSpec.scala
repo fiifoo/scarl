@@ -7,8 +7,10 @@ import io.github.fiifoo.scarl.core.mutation.CreatureDamageMutation
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.effect.combat.{DamageEffect, DeathEffect}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class DamageEffectSpec extends FlatSpec with Matchers {
+class DamageEffectSpec extends AnyFlatSpec with Matchers {
 
   "DamageEffect" should "return damage mutation" in {
     val health = 10

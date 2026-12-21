@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity.{Wall, WallId}
 import io.github.fiifoo.scarl.core.kind.WallKindId
 import io.github.fiifoo.scarl.core.mutation.NewEntityMutation
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class LosSpec extends FlatSpec with Matchers {
+class LosSpec extends AnyFlatSpec with Matchers {
 
   "Los" should "check line of sight from one location to another" in {
     val wall = Wall(WallId(1), WallKindId("wall"), Location(0, 1))

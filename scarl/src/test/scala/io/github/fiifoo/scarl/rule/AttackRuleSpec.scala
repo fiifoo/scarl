@@ -2,10 +2,12 @@ package io.github.fiifoo.scarl.rule
 
 import io.github.fiifoo.scarl.rule.AttackRule.{Attacker, Defender}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class AttackRuleSpec extends FlatSpec with Matchers {
+class AttackRuleSpec extends AnyFlatSpec with Matchers {
 
   "AttackRule" should "score hit with different probabilities" in {
     getHitPercentage(10, 10) should ===(50)

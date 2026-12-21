@@ -4,30 +4,33 @@ import io.github.fiifoo.scarl.core.ai.Brain
 import io.github.fiifoo.scarl.core.mutation.BrainsMutation
 import io.github.fiifoo.scarl.world.SiteId
 
-import scala.concurrent.duration.Duration
-import scala.concurrent.{Await, ExecutionContext, Future}
-
 object CalculateBrains {
 
-  case class Calculation(calculations: Future[Iterable[Brain]], area: SiteId)
+  /**
+    * Brains are calculated from the state snapshot taken when the calculation is created, but evaluated lazily
+    * only when committed. This lets the caller send turn results to the player before spending time on AI.
+    */
+  class Calculation(calculate: () => Iterable[Brain], val area: SiteId) {
+    lazy val calculations: Iterable[Brain] = calculate()
+  }
 
-  def apply(state: RunState)(implicit ec: ExecutionContext): Calculation = {
-    val calculations = state.instance.factions.brains.values map (brain => {
-      val (random, _) = state.instance.rng() // All brains will have same seed and state rng is not updated. Might be problem.
+  def apply(state: RunState): Calculation = {
+    val instance = state.instance
 
-      Future {
-        brain(state.instance, random)
-      }
-    })
+    new Calculation(() => {
+      instance.factions.brains.values map (brain => {
+        val (random, _) = instance.rng() // All brains will have same seed and state rng is not updated. Might be problem.
 
-    Calculation(Future.sequence(calculations), state.game.area)
+        brain(instance, random)
+      })
+    }, state.game.area)
   }
 
   def commit(state: RunState, calculation: Calculation): RunState = {
     if (state.game.area != calculation.area) {
       state
     } else {
-      val result = Await.result(calculation.calculations, Duration.Inf)
+      val result = calculation.calculations
 
       state.copy(
         instance = BrainsMutation((result map (brain => brain.faction -> brain)).toMap)(state.instance)

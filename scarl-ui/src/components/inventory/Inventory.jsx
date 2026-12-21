@@ -57,7 +57,7 @@ const Details = ({action, actions, equipments, inventory, item, kinds, setAction
 
 const Inventory = ({
     equipmentSet, equipments, inventory, kinds, quickItems, ui,
-    setAction, setEquipmentSet, setQuickItem, setRow, setTab, ...actions,
+    setAction, setEquipmentSet, setQuickItem, setRow, setTab, ...actions
 }) => {
     const tab = tabs.get(ui.tab)
     const items = getTabItems(inventory, kinds.items)(tab).toList()

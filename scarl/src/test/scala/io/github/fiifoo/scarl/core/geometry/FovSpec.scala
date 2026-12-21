@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity.{Wall, WallId}
 import io.github.fiifoo.scarl.core.kind.WallKindId
 import io.github.fiifoo.scarl.core.mutation.{IdSeqMutation, NewEntityMutation}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class FovSpec extends FlatSpec with Matchers {
+class FovSpec extends AnyFlatSpec with Matchers {
 
   "Fov" should "calculate field of view" in {
 

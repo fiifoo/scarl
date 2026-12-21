@@ -13,8 +13,10 @@ import io.github.fiifoo.scarl.core.mutation.NewEntityMutation
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.effect.interact.EquipItemEffect
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class EquipItemEffectSpec extends FlatSpec with Matchers {
+class EquipItemEffectSpec extends AnyFlatSpec with Matchers {
 
   def resolve(s: State, effects: List[Effect]): State = EffectResolver(s, effects)._1
 

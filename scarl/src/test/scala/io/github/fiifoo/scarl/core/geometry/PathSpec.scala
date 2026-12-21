@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity.{Wall, WallId}
 import io.github.fiifoo.scarl.core.kind.WallKindId
 import io.github.fiifoo.scarl.core.mutation.NewEntityMutation
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class PathSpec extends FlatSpec with Matchers {
+class PathSpec extends AnyFlatSpec with Matchers {
 
   "Path" should "find path from one location to another" in {
     val New = NewEntityMutation

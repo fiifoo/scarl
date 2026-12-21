@@ -7,8 +7,10 @@ import io.github.fiifoo.scarl.core.mutation.{CreatureDeadMutation, RemovableEnti
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.effect.combat.DeathEffect
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class DeathEffectSpec extends FlatSpec with Matchers {
+class DeathEffectSpec extends AnyFlatSpec with Matchers {
 
   "DeathEffect" should "return creature dead and removable entity mutations" in {
     val s = TestCreatureFactory.generate(State())

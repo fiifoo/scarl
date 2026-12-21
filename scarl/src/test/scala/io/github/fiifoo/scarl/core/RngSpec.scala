@@ -3,8 +3,10 @@ package io.github.fiifoo.scarl.core
 import io.github.fiifoo.scarl.core.math.Rng
 import io.github.fiifoo.scarl.core.math.Rng.{WeightedChoice, WeightedChoices}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class RngSpec extends FlatSpec with Matchers {
+class RngSpec extends AnyFlatSpec with Matchers {
 
   "Rng" should "give seeded random numbers" in {
     val rng = Rng(1)

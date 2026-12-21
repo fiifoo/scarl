@@ -1,25 +1,55 @@
-name := """scarl-app"""
+import org.scalajs.linker.interface.ModuleKind
+import sbtcrossproject.CrossPlugin.autoImport.{CrossType, crossProject}
 
-version := "0.1"
+ThisBuild / version := "0.1"
+ThisBuild / scalaVersion := "2.13.18"
+ThisBuild / scalacOptions := Seq(
+  "-unchecked",
+  "-deprecation",
+  // Newer 2.13 lint that the 2019 code base predates.
+  "-Wconf:msg=Implicit definition should have explicit type:s",
+)
 
-lazy val root = (project in file("."))
-  .enablePlugins(PlayScala)
-  .dependsOn(scarl)
-  .aggregate(scarl)
+val playJsonVersion = "3.0.6"
+val scalatestVersion = "3.2.20"
 
-lazy val scarl = project
+// Game engine. Pure Scala, compiled for the browser (JS) and for the JVM (used only by scarl-tools).
+lazy val scarl = crossProject(JSPlatform, JVMPlatform)
+  .crossType(CrossType.Pure)
+  .in(file("scarl"))
+  .settings(
+    name := "scarl",
+    libraryDependencies += "org.scalatest" %%% "scalatest" % scalatestVersion % Test,
+  )
 
-scalaVersion := "2.13.0"
+// Browser entry point: JSON formats, game loop and the API exported to the frontends.
+lazy val web = project
+  .in(file("scarl-web"))
+  .enablePlugins(ScalaJSPlugin)
+  .dependsOn(scarl.js)
+  .settings(
+    name := "scarl-web",
+    libraryDependencies += "org.playframework" %%% "play-json" % playJsonVersion,
+    libraryDependencies += "org.scalatest" %%% "scalatest" % scalatestVersion % Test,
+    scalaJSLinkerConfig ~= (_.withModuleKind(ModuleKind.ESModule)),
+    Compile / fastLinkJS / scalaJSLinkerOutputDirectory := baseDirectory.value / "target" / "js",
+    Compile / fullLinkJS / scalaJSLinkerOutputDirectory := baseDirectory.value / "target" / "js",
+  )
 
-libraryDependencies += guice
-libraryDependencies += "org.scalatestplus.play" %% "scalatestplus-play" % "4.0.3" % Test
-libraryDependencies += "com.typesafe.play" %% "play-slick" % "4.0.2"
-libraryDependencies += "com.typesafe.play" %% "play-slick-evolutions" % "4.0.2"
-libraryDependencies += "org.postgresql" % "postgresql" % "42.2.6"
+// JVM-only build tools. Generates the admin model description, which relies on runtime reflection.
+lazy val tools = project
+  .in(file("scarl-tools"))
+  .dependsOn(scarl.jvm)
+  .settings(
+    name := "scarl-tools",
+    libraryDependencies += "org.playframework" %% "play-json" % playJsonVersion,
+    libraryDependencies += "org.scala-lang" % "scala-reflect" % scalaVersion.value,
+  )
 
-unmanagedResourceDirectories in Assets += (baseDirectory.value / "scarl-ui" / "dist")
-unmanagedResourceDirectories in Assets += (baseDirectory.value / "scarl-admin" / "dist")
-
-mappings in Universal ++= (baseDirectory.value / "data" * "*").get map (x => x -> ("data/" + x.getName))
-
-scalacOptions := Seq("-unchecked", "-deprecation")
+lazy val root = project
+  .in(file("."))
+  .aggregate(scarl.js, scarl.jvm, web, tools)
+  .settings(
+    name := "scarl-root",
+    publish / skip := true,
+  )

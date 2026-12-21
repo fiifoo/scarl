@@ -6,8 +6,10 @@ import io.github.fiifoo.scarl.core.entity.{Wall, WallId}
 import io.github.fiifoo.scarl.core.kind.WallKindId
 import io.github.fiifoo.scarl.core.mutation.{IdSeqMutation, NewEntityMutation}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class WaypointNetworkSpec extends FlatSpec with Matchers {
+class WaypointNetworkSpec extends AnyFlatSpec with Matchers {
 
   "WaypointNetwork" should "calculate waypoint for simple sector" in {
     val s = getState(Area(2, 2, 2), Set(

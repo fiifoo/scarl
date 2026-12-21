@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.mutation.{RemovableEntityMutation, RemoveEntitiesMutation}
 import io.github.fiifoo.scarl.core.test_assets._
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class RealityBubbleSpec extends FlatSpec with Matchers {
+class RealityBubbleSpec extends AnyFlatSpec with Matchers {
 
   "RealityBubble" should "move a creature" in {
     var s = TestCreatureFactory.generate(State(), 1, TestCreatureFactory.create(behavior = TestMoveTactic))

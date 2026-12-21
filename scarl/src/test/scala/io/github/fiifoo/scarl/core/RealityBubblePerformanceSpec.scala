@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.mutation.LocatableLocationMutation
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestMoveTactic}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class RealityBubblePerformanceSpec extends FlatSpec with Matchers {
+class RealityBubblePerformanceSpec extends AnyFlatSpec with Matchers {
   val count = 10000
   var s = TestCreatureFactory.generate(State(), count, TestCreatureFactory.create(behavior = TestMoveTactic))
 

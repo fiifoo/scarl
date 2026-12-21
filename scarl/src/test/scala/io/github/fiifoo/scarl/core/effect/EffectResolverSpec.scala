@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.entity._
 import io.github.fiifoo.scarl.core.mutation.RemoveEntitiesMutation
 import io.github.fiifoo.scarl.core.test_assets._
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class EffectResolverSpec extends FlatSpec with Matchers {
+class EffectResolverSpec extends AnyFlatSpec with Matchers {
 
   def resolve(s: State, effects: List[Effect]): State = EffectResolver(s, effects)._1
 

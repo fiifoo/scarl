@@ -11,8 +11,10 @@ import io.github.fiifoo.scarl.effect.TickEffect
 import io.github.fiifoo.scarl.effect.combat.DamageEffect
 import io.github.fiifoo.scarl.status.test_assets.BurnStatus
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class BurnStatusSpec extends FlatSpec with Matchers {
+class BurnStatusSpec extends AnyFlatSpec with Matchers {
 
   "BurnStatus" should "burn burning creature" in {
     val creature = TestCreatureFactory.create(CreatureId(1))

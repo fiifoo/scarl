@@ -6,8 +6,10 @@ import io.github.fiifoo.scarl.core.mutation.RemoveEntitiesMutation
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class SleepActionSpec extends FlatSpec with Matchers {
+class SleepActionSpec extends AnyFlatSpec with Matchers {
 
   "SleepAction" should "generate sleep status" in {
     var s = TestCreatureFactory.generate(State(), 1, TestCreatureFactory.create(behavior = TestSleepTactic))

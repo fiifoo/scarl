@@ -3,8 +3,10 @@ package io.github.fiifoo.scarl.core
 import io.github.fiifoo.scarl.core.entity.{Actor, ActorId, ActorQueue, CreatureId}
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class ActorQueueSpec extends FlatSpec with Matchers {
+class ActorQueueSpec extends AnyFlatSpec with Matchers {
 
   class QueueHelper() {
     var queue = ActorQueue()

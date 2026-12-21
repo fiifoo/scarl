@@ -4,8 +4,10 @@ import io.github.fiifoo.scarl.core.State
 import io.github.fiifoo.scarl.core.entity.{CreatureId, ItemId}
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestItemFactory}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class ItemContainerMutationSpec extends FlatSpec with Matchers {
+class ItemContainerMutationSpec extends AnyFlatSpec with Matchers {
 
   "ItemContainerMutation" should "mutate item" in {
     val container = CreatureId(5)

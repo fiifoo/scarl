@@ -3,10 +3,12 @@ package io.github.fiifoo.scarl.area.shape
 import io.github.fiifoo.scarl.area.shape.Shape.Result
 import io.github.fiifoo.scarl.core.geometry.Location
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class RectangleSpec extends FlatSpec with Matchers {
+class RectangleSpec extends AnyFlatSpec with Matchers {
 
   "Rectangle" should "calculate rectangles" in {
     val v1 = Rectangle(1, 1, 0)

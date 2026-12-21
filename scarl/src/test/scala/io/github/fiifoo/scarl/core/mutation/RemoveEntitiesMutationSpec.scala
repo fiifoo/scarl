@@ -9,8 +9,10 @@ import io.github.fiifoo.scarl.core.item.Equipment._
 import io.github.fiifoo.scarl.core.kind.ItemKindId
 import io.github.fiifoo.scarl.core.test_assets.{TestActiveStatus, TestCreatureFactory, TestTriggerStatus}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class RemoveEntitiesMutationSpec extends FlatSpec with Matchers {
+class RemoveEntitiesMutationSpec extends AnyFlatSpec with Matchers {
 
   "RemoveEntitiesMutation" should "remove entities" in {
     val initial = TestCreatureFactory.generate(

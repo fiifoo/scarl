@@ -46,7 +46,7 @@ object Rng {
   def nextChoice[T](random: Random, choices: Iterable[T]): T = {
     val n = random.nextInt(choices.size)
 
-    choices.iterator.drop(n).next
+    choices.iterator.drop(n).next()
   }
 
   def nextChoices[T](random: Random, choices: Set[T], count: Int): Set[T] = {

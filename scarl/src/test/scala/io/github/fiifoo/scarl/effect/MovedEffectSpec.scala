@@ -8,8 +8,10 @@ import io.github.fiifoo.scarl.core.mutation.{CreatureTrailMutation, LocatableLoc
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestDamageEffect, TestTriggerStatus}
 import io.github.fiifoo.scarl.effect.movement.MovedEffect
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class MovedEffectSpec extends FlatSpec with Matchers {
+class MovedEffectSpec extends AnyFlatSpec with Matchers {
 
   "MovedEffect" should "return location mutation" in {
     val s = TestCreatureFactory.generate(State(), 1, TestCreatureFactory.create())

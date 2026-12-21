@@ -3,8 +3,10 @@ package io.github.fiifoo.scarl.core.geometry
 import io.github.fiifoo.scarl.core.State
 import io.github.fiifoo.scarl.core.geometry.WaypointNetwork.Waypoint
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class WaypointPathSpec extends FlatSpec with Matchers {
+class WaypointPathSpec extends AnyFlatSpec with Matchers {
 
   "WaypointPath" should "find shortest path from one waypoint to another" in {
     val s = State(cache = State.Cache(

@@ -9,8 +9,10 @@ import io.github.fiifoo.scarl.core.entity.CreatureId
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.effect.creature.GainExperienceEffect
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class GainExperienceSpec extends FlatSpec with Matchers {
+class GainExperienceSpec extends AnyFlatSpec with Matchers {
 
   def resolve(s: State, effects: List[Effect]): State = EffectResolver(s, effects)._1
 

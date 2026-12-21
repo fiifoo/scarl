@@ -12,17 +12,15 @@ import io.github.fiifoo.scarl.game.player.PlayerAutomation
 import io.github.fiifoo.scarl.game.{CalculateBrains, RunGame, RunState, WorldAction => WorldActionInstance}
 import io.github.fiifoo.scarl.power.ScanPower
 
-import scala.concurrent.ExecutionContext
-
 sealed trait InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage])
+  def apply(state: RunState): (RunState, Option[InMessage])
 }
 
 case class AutoMove(direction: Option[Int] = None,
                     destination: Option[Location] = None,
                     explore: Option[Location] = None
                    ) extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     PlayerAutomation.apply(state, this.direction, this.destination, this.explore) map (x => {
       val (destination, explore, action) = x
       val (result, _) = GameAction(action)(state)
@@ -39,7 +37,7 @@ case class AutoMove(direction: Option[Int] = None,
 }
 
 case object DebugFovQuery extends InMessage with DebugMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     val message = DebugFov(state)
 
     (state.addMessage(message), None)
@@ -47,7 +45,7 @@ case object DebugFovQuery extends InMessage with DebugMessage {
 }
 
 case object DebugWaypointQuery extends InMessage with DebugMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     val message = DebugWaypoint(state)
 
     (state.addMessage(message), None)
@@ -55,7 +53,7 @@ case object DebugWaypointQuery extends InMessage with DebugMessage {
 }
 
 case class GameAction(action: Action) extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     if (ActionValidator(state.instance, state.game.player, this.action)) {
       val nextState = this.run(state)
 
@@ -72,7 +70,7 @@ case class GameAction(action: Action) extends InMessage {
     }
   }
 
-  private def run(initial: RunState)(implicit ec: ExecutionContext): RunState = {
+  private def run(initial: RunState): RunState = {
     var state = initial
 
     state = RunGame(state, Some(this.action))
@@ -84,7 +82,7 @@ case class GameAction(action: Action) extends InMessage {
 }
 
 case object SignalMapQuery extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     val message = SignalMap(state)
 
     (state.addMessage(message), None)
@@ -92,7 +90,7 @@ case object SignalMapQuery extends InMessage {
 }
 
 case class SetEquipmentSet(set: Int) extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     if (this.set != state.game.settings.equipmentSet) {
       this.execute(state)
     } else {
@@ -100,7 +98,7 @@ case class SetEquipmentSet(set: Int) extends InMessage {
     }
   }
 
-  private def execute(initial: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  private def execute(initial: RunState): (RunState, Option[InMessage]) = {
     var state = initial
 
     val settings = state.game.settings.changeEquipmentSet(this.set, this.getCurrentWeapons(state))
@@ -133,7 +131,7 @@ case class SetEquipmentSet(set: Int) extends InMessage {
 }
 
 case class SetQuickItem(slot: Int, item: Option[ItemKindId]) extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     val settings = state.game.settings.setQuickItem(this.slot, this.item)
     val message = PlayerSettings(settings)
 
@@ -146,7 +144,7 @@ case class SetQuickItem(slot: Int, item: Option[ItemKindId]) extends InMessage {
 }
 
 case class WorldAction(action: WorldActionInstance) extends InMessage {
-  def apply(state: RunState)(implicit ec: ExecutionContext): (RunState, Option[InMessage]) = {
+  def apply(state: RunState): (RunState, Option[InMessage]) = {
     val nextState = action.apply(state) map (state => {
       state.addMessage(WorldInfo(state))
     }) getOrElse state

@@ -10,10 +10,12 @@ import io.github.fiifoo.scarl.core.math.Distribution
 import io.github.fiifoo.scarl.core.math.Rng.WeightedChoice
 import io.github.fiifoo.scarl.world.{TemplateCatalogueId, WorldAssets, WorldCatalogues}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class CalculateTemplateSpec extends FlatSpec with Matchers {
+class CalculateTemplateSpec extends AnyFlatSpec with Matchers {
 
   private val theme = Theme(
     ThemeId(""),

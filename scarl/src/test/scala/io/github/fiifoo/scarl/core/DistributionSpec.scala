@@ -3,10 +3,12 @@ package io.github.fiifoo.scarl.core
 import io.github.fiifoo.scarl.core.math.Distribution
 import io.github.fiifoo.scarl.core.math.Distribution._
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class DistributionSpec extends FlatSpec with Matchers {
+class DistributionSpec extends AnyFlatSpec with Matchers {
 
   "Distribution" should "give values with binomial distribution" in {
     val random = new Random(1)

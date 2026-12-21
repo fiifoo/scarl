@@ -5,8 +5,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestMoveTactic}
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class MoveActionSpec extends FlatSpec with Matchers {
+class MoveActionSpec extends AnyFlatSpec with Matchers {
 
   "MoveAction" should "move creatures" in {
     var s = TestCreatureFactory.generate(State(), 1, TestCreatureFactory.create(behavior = TestMoveTactic))

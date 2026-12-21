@@ -2,10 +2,12 @@ package io.github.fiifoo.scarl.world.system
 
 import io.github.fiifoo.scarl.world.system.source.{SpaceshipSourceId, StellarBodySourceId}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.Ordering.Double.TotalOrdering
 
-class SolarSystemSpec extends FlatSpec with Matchers {
+class SolarSystemSpec extends AnyFlatSpec with Matchers {
 
   val month = 3600 * 24 * 30
 

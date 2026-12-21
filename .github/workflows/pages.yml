@@ -1,0 +1,64 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: sbt
+
+      - uses: sbt/setup-sbt@v1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Test, link engine and generate admin models
+        run: sbt test web/fullLinkJS tools/run
+
+      - name: Build game UI
+        working-directory: scarl-ui
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Build admin
+        working-directory: scarl-admin
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp -r scarl-ui/dist/. site/
+          cp -r scarl-admin/dist site/admin
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -6,8 +6,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.test_assets.{TestActiveStatus, TestCreatureFactory, TestItemFactory, TestStatus}
 import io.github.fiifoo.scarl.core.world.{ConduitId, Traveler}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class ConduitEntryMutationSpec extends FlatSpec with Matchers {
+class ConduitEntryMutationSpec extends AnyFlatSpec with Matchers {
 
   val creature = CreatureId(2)
 

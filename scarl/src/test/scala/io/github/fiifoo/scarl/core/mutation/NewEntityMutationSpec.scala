@@ -7,8 +7,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.kind.ItemKindId
 import io.github.fiifoo.scarl.core.test_assets.{TestActiveStatus, TestCreatureFactory, TestItemFactory, TestTriggerStatus}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class NewEntityMutationSpec extends FlatSpec with Matchers {
+class NewEntityMutationSpec extends AnyFlatSpec with Matchers {
 
   "NewEntityMutation" should "mutate new entity" in {
     val existingCreature = TestCreatureFactory.create(CreatureId(1))

@@ -7,10 +7,12 @@ import io.github.fiifoo.scarl.core.mutation.RemoveEntitiesMutation
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.Ordering.Double.TotalOrdering
 
-class AttackActionSpec extends FlatSpec with Matchers {
+class AttackActionSpec extends AnyFlatSpec with Matchers {
 
   "AttackAction" should "damage creatures" in {
     var s = TestCreatureFactory.generate(State(), 2, TestCreatureFactory.create(behavior = TestAttackTactic))

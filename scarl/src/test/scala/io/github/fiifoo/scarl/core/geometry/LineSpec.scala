@@ -1,10 +1,12 @@
 package io.github.fiifoo.scarl.core.geometry
 
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.util.Random
 
-class LineSpec extends FlatSpec with Matchers {
+class LineSpec extends AnyFlatSpec with Matchers {
 
   "Line" should "calculate line" in {
     Line(Location(0, 0), Location(2, 2)) should ===(Vector(Location(0, 0), Location(1, 1), Location(2, 2)))

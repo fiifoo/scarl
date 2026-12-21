@@ -8,10 +8,12 @@ import io.github.fiifoo.scarl.core.mutation.LocatableLocationMutation
 import io.github.fiifoo.scarl.core.test_assets.TestCreatureFactory
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.Ordering.Double.TotalOrdering
 
-class TacticsSpec extends FlatSpec with Matchers {
+class TacticsSpec extends AnyFlatSpec with Matchers {
 
   val faction = Faction(FactionId("people"), None, Map(FactionId("people") -> Faction.Hostile))
   val assets = Assets(factions = Map(faction.id -> faction))

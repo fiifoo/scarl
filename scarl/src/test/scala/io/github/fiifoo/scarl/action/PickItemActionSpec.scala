@@ -6,8 +6,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestItemFactory}
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class PickItemActionSpec extends FlatSpec with Matchers {
+class PickItemActionSpec extends AnyFlatSpec with Matchers {
 
   "PickItemAction" should "pick items" in {
     var s = TestItemFactory.generate(

@@ -6,8 +6,10 @@ import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.test_assets.{TestCreatureFactory, TestItemFactory}
 import io.github.fiifoo.scarl.core.{RealityBubble, State}
 import org.scalatest._
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
-class DropItemActionSpec extends FlatSpec with Matchers {
+class DropItemActionSpec extends AnyFlatSpec with Matchers {
 
   "DropItemAction" should "drop items" in {
     val location = Location(2, 3)
