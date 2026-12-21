@@ -1,0 +1,2 @@
+# Line endings are LF in the repository and in the working copy, whatever core.autocrlf says.
+* text=auto eol=lf
