@@ -1,6 +1,6 @@
 import { Map } from 'immutable'
-import React from 'react'
-import { DragSource, DropTarget } from 'react-dnd'
+import React, { useEffect, useRef } from 'react'
+import { useDrag, useDrop } from 'react-dnd'
 import { getEmptyImage } from 'react-dnd-html5-backend'
 import Location from '../../data/area/Location'
 import LocationContent from '../../data/area/LocationContent'
@@ -11,27 +11,6 @@ const emptyContent = LocationContent()
 const dragType = 'Location'
 
 const backgroundColor = 'rgb(0, 255, 255, 0.25)'
-
-class EditorViewLocationDragDrop extends React.Component {
-    componentDidMount() {
-        const { connectDragPreview } = this.props
-        connectDragPreview(getEmptyImage())
-    }
-
-    render() {
-        const {connectDragSource, connectDropTarget, isDragging, isOver, ...props} = this.props
-
-        return connectDropTarget(connectDragSource(
-            <td
-                ref={element => this.element = element}
-                style={{
-                    backgroundColor: isDragging || isOver ? backgroundColor : null,
-                }}>
-                <EditorViewLocation {...props} />
-            </td>
-        ))
-    }
-}
 
 const selectLocations = ({location, setEditorLocation}, item) => {
     const source = item.location
@@ -65,40 +44,61 @@ const moveLocations = ({contents, editor, location, setContents, setEditorLocati
     setEditorLocation(target, sources.map(source => Location({x: source.x + dx, y: source.y + dy})))
 }
 
-const dragSource = {
-    beginDrag: ({editor, location}, monitor, component) => ({
-        location,
-        size: {
-            width: component.element.offsetWidth,
-            height: component.element.offsetHeight,
+const EditorViewLocationDragDrop = props => {
+    const element = useRef(null)
+
+    // Drag and drop callbacks read the latest props, not the ones from when the hooks were set up.
+    const current = useRef(props)
+    current.current = props
+
+    const [{isDragging}, drag, preview] = useDrag({
+        type: dragType,
+        item: () => {
+            const {editor, location} = current.current
+
+            return {
+                location,
+                size: {
+                    width: element.current.offsetWidth,
+                    height: element.current.offsetHeight,
+                },
+                select: !editor.locations.contains(location),
+            }
         },
-        select: !editor.locations.contains(location),
-    }),
+        collect: monitor => ({
+            isDragging: monitor.isDragging(),
+        }),
+    })
+
+    const [{isOver}, drop] = useDrop({
+        accept: dragType,
+        drop: item => {
+            if (item.select) {
+                selectLocations(current.current, item)
+            } else {
+                moveLocations(current.current, item)
+            }
+        },
+        collect: monitor => ({
+            isOver: monitor.isOver(),
+        }),
+    })
+
+    useEffect(() => {
+        preview(getEmptyImage())
+    }, [preview])
+
+    drag(drop(element))
+
+    return (
+        <td
+            ref={element}
+            style={{
+                backgroundColor: isDragging || isOver ? backgroundColor : null,
+            }}>
+            <EditorViewLocation {...props} />
+        </td>
+    )
 }
 
-const dropTarget = {
-    drop: (props, monitor) => {
-        const item = monitor.getItem()
-        if (item.select) {
-            selectLocations(props, item)
-        } else {
-            moveLocations(props, item)
-        }
-    }
-}
-
-const collectDrag = (connect, monitor) => ({
-    connectDragSource: connect.dragSource(),
-    connectDragPreview: connect.dragPreview(),
-    isDragging: monitor.isDragging(),
-})
-
-const collectDrop = (connect, monitor) => ({
-    connectDropTarget: connect.dropTarget(),
-    isOver: monitor.isOver(),
-})
-
-export default DropTarget(dragType, dropTarget, collectDrop)(
-    DragSource(dragType, dragSource, collectDrag)(
-        EditorViewLocationDragDrop
-    ))
+export default EditorViewLocationDragDrop

@@ -1,6 +1,6 @@
 
 import React from 'react'
-import { DragLayer } from 'react-dnd'
+import { useDragLayer } from 'react-dnd'
 
 const layerStyle = {
     position: 'fixed',
@@ -71,25 +71,6 @@ const getMoveStyle = (locations, location, from, to, size) => {
     return getStyle(left, top, width, height)
 }
 
-class EditorViewDragLayer extends React.Component {
-    render() {
-        const { locations, isDragging, item, from, to} = this.props
-
-        if (! isDragging || ! to) {
-            return null
-        }
-
-        const { location, size, select } = item
-        const style = select ? getSelectStyle(from, to, size) : getMoveStyle(locations, location, from, to, size)
-
-        return (
-            <div style={layerStyle}>
-                <div style={style} />
-            </div>
-        )
-    }
-}
-
 const collect = monitor => ({
     isDragging: monitor.isDragging(),
     item: monitor.getItem(),
@@ -97,4 +78,21 @@ const collect = monitor => ({
     to: monitor.getClientOffset(),
 })
 
-export default DragLayer(collect)(EditorViewDragLayer)
+const EditorViewDragLayer = ({ locations }) => {
+    const { isDragging, item, from, to } = useDragLayer(collect)
+
+    if (! isDragging || ! to) {
+        return null
+    }
+
+    const { location, size, select } = item
+    const style = select ? getSelectStyle(from, to, size) : getMoveStyle(locations, location, from, to, size)
+
+    return (
+        <div style={layerStyle}>
+            <div style={style} />
+        </div>
+    )
+}
+
+export default EditorViewDragLayer
