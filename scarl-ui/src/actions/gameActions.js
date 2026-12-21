@@ -85,6 +85,8 @@ export const interact = (actions = undefined) => (dispatch, getState) => {
     }
 }
 
+export const gettingStarted = () => dispatch => changeMode(modes.GETTING_STARTED)(dispatch)
+
 export const keyBindings = () => dispatch => changeMode(modes.KEY_BINDINGS)(dispatch)
 
 export const look = (location = undefined) => (dispatch, getState) => {

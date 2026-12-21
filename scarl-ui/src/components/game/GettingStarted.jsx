@@ -1,0 +1,62 @@
+import React from 'react'
+
+const style = {
+    maxWidth: 640,
+}
+
+const keyStyle = {
+    whiteSpace: 'nowrap',
+}
+
+const Key = ({children}) => <kbd style={keyStyle}>{children}</kbd>
+
+const GettingStarted = () => (
+    <div style={style}>
+        <h3>Getting started</h3>
+
+        <p>
+            You are a Nomad envoy (<b style={{color: 'yellow'}}>@</b>) in orbit above an Iridan stronghold. Your target
+            is the Iridan Collective AI core, deep underground. Death is permanent: the save is deleted.
+        </p>
+
+        <h4>Controls</h4>
+        <table className="table table-condensed">
+            <tbody>
+                <tr><td><Key>Arrows</Key> <Key>Numpad</Key></td><td>Move. Walk into an enemy to attack.</td></tr>
+                <tr><td><Key>Space</Key></td><td>Aim, <Key>Space</Key> again to shoot. <Key>Z</Key> for missiles.</td></tr>
+                <tr><td><Key>Ctrl</Key></td><td>Interact with what is around you: stairs, pods, doors, people. <Key>Enter</Key> to choose.</td></tr>
+                <tr><td><Key>Enter</Key></td><td>Wait a turn.</td></tr>
+                <tr><td><Key>L</Key> <Key>T</Key></td><td>Look around, talk.</td></tr>
+                <tr><td><Key>,</Key> <Key>I</Key></td><td>Pick up, inventory.</td></tr>
+                <tr><td><Key>A</Key></td><td>Auto-move in a direction; <Key>A</Key> again to explore.</td></tr>
+                <tr><td><Key>Esc</Key> <Key>H</Key> <Key>K</Key></td><td>Menu, this guide, all key bindings.</td></tr>
+            </tbody>
+        </table>
+
+        <h4>The assault</h4>
+        <ol>
+            <li>Walk next to the Scippe liaison <b>f</b> and talk (<Key>T</Key>) for a briefing.</li>
+            <li>
+                Step on one of the assault pods <b>&gt;</b> and use it (<Key>Ctrl</Key>, <Key>Enter</Key>). One lands near the tech
+                laboratories, the other near the communications relay.
+            </li>
+            <li>
+                Fight your way down. Scippe troops help on the surface but not deeper. Both routes meet in the central
+                cavern, and the AI core lies below.
+            </li>
+            <li>
+                Recycle loot you don&apos;t need into materials (<Key>.</Key> or from the inventory) and craft better gear
+                (<Key>C</Key>).
+            </li>
+        </ol>
+
+        <h4>Campaign (draft)</h4>
+        <p>
+            <b>World access</b> in the status bar (or <Key>Tab</Key>) opens the solar system. <b>Embark</b> the Nomad
+            spaceship, <b>Travel</b> to another region and <b>Disembark</b>. The campaign is an unfinished draft:
+            the mine construction site and Scippe DiCe have some content, the test regions are placeholders.
+        </p>
+    </div>
+)
+
+export default GettingStarted

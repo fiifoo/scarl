@@ -33,6 +33,7 @@ const handlers = {
     [modes.GAME_OVER_SCREEN]: gameOver,
     [modes.INTERACT]: interact,
     [modes.INVENTORY]: inventory,
+    [modes.GETTING_STARTED]: onlyCancelMode,
     [modes.KEY_BINDINGS]: onlyCancelMode,
     [modes.LOOK]: look,
     [modes.MESSAGE_LOG]: onlyCancelMode,

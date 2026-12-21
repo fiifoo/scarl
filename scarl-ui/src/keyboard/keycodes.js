@@ -41,6 +41,7 @@ export const A = 65
 export const C = 67
 export const D = 68
 export const E = 69
+export const H = 72
 export const I = 73
 export const K = 75
 export const L = 76

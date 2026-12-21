@@ -4,6 +4,7 @@ import CraftingContainer from './CraftingContainer'
 import InventoryContainer from '../inventory/InventoryContainer'
 import WorldContainer from '../world/WorldContainer'
 import GameOverContainer from './GameOverContainer'
+import GettingStartedContainer from './GettingStartedContainer'
 import KeyBindingsContainer from './KeyBindingsContainer'
 import MessageLogContainer from './MessageLogContainer'
 import PlayerInfoContainer from './PlayerInfoContainer'
@@ -54,6 +55,7 @@ class GameViews extends Component {
 
                         <CraftingContainer />
                         <GameOverContainer />
+                        <GettingStartedContainer />
                         <InventoryContainer />
                         <KeyBindingsContainer />
                         <MessageLogContainer />

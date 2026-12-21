@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "scarl-ui-dev",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["scarl-ui/node_modules/vite/bin/vite.js", "scarl-ui", "--port", "8080", "--strictPort"],
+      "port": 8080
+    },
+    {
       "name": "scarl-ui-preview",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": ["scarl-ui/node_modules/vite/bin/vite.js", "preview", "scarl-ui", "--port", "4173", "--strictPort"],

@@ -92,6 +92,7 @@ export default {
         [keycodes.SPACEBAR, commands.AIM],
         [keycodes.A, commands.AUTO_MOVE],
         [keycodes.C, commands.CRAFTING],
+        [keycodes.H, commands.GETTING_STARTED],
         [keycodes.I, commands.INVENTORY],
         [keycodes.K, commands.KEY_BINDINGS],
         [keycodes.L, commands.LOOK],
@@ -201,6 +202,11 @@ export default {
         [keycodes.NUMPAD_6, commands.TAB_RIGHT],
         [keycodes.NUMPAD_8, commands.ROW_UP],
     ]).merge(setEquipmentSets).merge(setQuickItems),
+
+    [gameModes.GETTING_STARTED]: Map([
+        [keycodes.ESC, commands.CANCEL_MODE],
+        [keycodes.H, commands.CANCEL_MODE],
+    ]),
 
     [gameModes.KEY_BINDINGS]: Map([
         [keycodes.ESC, commands.CANCEL_MODE],

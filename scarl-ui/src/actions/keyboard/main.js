@@ -46,6 +46,10 @@ export default (command, dispatch, getState) => {
             gameActions.interact()(dispatch, getState)
             break
         }
+        case commands.GETTING_STARTED: {
+            gameActions.gettingStarted()(dispatch)
+            break
+        }
         case commands.KEY_BINDINGS: {
             gameActions.keyBindings()(dispatch)
             break
