@@ -5,9 +5,18 @@ export default ({onOpen, onMessage, onClose}) => {
     const worker = new Worker(new URL('../engine/worker.js', import.meta.url), {type: 'module'})
     let closed = false
 
+    // Tab may be closed or suspended while hidden.
+    const saveWhenHidden = () => {
+        if (document.visibilityState === 'hidden') {
+            worker.postMessage({type: 'save'})
+        }
+    }
+    document.addEventListener('visibilitychange', saveWhenHidden)
+
     const finish = () => {
         if (! closed) {
             closed = true
+            document.removeEventListener('visibilitychange', saveWhenHidden)
             worker.terminate()
             console.log('Connection closed')
             onClose()

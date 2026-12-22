@@ -8,7 +8,7 @@ the Play backend, database and Heroku hosting are gone. See the README for how t
 | Before | After |
 |---|---|
 | Play 2.7 + Akka WebSocket backend | Engine in a Web Worker (`scarl-ui/src/engine/worker.js`), same `{type, data}` protocol over `postMessage` |
-| Saves in `user/saves/` on the server, written when the socket closed | IndexedDB in the browser, saved after every message; finished games deleted |
+| Saves in `user/saves/` on the server, written when the socket closed | IndexedDB in the browser, saved when playing pauses for a second (at least every 10 s), on area change, on quit and when the tab is hidden; finished games deleted |
 | `running` flag in the save record | Web Locks: a game can be open in one tab at a time; locks free themselves when a tab closes or crashes |
 | Brain calculation in parallel `Future`s joined with `Await` | Synchronous, evaluated lazily after the turn's messages are sent, so the UI updates before AI runs |
 | Admin data and model description injected by the server | Static files; `models.json` generated at build time by `scarl-tools` |

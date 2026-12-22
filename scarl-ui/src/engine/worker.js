@@ -1,6 +1,6 @@
 // Runs the Scala.js game engine off the main thread. Replaces the old Play server and its WebSocket.
 //
-// In:  {type: 'init', dataUrl, simulationsUrl} | {type: 'send', message} | {type: 'close'}
+// In:  {type: 'init', dataUrl, simulationsUrl} | {type: 'send', message} | {type: 'save'} | {type: 'close'}
 // Out: {type: 'open'} | {type: 'messages', json} | {type: 'closed'} | {type: 'error', message}
 //
 // 'json' is the same JSON array of {type, data} messages the server used to send.
@@ -10,14 +10,28 @@ import { deleteGame, getGame, listGames, putGame } from './gameStore'
 
 const LOCK_PREFIX = 'scarl-game-'
 
+// Saving blocks the engine, so it waits for a pause in playing. Continuous play is saved at the max interval.
+const SAVE_IDLE = 1000
+const SAVE_MAX_INTERVAL = 10000
+
 let assets = null
 let session = null
 let game = null
 let releaseLock = null
 
+let unsavedSince = null
+let saveTimer = null
+let areaChanged = false
+
 const post = message => self.postMessage(message)
 
-const emit = json => post({type: 'messages', json})
+const emit = json => {
+    if (json.includes('"type":"AreaChange"')) {
+        areaChanged = true
+    }
+
+    post({type: 'messages', json})
+}
 
 const emitMessage = (type, data) => emit(JSON.stringify([{type, data}]))
 
@@ -82,13 +96,36 @@ const createGame = async ({type, data}) => {
     await persist()
 }
 
-// Saved after every message, so closing the tab never loses progress. A finished game is deleted.
+// A finished game is deleted.
 const persist = async () => {
+    clearTimeout(saveTimer)
+    unsavedSince = null
+    areaChanged = false
+
     if (session.ended) {
         await deleteGame(game.id)
     } else {
         game = {...game, save: session.save(), lastPlayedAt: now()}
         await putGame(game)
+    }
+}
+
+const persistUnsaved = async () => {
+    if (unsavedSince !== null) {
+        await persist()
+    }
+}
+
+const persistLater = async () => {
+    if (unsavedSince === null) {
+        unsavedSince = Date.now()
+    }
+
+    if (session.ended || areaChanged || Date.now() - unsavedSince >= SAVE_MAX_INTERVAL) {
+        await persist()
+    } else {
+        clearTimeout(saveTimer)
+        saveTimer = setTimeout(() => enqueue(persistUnsaved), SAVE_IDLE)
     }
 }
 
@@ -110,11 +147,16 @@ const handle = async message => {
                 await createGame(message.message)
             } else {
                 session.receive(JSON.stringify(message.message))
-                await persist()
+                await persistLater()
             }
             break
         }
+        case 'save': {
+            await persistUnsaved()
+            break
+        }
         case 'close': {
+            await persistUnsaved()
             if (releaseLock) {
                 releaseLock()
             }
@@ -127,9 +169,16 @@ const handle = async message => {
 // Messages are handled strictly in order, also across the asynchronous saves.
 let queue = Promise.resolve()
 
-self.onmessage = event => {
-    queue = queue.then(() => handle(event.data)).catch(error => {
+const enqueue = task => {
+    queue = queue.then(task).catch(async error => {
         console.error(error)
+        // The engine is stopped after an error: keep the turns before it.
+        await persistUnsaved().catch(console.error)
         post({type: 'error', message: String(error)})
     })
+}
+
+self.onmessage = event => {
+    clearTimeout(saveTimer)
+    enqueue(() => handle(event.data))
 }

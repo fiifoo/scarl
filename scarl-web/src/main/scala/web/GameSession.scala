@@ -17,6 +17,7 @@ import scala.scalajs.js.annotation.JSExport
   */
 class GameSession(assets: WorldAssets, save: Option[JsValue], emit: js.Function1[String, Unit]) {
 
+  private val saveGame = new SaveGame
   private var state: RunState = CreateGame(assets, save)
   state = this.sendMessages(state)
 
@@ -31,7 +32,7 @@ class GameSession(assets: WorldAssets, save: Option[JsValue], emit: js.Function1
   def ended: Boolean = state.ended
 
   @JSExport
-  def save(): String = SaveGame(state).toString
+  def save(): String = saveGame(state)
 
   @tailrec
   private def applyMessage(message: InMessage): Unit = {
