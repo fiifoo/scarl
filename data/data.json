@@ -168,6 +168,30 @@
       "data" : { }
     } ] ],
     "unique" : false
+  } ], [ "campaign/ship/awakening", {
+    "template" : "campaign/ship/awakening",
+    "theme" : "iridan/constructed-underground",
+    "owner" : "nomad",
+    "id" : "campaign/ship/awakening",
+    "dispositions" : [ ],
+    "strategies" : [ ],
+    "unique" : false
+  } ], [ "campaign/ship/arrival", {
+    "template" : "campaign/ship/arrival",
+    "theme" : "iridan/constructed-underground",
+    "owner" : "nomad",
+    "id" : "campaign/ship/arrival",
+    "dispositions" : [ ],
+    "strategies" : [ ],
+    "unique" : false
+  } ], [ "campaign/ship/arrival-warned", {
+    "template" : "campaign/ship/arrival-warned",
+    "theme" : "iridan/constructed-underground",
+    "owner" : "nomad",
+    "id" : "campaign/ship/arrival-warned",
+    "dispositions" : [ ],
+    "strategies" : [ ],
+    "unique" : false
   } ] ],
   "catalogues" : {
     "contentSources" : [ [ "generic/room", {
@@ -1486,6 +1510,127 @@
     "itemPower" : null,
     "choices" : [ ],
     "id" : "scippe/dice/gate-officer/bye"
+  } ], [ "campaign/awakening/wake", {
+    "message" : "text:communications.campaign/awakening/wake.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/awakening/wake"
+  } ], [ "campaign/awakening/wake-repeat", {
+    "message" : "text:communications.campaign/awakening/wake-repeat.message",
+    "repeatable" : true,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/awakening/wake-repeat"
+  } ], [ "campaign/awakening/anomaly", {
+    "message" : "text:communications.campaign/awakening/anomaly.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ {
+      "communication" : "campaign/awakening/reveal",
+      "description" : "text:communications.campaign/awakening/anomaly.choices.0.description"
+    } ],
+    "id" : "campaign/awakening/anomaly"
+  } ], [ "campaign/awakening/reveal", {
+    "message" : "text:communications.campaign/awakening/reveal.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ {
+      "communication" : "campaign/awakening/ask-warning",
+      "description" : "text:communications.campaign/awakening/reveal.choices.0.description"
+    }, {
+      "communication" : "campaign/awakening/ask-silence",
+      "description" : "text:communications.campaign/awakening/reveal.choices.1.description"
+    }, {
+      "communication" : "campaign/awakening/warn",
+      "description" : "text:communications.campaign/awakening/reveal.choices.2.description"
+    }, {
+      "communication" : "campaign/awakening/silent",
+      "description" : "text:communications.campaign/awakening/reveal.choices.3.description"
+    } ],
+    "id" : "campaign/awakening/reveal"
+  } ], [ "campaign/awakening/ask-warning", {
+    "message" : "text:communications.campaign/awakening/ask-warning.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ {
+      "communication" : "campaign/awakening/ask-silence",
+      "description" : "text:communications.campaign/awakening/ask-warning.choices.0.description"
+    }, {
+      "communication" : "campaign/awakening/warn",
+      "description" : "text:communications.campaign/awakening/ask-warning.choices.1.description"
+    }, {
+      "communication" : "campaign/awakening/silent",
+      "description" : "text:communications.campaign/awakening/ask-warning.choices.2.description"
+    } ],
+    "id" : "campaign/awakening/ask-warning"
+  } ], [ "campaign/awakening/ask-silence", {
+    "message" : "text:communications.campaign/awakening/ask-silence.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ {
+      "communication" : "campaign/awakening/warn",
+      "description" : "text:communications.campaign/awakening/ask-silence.choices.0.description"
+    }, {
+      "communication" : "campaign/awakening/silent",
+      "description" : "text:communications.campaign/awakening/ask-silence.choices.1.description"
+    } ],
+    "id" : "campaign/awakening/ask-silence"
+  } ], [ "campaign/awakening/warn", {
+    "message" : "text:communications.campaign/awakening/warn.message",
+    "repeatable" : false,
+    "creaturePower" : {
+      "type" : "AchieveGoalPower",
+      "data" : {
+        "description" : null,
+        "resources" : null,
+        "goal" : "campaign/warned"
+      }
+    },
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/awakening/warn"
+  } ], [ "campaign/awakening/silent", {
+    "message" : "text:communications.campaign/awakening/silent.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/awakening/silent"
+  } ], [ "campaign/awakening/ready", {
+    "message" : "text:communications.campaign/awakening/ready.message",
+    "repeatable" : true,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/awakening/ready"
+  } ], [ "campaign/arrival/silent", {
+    "message" : "text:communications.campaign/arrival/silent.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/arrival/silent"
+  } ], [ "campaign/arrival/warned", {
+    "message" : "text:communications.campaign/arrival/warned.message",
+    "repeatable" : false,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/arrival/warned"
+  } ], [ "campaign/arrival/leads", {
+    "message" : "text:communications.campaign/arrival/leads.message",
+    "repeatable" : true,
+    "creaturePower" : null,
+    "itemPower" : null,
+    "choices" : [ ],
+    "id" : "campaign/arrival/leads"
   } ] ],
   "factions" : [ [ "skyfarer", {
     "dispositions" : [ [ "iridan", "Faction.Hostile" ], [ "iridan/command", "Faction.Hostile" ], [ "iridan/hunters", "Faction.Hostile" ], [ "nomad", "Faction.Hostile" ], [ "scipoi", "Faction.Hostile" ], [ "exodus", "Faction.Hostile" ], [ "siux", "Faction.Hostile" ] ],
@@ -1556,6 +1701,8 @@
     "id" : "generic/gain-ship-materials"
   } ], [ "siux/truce", {
     "id" : "siux/truce"
+  } ], [ "campaign/warned", {
+    "id" : "campaign/warned"
   } ] ],
   "keys" : [ [ "iridan/access-codes", {
     "name" : "text:keys.iridan/access-codes.name",
@@ -6207,6 +6354,354 @@
           "sensors" : 30
         },
         "armor" : 30
+      }
+    } ], [ "campaign/awakening/computer-stasis", {
+      "display" : "C",
+      "color" : "#8bc34a",
+      "traits" : {
+        "events" : null,
+        "flying" : false,
+        "immobile" : true,
+        "missile" : null,
+        "solitary" : true,
+        "leader" : false
+      },
+      "equipments" : [ ],
+      "recipes" : [ ],
+      "character" : null,
+      "locked" : null,
+      "name" : "text:kinds.creatures.campaign/awakening/computer-stasis.name",
+      "responses" : [ [ "nomad", [ "campaign/awakening/wake-repeat" ] ] ],
+      "behavior" : {
+        "type" : "GreetTactic",
+        "data" : { }
+      },
+      "usable" : null,
+      "greetings" : [ [ "nomad", [ "campaign/awakening/wake" ] ] ],
+      "id" : "campaign/awakening/computer-stasis",
+      "inventory" : [ ],
+      "faction" : "nomad",
+      "description" : "text:kinds.creatures.campaign/awakening/computer-stasis.description",
+      "stats" : {
+        "launcher" : {
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "missiles" : [ ]
+        },
+        "stances" : [ ],
+        "explosive" : {
+          "attack" : 0,
+          "damage" : 0,
+          "radius" : 0,
+          "blast" : 0,
+          "conditions" : [ ]
+        },
+        "speed" : 100,
+        "ranged" : {
+          "attack" : 0,
+          "damage" : 0,
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "energy" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "materials" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "defence" : 1000,
+        "skill" : {
+          "hacking" : 0
+        },
+        "melee" : {
+          "attack" : 0,
+          "damage" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "resistance" : 0,
+        "health" : {
+          "max" : 1000,
+          "regen" : 0
+        },
+        "sight" : {
+          "range" : 0,
+          "sensors" : 0
+        },
+        "armor" : 1000
+      }
+    } ], [ "campaign/awakening/computer-bridge", {
+      "display" : "C",
+      "color" : "#8bc34a",
+      "traits" : {
+        "events" : null,
+        "flying" : false,
+        "immobile" : true,
+        "missile" : null,
+        "solitary" : true,
+        "leader" : false
+      },
+      "equipments" : [ ],
+      "recipes" : [ ],
+      "character" : null,
+      "locked" : null,
+      "name" : "text:kinds.creatures.campaign/awakening/computer-bridge.name",
+      "responses" : [ [ "nomad", [ "campaign/awakening/anomaly", "campaign/awakening/ready" ] ] ],
+      "behavior" : {
+        "type" : "GreetTactic",
+        "data" : { }
+      },
+      "usable" : null,
+      "greetings" : [ ],
+      "id" : "campaign/awakening/computer-bridge",
+      "inventory" : [ ],
+      "faction" : "nomad",
+      "description" : "text:kinds.creatures.campaign/awakening/computer-bridge.description",
+      "stats" : {
+        "launcher" : {
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "missiles" : [ ]
+        },
+        "stances" : [ ],
+        "explosive" : {
+          "attack" : 0,
+          "damage" : 0,
+          "radius" : 0,
+          "blast" : 0,
+          "conditions" : [ ]
+        },
+        "speed" : 100,
+        "ranged" : {
+          "attack" : 0,
+          "damage" : 0,
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "energy" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "materials" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "defence" : 1000,
+        "skill" : {
+          "hacking" : 0
+        },
+        "melee" : {
+          "attack" : 0,
+          "damage" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "resistance" : 0,
+        "health" : {
+          "max" : 1000,
+          "regen" : 0
+        },
+        "sight" : {
+          "range" : 0,
+          "sensors" : 0
+        },
+        "armor" : 1000
+      }
+    } ], [ "campaign/arrival/computer", {
+      "display" : "C",
+      "color" : "#8bc34a",
+      "traits" : {
+        "events" : null,
+        "flying" : false,
+        "immobile" : true,
+        "missile" : null,
+        "solitary" : true,
+        "leader" : false
+      },
+      "equipments" : [ ],
+      "recipes" : [ ],
+      "character" : null,
+      "locked" : null,
+      "name" : "text:kinds.creatures.campaign/arrival/computer.name",
+      "responses" : [ [ "nomad", [ "campaign/arrival/leads" ] ] ],
+      "behavior" : {
+        "type" : "GreetTactic",
+        "data" : { }
+      },
+      "usable" : null,
+      "greetings" : [ [ "nomad", [ "campaign/arrival/silent" ] ] ],
+      "id" : "campaign/arrival/computer",
+      "inventory" : [ ],
+      "faction" : "nomad",
+      "description" : "text:kinds.creatures.campaign/arrival/computer.description",
+      "stats" : {
+        "launcher" : {
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "missiles" : [ ]
+        },
+        "stances" : [ ],
+        "explosive" : {
+          "attack" : 0,
+          "damage" : 0,
+          "radius" : 0,
+          "blast" : 0,
+          "conditions" : [ ]
+        },
+        "speed" : 100,
+        "ranged" : {
+          "attack" : 0,
+          "damage" : 0,
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "energy" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "materials" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "defence" : 1000,
+        "skill" : {
+          "hacking" : 0
+        },
+        "melee" : {
+          "attack" : 0,
+          "damage" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "resistance" : 0,
+        "health" : {
+          "max" : 1000,
+          "regen" : 0
+        },
+        "sight" : {
+          "range" : 0,
+          "sensors" : 0
+        },
+        "armor" : 1000
+      }
+    } ], [ "campaign/arrival/computer-warned", {
+      "display" : "C",
+      "color" : "#8bc34a",
+      "traits" : {
+        "events" : null,
+        "flying" : false,
+        "immobile" : true,
+        "missile" : null,
+        "solitary" : true,
+        "leader" : false
+      },
+      "equipments" : [ ],
+      "recipes" : [ ],
+      "character" : null,
+      "locked" : null,
+      "name" : "text:kinds.creatures.campaign/arrival/computer-warned.name",
+      "responses" : [ [ "nomad", [ "campaign/arrival/leads" ] ] ],
+      "behavior" : {
+        "type" : "GreetTactic",
+        "data" : { }
+      },
+      "usable" : null,
+      "greetings" : [ [ "nomad", [ "campaign/arrival/warned" ] ] ],
+      "id" : "campaign/arrival/computer-warned",
+      "inventory" : [ ],
+      "faction" : "nomad",
+      "description" : "text:kinds.creatures.campaign/arrival/computer-warned.description",
+      "stats" : {
+        "launcher" : {
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "missiles" : [ ]
+        },
+        "stances" : [ ],
+        "explosive" : {
+          "attack" : 0,
+          "damage" : 0,
+          "radius" : 0,
+          "blast" : 0,
+          "conditions" : [ ]
+        },
+        "speed" : 100,
+        "ranged" : {
+          "attack" : 0,
+          "damage" : 0,
+          "range" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "energy" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "materials" : {
+          "max" : 0,
+          "regen" : 0
+        },
+        "defence" : 1000,
+        "skill" : {
+          "hacking" : 0
+        },
+        "melee" : {
+          "attack" : 0,
+          "damage" : 0,
+          "consumption" : {
+            "energy" : 0,
+            "materials" : 0
+          },
+          "conditions" : [ ]
+        },
+        "resistance" : 0,
+        "health" : {
+          "max" : 1000,
+          "regen" : 0
+        },
+        "sight" : {
+          "range" : 0,
+          "sensors" : 0
+        },
+        "armor" : 1000
       }
     } ] ],
     "items" : [ [ "iridan/weapon-boser", {
@@ -11030,6 +11525,81 @@
       "weapon" : null,
       "description" : "text:kinds.items.iridan/door-secure-open.description",
       "armor" : null
+    } ], [ "nomad/decoration/console-ship", {
+      "launcher" : null,
+      "display" : "Ω",
+      "color" : "#00bcd4",
+      "rangedWeapon" : null,
+      "explosive" : null,
+      "shield" : null,
+      "hidden" : false,
+      "locked" : null,
+      "name" : "text:kinds.items.nomad/decoration/console-ship.name",
+      "concealment" : 0,
+      "trap" : null,
+      "door" : null,
+      "usable" : null,
+      "pickable" : false,
+      "id" : "nomad/decoration/console-ship",
+      "weapon" : null,
+      "description" : "text:kinds.items.nomad/decoration/console-ship.description",
+      "armor" : null,
+      "key" : null
+    } ], [ "nomad/decoration/stasis-pod", {
+      "launcher" : null,
+      "display" : "0",
+      "color" : "#673ab7",
+      "rangedWeapon" : null,
+      "explosive" : null,
+      "shield" : null,
+      "hidden" : false,
+      "locked" : null,
+      "name" : "text:kinds.items.nomad/decoration/stasis-pod.name",
+      "concealment" : 0,
+      "trap" : null,
+      "door" : null,
+      "usable" : null,
+      "pickable" : false,
+      "id" : "nomad/decoration/stasis-pod",
+      "weapon" : null,
+      "description" : "text:kinds.items.nomad/decoration/stasis-pod.description",
+      "armor" : null,
+      "key" : null
+    } ], [ "nomad/decoration/locker", {
+      "launcher" : null,
+      "display" : "&",
+      "color" : "#607d8b",
+      "rangedWeapon" : null,
+      "explosive" : null,
+      "shield" : null,
+      "hidden" : false,
+      "locked" : null,
+      "name" : "text:kinds.items.nomad/decoration/locker.name",
+      "concealment" : 0,
+      "trap" : null,
+      "door" : null,
+      "usable" : null,
+      "pickable" : false,
+      "id" : "nomad/decoration/locker",
+      "weapon" : null,
+      "description" : "text:kinds.items.nomad/decoration/locker.description",
+      "armor" : null,
+      "key" : null
+    } ], [ "nomad/conduit-stasis-pod", {
+      "display" : ">",
+      "color" : "#673ab7",
+      "rangedWeapon" : null,
+      "shield" : null,
+      "hidden" : false,
+      "name" : "text:kinds.items.nomad/conduit-stasis-pod.name",
+      "concealment" : 0,
+      "door" : null,
+      "usable" : null,
+      "pickable" : false,
+      "id" : "nomad/conduit-stasis-pod",
+      "weapon" : null,
+      "description" : "text:kinds.items.nomad/conduit-stasis-pod.description",
+      "armor" : null
     } ] ],
     "terrains" : [ [ "generic/floor", {
       "name" : "text:kinds.terrains.generic/floor.name",
@@ -11087,6 +11657,20 @@
       "description" : "text:kinds.terrains.generic/chasm.description",
       "impassable" : true,
       "id" : "generic/chasm"
+    } ], [ "nomad/floor-ship", {
+      "name" : "text:kinds.terrains.nomad/floor-ship.name",
+      "display" : ".",
+      "color" : "#3f51b5",
+      "description" : "text:kinds.terrains.nomad/floor-ship.description",
+      "id" : "nomad/floor-ship",
+      "impassable" : false
+    } ], [ "generic/space", {
+      "name" : "text:kinds.terrains.generic/space.name",
+      "display" : ".",
+      "color" : "#222",
+      "description" : "text:kinds.terrains.generic/space.description",
+      "impassable" : true,
+      "id" : "generic/space"
     } ] ],
     "walls" : [ [ "siux/wall", {
       "name" : "text:kinds.walls.siux/wall.name",
@@ -11200,6 +11784,22 @@
       "hardness" : 200,
       "description" : "text:kinds.walls.generic/wall-reinforced.description",
       "transparent" : false
+    } ], [ "nomad/hull-ship", {
+      "name" : "text:kinds.walls.nomad/hull-ship.name",
+      "display" : "#",
+      "color" : "#673ab7",
+      "description" : "text:kinds.walls.nomad/hull-ship.description",
+      "hardness" : null,
+      "id" : "nomad/hull-ship",
+      "transparent" : false
+    } ], [ "nomad/window-ship", {
+      "name" : "text:kinds.walls.nomad/window-ship.name",
+      "display" : "#",
+      "color" : "#00bcd4",
+      "description" : "text:kinds.walls.nomad/window-ship.description",
+      "hardness" : null,
+      "id" : "nomad/window-ship",
+      "transparent" : true
     } ] ],
     "widgets" : [ [ "siux/portal", {
       "type" : "SummonCreatureWidget",
@@ -12480,6 +13080,40 @@
     "exits" : [ ],
     "variants" : [ ],
     "id" : "scippe/dice"
+  } ], [ "campaign/kuiper-belt", {
+    "name" : "text:regions.campaign/kuiper-belt.name",
+    "description" : null,
+    "world" : "campaign",
+    "stellarBody" : null,
+    "entrances" : [ ],
+    "exits" : [ ],
+    "variants" : [ ],
+    "id" : "campaign/kuiper-belt"
+  } ], [ "campaign/ship", {
+    "name" : "text:regions.campaign/ship.name",
+    "description" : null,
+    "world" : "campaign",
+    "stellarBody" : null,
+    "entrances" : [ ],
+    "exits" : [ ],
+    "variants" : [ {
+      "key" : {
+        "value" : "warned"
+      },
+      "requirements" : {
+        "goals" : [ [ "campaign/warned" ] ]
+      }
+    } ],
+    "id" : "campaign/ship"
+  } ], [ "campaign/orbit", {
+    "name" : "text:regions.campaign/orbit.name",
+    "description" : null,
+    "world" : "campaign",
+    "stellarBody" : "planet/scippe",
+    "entrances" : [ ],
+    "exits" : [ ],
+    "variants" : [ ],
+    "id" : "campaign/orbit"
   } ] ],
   "sites" : [ [ "scipoi/unfinished-mine/shuttle", {
     "id" : "scipoi/unfinished-mine/shuttle",
@@ -12704,6 +13338,31 @@
     "region" : "iridan/underground",
     "variants" : [ ],
     "name" : "text:sites.iridan/core.name"
+  } ], [ "campaign/awakening", {
+    "name" : "text:sites.campaign/awakening.name",
+    "description" : null,
+    "region" : "campaign/kuiper-belt",
+    "area" : {
+      "priority" : "campaign/ship/awakening",
+      "choices" : [ ]
+    },
+    "variants" : [ ],
+    "id" : "campaign/awakening"
+  } ], [ "campaign/ship", {
+    "name" : "text:sites.campaign/ship.name",
+    "description" : null,
+    "region" : "campaign/ship",
+    "area" : {
+      "priority" : "campaign/ship/arrival",
+      "choices" : [ ]
+    },
+    "variants" : [ [ {
+      "value" : "warned"
+    }, {
+      "priority" : "campaign/ship/arrival-warned",
+      "choices" : [ ]
+    } ] ],
+    "id" : "campaign/ship"
   } ] ],
   "spaceships" : [ [ "nomad", {
     "name" : "text:spaceships.nomad.name",
@@ -31411,6 +32070,4845 @@
         }
       }
     }
+  } ], [ "campaign/ship/awakening", {
+    "type" : "FixedTemplate",
+    "data" : {
+      "shape" : {
+        "type" : "Rectangle",
+        "data" : {
+          "width" : 26,
+          "height" : 11,
+          "variance" : 0
+        }
+      },
+      "terrain" : {
+        "type" : "ContentSelection.FixedTerrain",
+        "data" : {
+          "kind" : "nomad/floor-ship",
+          "tags" : [ ]
+        }
+      },
+      "templates" : [ ],
+      "entrances" : [ ],
+      "features" : [ ],
+      "content" : {
+        "conduitLocations" : [ [ {
+          "x" : 2,
+          "y" : 5
+        }, "stasis" ] ],
+        "items" : [ [ {
+          "x" : 2,
+          "y" : 3
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 2,
+          "y" : 7
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ] ],
+        "restrictedLocations" : [ ],
+        "walls" : [ [ {
+          "x" : 1,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ] ],
+        "machinery" : [ ],
+        "widgets" : [ ],
+        "creatures" : [ [ {
+          "x" : 2,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/awakening/computer-stasis",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/awakening/computer-bridge",
+            "tags" : [ ]
+          }
+        } ] ],
+        "gatewayLocations" : [ {
+          "x" : 3,
+          "y" : 5
+        } ],
+        "terrains" : [ [ {
+          "x" : 0,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ] ]
+      },
+      "id" : "campaign/ship/awakening",
+      "unique" : false
+    }
+  } ], [ "campaign/ship/arrival", {
+    "type" : "FixedTemplate",
+    "data" : {
+      "shape" : {
+        "type" : "Rectangle",
+        "data" : {
+          "width" : 26,
+          "height" : 11,
+          "variance" : 0
+        }
+      },
+      "terrain" : {
+        "type" : "ContentSelection.FixedTerrain",
+        "data" : {
+          "kind" : "nomad/floor-ship",
+          "tags" : [ ]
+        }
+      },
+      "templates" : [ ],
+      "entrances" : [ ],
+      "features" : [ ],
+      "content" : {
+        "conduitLocations" : [ [ {
+          "x" : 2,
+          "y" : 5
+        }, "stasis" ] ],
+        "items" : [ [ {
+          "x" : 2,
+          "y" : 3
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 2,
+          "y" : 5
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/stasis-pod",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 2,
+          "y" : 7
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ] ],
+        "restrictedLocations" : [ ],
+        "walls" : [ [ {
+          "x" : 1,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ] ],
+        "machinery" : [ ],
+        "widgets" : [ ],
+        "creatures" : [ [ {
+          "x" : 2,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/arrival/computer",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/arrival/computer",
+            "tags" : [ ]
+          }
+        } ] ],
+        "gatewayLocations" : [ {
+          "x" : 3,
+          "y" : 5
+        } ],
+        "terrains" : [ [ {
+          "x" : 0,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ] ]
+      },
+      "id" : "campaign/ship/arrival",
+      "unique" : false
+    }
+  } ], [ "campaign/ship/arrival-warned", {
+    "type" : "FixedTemplate",
+    "data" : {
+      "shape" : {
+        "type" : "Rectangle",
+        "data" : {
+          "width" : 26,
+          "height" : 11,
+          "variance" : 0
+        }
+      },
+      "terrain" : {
+        "type" : "ContentSelection.FixedTerrain",
+        "data" : {
+          "kind" : "nomad/floor-ship",
+          "tags" : [ ]
+        }
+      },
+      "templates" : [ ],
+      "entrances" : [ ],
+      "features" : [ ],
+      "content" : {
+        "conduitLocations" : [ [ {
+          "x" : 2,
+          "y" : 5
+        }, "stasis" ] ],
+        "items" : [ [ {
+          "x" : 2,
+          "y" : 3
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 4
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 2,
+          "y" : 5
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/stasis-pod",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 20,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "generic/decoration/seat-pilot",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 21,
+          "y" : 6
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/console-ship",
+            "tags" : [ ]
+          }
+        } ] ], [ {
+          "x" : 2,
+          "y" : 7
+        }, [ {
+          "type" : "ContentSelection.FixedItem",
+          "data" : {
+            "kind" : "nomad/decoration/locker",
+            "tags" : [ ]
+          }
+        } ] ] ],
+        "restrictedLocations" : [ ],
+        "walls" : [ [ {
+          "x" : 1,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/window-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedWall",
+          "data" : {
+            "kind" : "nomad/hull-ship",
+            "tags" : [ ]
+          }
+        } ] ],
+        "machinery" : [ ],
+        "widgets" : [ ],
+        "creatures" : [ [ {
+          "x" : 2,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/arrival/computer-warned",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedCreature",
+          "data" : {
+            "kind" : "campaign/arrival/computer-warned",
+            "tags" : [ ]
+          }
+        } ] ],
+        "gatewayLocations" : [ {
+          "x" : 3,
+          "y" : 5
+        } ],
+        "terrains" : [ [ {
+          "x" : 0,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 0
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 1
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 2
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 3
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 4
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 5
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 6
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 7
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 8
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 9
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 0,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 1,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 2,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 3,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 4,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 5,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 6,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 7,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 8,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 9,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 10,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 11,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 12,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 13,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 14,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 15,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 16,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 17,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 18,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 19,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 20,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 21,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 22,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 23,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 24,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ], [ {
+          "x" : 25,
+          "y" : 10
+        }, {
+          "type" : "ContentSelection.FixedTerrain",
+          "data" : {
+            "kind" : "generic/space",
+            "tags" : [ ]
+          }
+        } ] ]
+      },
+      "id" : "campaign/ship/arrival-warned",
+      "unique" : false
+    }
   } ] ],
   "themes" : [ [ "scipoi/scippe-civilians/constructed-underground", {
     "items" : "scipoi/scippe-civilians",
@@ -31515,6 +37013,12 @@
     "id" : "nomad/spaceship",
     "spaceship" : "nomad",
     "name" : "text:transports.nomad/spaceship.name"
+  } ], [ "campaign/ship", {
+    "category" : "TransportCategory.Spaceship",
+    "hub" : "campaign/ship",
+    "id" : "campaign/ship",
+    "spaceship" : "nomad",
+    "name" : "text:transports.campaign/ship.name"
   } ] ],
   "worlds" : [ [ "main", {
     "start" : "iridan/start",
@@ -31624,6 +37128,75 @@
     } ],
     "id" : "main",
     "transports" : [ [ "nomad/spaceship", "iridan/underground" ] ],
+    "system" : {
+      "sun" : "sun/primary",
+      "ships" : [ [ "nomad", "planet/scippe" ] ],
+      "companion" : {
+        "body" : "sun/companion",
+        "distance" : 10
+      },
+      "visitors" : [ ]
+    }
+  } ], [ "campaign", {
+    "start" : "campaign/awakening",
+    "characters" : [ "player" ],
+    "conduits" : [ {
+      "source" : "campaign/awakening",
+      "target" : "campaign/ship",
+      "sourceItem" : "nomad/conduit-stasis-pod",
+      "targetItem" : null,
+      "tag" : "stasis"
+    }, {
+      "source" : "scipoi/unfinished-mine/shuttle",
+      "target" : "scipoi/unfinished-mine/surface",
+      "sourceItem" : "nomad/conduit-shuttle-exit",
+      "targetItem" : "nomad/conduit-shuttle-entrance",
+      "tag" : "shuttle"
+    }, {
+      "source" : "scippe/dice/shuttle",
+      "target" : "scippe/dice/surface",
+      "sourceItem" : "nomad/conduit-shuttle-exit",
+      "targetItem" : "nomad/conduit-shuttle-entrance",
+      "tag" : "shuttle"
+    }, {
+      "source" : "scipoi/unfinished-mine/surface",
+      "target" : "scipoi/unfinished-mine/mine-1",
+      "sourceItem" : "generic/conduit-cargo-lift-down",
+      "targetItem" : "generic/conduit-cargo-lift-up",
+      "tag" : "lift"
+    }, {
+      "source" : "scipoi/unfinished-mine/mine-1",
+      "target" : "scipoi/unfinished-mine/mine-final",
+      "sourceItem" : "generic/conduit-tunnel-down",
+      "targetItem" : "generic/conduit-tunnel-up",
+      "tag" : null
+    }, {
+      "source" : "scippe/dice/surface",
+      "target" : "scippe/dice/negotiations",
+      "sourceItem" : "generic/conduit-stairs-up",
+      "targetItem" : "generic/conduit-stairs-down",
+      "tag" : "hub"
+    }, {
+      "source" : "scippe/dice/surface",
+      "target" : "scippe/dice/1",
+      "sourceItem" : "generic/conduit-lift-down",
+      "targetItem" : "generic/conduit-lift-up",
+      "tag" : "lift"
+    }, {
+      "source" : "scippe/dice/1",
+      "target" : "scippe/dice/2",
+      "sourceItem" : "generic/conduit-stairs-down",
+      "targetItem" : "generic/conduit-stairs-up",
+      "tag" : null
+    }, {
+      "source" : "scippe/dice/2",
+      "target" : "scippe/dice/3",
+      "sourceItem" : "generic/conduit-stairs-down",
+      "targetItem" : "generic/conduit-stairs-up",
+      "tag" : null
+    } ],
+    "id" : "campaign",
+    "transports" : [ [ "campaign/ship", "campaign/orbit" ] ],
     "system" : {
       "sun" : "sun/primary",
       "ships" : [ [ "nomad", "planet/scippe" ] ],

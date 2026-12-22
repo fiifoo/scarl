@@ -1,6 +1,6 @@
 package web
 
-import io.github.fiifoo.scarl.world.WorldAssets
+import io.github.fiifoo.scarl.world.{WorldAssets, WorldId}
 import models.admin.Summary
 import models.{BuildAssets, Data, Simulations}
 import play.api.libs.json.Json
@@ -19,13 +19,13 @@ object ScarlApi {
   }
 
   /**
-    * Starts a new game (save null or undefined) or loads one. Throws if the save is corrupt.
+    * Starts a new game in the given world (save null or undefined) or loads one. Throws if the save is corrupt.
     */
   @JSExportTopLevel("startGame")
-  def startGame(assets: WorldAssets, save: js.UndefOr[String], emit: js.Function1[String, Unit]): GameSession = {
+  def startGame(assets: WorldAssets, save: js.UndefOr[String], world: String, emit: js.Function1[String, Unit]): GameSession = {
     val json = save.toOption filter (_ != null) map Json.parse
 
-    new GameSession(assets, json, emit)
+    new GameSession(assets, json, WorldId(world), emit)
   }
 
   @JSExportTopLevel("summary")

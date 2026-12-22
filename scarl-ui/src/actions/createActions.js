@@ -9,7 +9,7 @@ export const createExistingGame = game => dispatch => {
 }
 
 export const createNewGame = () => (dispatch, getState) => {
-    const player = getState().ui.create.player
+    const {player, scenario} = getState().ui.create
     if (! player) {
         return
     }
@@ -17,12 +17,19 @@ export const createNewGame = () => (dispatch, getState) => {
     dispatch({
         type: types.CREATE_GAME,
     })
-    sendCreateNewGame(player)
+    sendCreateNewGame(player, scenario)
 }
 
 export const setNewGamePlayer = player => dispatch => {
     dispatch({
         type: types.SET_NEW_GAME_PLAYER,
         player,
+    })
+}
+
+export const setNewGameScenario = scenario => dispatch => {
+    dispatch({
+        type: types.SET_NEW_GAME_SCENARIO,
+        scenario,
     })
 }

@@ -103,6 +103,94 @@
     "text" : "Stay safe.",
     "author" : "human"
   },
+  "communications.campaign/awakening/wake.message" : {
+    "text" : "Good morning, envoy. You are awake eleven weeks early. I apologize.\n\nSomething is wrong out here, and I do not want to decide alone what to do about it. Please come to the bridge.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/wake-repeat.message" : {
+    "text" : "I am waiting for you on the bridge. It is at the other end of the ship.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/anomaly.message" : {
+    "text" : "We are in the Kuiper belt of Beta Thales, still braking. Outside there are comets which have not moved out of their orbits for four billion years.\n\nThey are moving now. All of them, and all towards the same empty spot.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/anomaly.choices.0.description" : {
+    "text" : "Find out what is there.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/reveal.message" : {
+    "text" : "I followed enough comets to be sure. The spot is not empty.\n\nIt is a black hole. Ten times the mass of a sun, coming in at a tenth of the speed of light. In two days it will go through the middle of the system and miss the smaller sun by almost nothing. Scippe orbits that sun.\n\nThe planet will survive. Its orbit will not, and the sun is going to burn everything near it. I have checked this four times. I would like to be wrong.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/reveal.choices.0.description" : {
+    "text" : "Would a warning help?",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/reveal.choices.1.description" : {
+    "text" : "And if we say nothing?",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/reveal.choices.2.description" : {
+    "text" : "Warn them.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/reveal.choices.3.description" : {
+    "text" : "Say nothing.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-warning.message" : {
+    "text" : "It would reach them in five and a half hours. That leaves them two days.\n\nEnough to get many of them underground. Not enough to get anyone off the planet, and they do not have the ships for it. Some will panic. Some will not believe us until the sky changes.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-warning.choices.0.description" : {
+    "text" : "And if we say nothing?",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-warning.choices.1.description" : {
+    "text" : "Warn them.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-warning.choices.2.description" : {
+    "text" : "Say nothing.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-silence.message" : {
+    "text" : "Then we arrive after it has happened, knowing as little as anyone.\n\nA warning tells the whole system that Nomads knew first. Someone will ask how. Someone will ask what else we know. Silence raises no questions, unless they one day work out when you were awake.\n\nI will not tell you which is right. I will remember which one you chose.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-silence.choices.0.description" : {
+    "text" : "Warn them.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ask-silence.choices.1.description" : {
+    "text" : "Say nothing.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/warn.message" : {
+    "text" : "Sending it now, with everything I measured, so they do not have to take our word for it.\n\nThere is nothing more we can do from here. Your stasis pod is ready. When you wake up it will be over.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/silent.message" : {
+    "text" : "Then we saw nothing.\n\nYour stasis pod is ready. When you wake up it will be over.",
+    "author" : "ai"
+  },
+  "communications.campaign/awakening/ready.message" : {
+    "text" : "Your stasis pod is ready. I will watch the comets.",
+    "author" : "ai"
+  },
+  "communications.campaign/arrival/silent.message" : {
+    "text" : "We are in orbit of Scippe. It is over.\n\nThe planet is still here, on an orbit no one would choose. Its satellites are mostly debris. The old maps show forty-one cities. I see lights in six.\n\nThe place you were sent to, DiCe, is repeating a mayday. It is a young recording and it sounds urgent. There is also a mine someone never finished building. It has materials we could use, and it is not going anywhere.\n\nThe shuttle is ready. Choose where to land from World access.",
+    "author" : "ai"
+  },
+  "communications.campaign/arrival/warned.message" : {
+    "text" : "We are in orbit of Scippe. It is over.\n\nThey heard us. DiCe acknowledged the warning and thanked us by name. After that there was only noise.\n\nThe planet is still here, on an orbit no one would choose. Its satellites are mostly debris. The old maps show forty-one cities. I see lights in fourteen.\n\nThe place you were sent to, DiCe, is repeating a mayday. It is a young recording and it sounds urgent. There is also a mine someone never finished building. It has materials we could use, and it is not going anywhere.\n\nThe shuttle is ready. Choose where to land from World access.",
+    "author" : "ai"
+  },
+  "communications.campaign/arrival/leads.message" : {
+    "text" : "DiCe is calling for help. The unfinished mine has materials. The shuttle can take you to either one.",
+    "author" : "ai"
+  },
   "keys.iridan/access-codes.name" : {
     "text" : "Iridan access codes",
     "author" : "human"
@@ -502,6 +590,38 @@
   "kinds.creatures.skyfarer/drone-captured.description" : {
     "text" : "Effective combat drone.",
     "author" : "human"
+  },
+  "kinds.creatures.campaign/awakening/computer-stasis.name" : {
+    "text" : "Ship computer",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/awakening/computer-stasis.description" : {
+    "text" : "Mind of your ship. It is all around you but has the manners to speak from one place.",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/awakening/computer-bridge.name" : {
+    "text" : "Ship computer",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/awakening/computer-bridge.description" : {
+    "text" : "Mind of your ship. It is all around you but has the manners to speak from one place.",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/arrival/computer.name" : {
+    "text" : "Ship computer",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/arrival/computer.description" : {
+    "text" : "Mind of your ship. It is all around you but has the manners to speak from one place.",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/arrival/computer-warned.name" : {
+    "text" : "Ship computer",
+    "author" : "ai"
+  },
+  "kinds.creatures.campaign/arrival/computer-warned.description" : {
+    "text" : "Mind of your ship. It is all around you but has the manners to speak from one place.",
+    "author" : "ai"
   },
   "kinds.items.iridan/weapon-boser.name" : {
     "text" : "Iridan boser",
@@ -1523,6 +1643,38 @@
     "text" : "Could be accessed with right security codes.",
     "author" : "human"
   },
+  "kinds.items.nomad/decoration/console-ship.name" : {
+    "text" : "Bridge console",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/decoration/console-ship.description" : {
+    "text" : "The ship flies itself. Consoles are there to make passengers feel involved.",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/decoration/stasis-pod.name" : {
+    "text" : "Stasis pod",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/decoration/stasis-pod.description" : {
+    "text" : "Still cold from your sleep.",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/decoration/locker.name" : {
+    "text" : "Locker",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/decoration/locker.description" : {
+    "text" : "Robes and gifts for a diplomatic mission. None of it stops a bullet.",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/conduit-stasis-pod.name" : {
+    "text" : "Stasis pod",
+    "author" : "ai"
+  },
+  "kinds.items.nomad/conduit-stasis-pod.description" : {
+    "text" : "Sleep until the ship arrives to Scippe. There is no way back to this moment.",
+    "author" : "ai"
+  },
   "kinds.terrains.generic/floor.name" : {
     "text" : "Floor",
     "author" : "human"
@@ -1586,6 +1738,22 @@
   "kinds.terrains.generic/chasm.description" : {
     "text" : "Deep chasm.",
     "author" : "human"
+  },
+  "kinds.terrains.nomad/floor-ship.name" : {
+    "text" : "Ship floor",
+    "author" : "ai"
+  },
+  "kinds.terrains.nomad/floor-ship.description" : {
+    "text" : "Floor of a Nomad envoy ship.",
+    "author" : "ai"
+  },
+  "kinds.terrains.generic/space.name" : {
+    "text" : "Space",
+    "author" : "ai"
+  },
+  "kinds.terrains.generic/space.description" : {
+    "text" : "Mostly nothing.",
+    "author" : "ai"
   },
   "kinds.walls.siux/wall.name" : {
     "text" : "Wall of exotic material",
@@ -1699,6 +1867,22 @@
     "text" : "Wall designed to withstand attacks.",
     "author" : "human"
   },
+  "kinds.walls.nomad/hull-ship.name" : {
+    "text" : "Ship hull",
+    "author" : "ai"
+  },
+  "kinds.walls.nomad/hull-ship.description" : {
+    "text" : "Hull of a Nomad envoy ship. Older than most civilizations it has visited.",
+    "author" : "ai"
+  },
+  "kinds.walls.nomad/window-ship.name" : {
+    "text" : "Bridge window",
+    "author" : "ai"
+  },
+  "kinds.walls.nomad/window-ship.description" : {
+    "text" : "Thin as paper and has stopped worse things than you.",
+    "author" : "ai"
+  },
   "kinds.widgets.siux/portal.data.summonDescription" : {
     "text" : "{target} appears from storage.",
     "author" : "human"
@@ -1781,6 +1965,18 @@
   },
   "regions.scippe/dice.name" : {
     "text" : "Scippe DiCe",
+    "author" : "human"
+  },
+  "regions.campaign/kuiper-belt.name" : {
+    "text" : "Kuiper belt",
+    "author" : "ai"
+  },
+  "regions.campaign/ship.name" : {
+    "text" : "Envoy ship",
+    "author" : "ai"
+  },
+  "regions.campaign/orbit.name" : {
+    "text" : "Scippe orbit",
     "author" : "human"
   },
   "sites.scipoi/unfinished-mine/shuttle.name" : {
@@ -1875,6 +2071,14 @@
     "text" : "Iridan AI core",
     "author" : "human"
   },
+  "sites.campaign/awakening.name" : {
+    "text" : "Kuiper belt",
+    "author" : "ai"
+  },
+  "sites.campaign/ship.name" : {
+    "text" : "Envoy ship",
+    "author" : "ai"
+  },
   "spaceships.nomad.name" : {
     "text" : "Nomad ship",
     "author" : "human"
@@ -1934,5 +2138,9 @@
   "transports.nomad/spaceship.name" : {
     "text" : "Nomad spaceship",
     "author" : "human"
+  },
+  "transports.campaign/ship.name" : {
+    "text" : "Envoy ship",
+    "author" : "ai"
   }
 }

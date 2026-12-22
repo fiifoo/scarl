@@ -140,8 +140,8 @@ export const sendCreateExistingGame = game => {
     sendMessage('CreateExistingGame', {game})
 }
 
-export const sendCreateNewGame = player => {
-    sendMessage('CreateNewGame', {player})
+export const sendCreateNewGame = (player, scenario) => {
+    sendMessage('CreateNewGame', {player, scenario})
 }
 
 const sendMessage = (type, data = {}) => {

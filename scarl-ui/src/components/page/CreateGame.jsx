@@ -1,8 +1,9 @@
 import React from 'react'
 import Header from '../Header.jsx'
+import { getScenarioName, scenarios } from '../../game/scenarios'
 import { formatDateTime } from '../../utils/date'
 
-const NewGame = ({player, createNewGame, setNewGamePlayer}) => (
+const NewGame = ({player, scenario, createNewGame, setNewGamePlayer, setNewGameScenario}) => (
     <div className="text-center">
         <h4>New Game</h4>
         <form className="form-inline" onSubmit={createNewGame}>
@@ -21,6 +22,18 @@ const NewGame = ({player, createNewGame, setNewGamePlayer}) => (
                     Create
                 </button>
             </div>
+            <div style={{marginTop: '1em'}}>
+                {scenarios.map(({id, name}) => (
+                    <label key={id} style={{margin: '0 0.7em', fontWeight: 'normal'}}>
+                        <input
+                            type="radio"
+                            name="create-game-scenario"
+                            checked={scenario === id}
+                            onChange={() => setNewGameScenario(id)} />
+                        {' '}{name}
+                    </label>
+                ))}
+            </div>
         </form>
     </div>
 )
@@ -29,7 +42,10 @@ const ExistingGames = ({games, createExistingGame}) => {
 
     const renderGame = game => (
         <tr key={game.id}>
-            <td>{game.player}</td>
+            <td>
+                {game.player}
+                <div className="text-muted">{getScenarioName(game.scenario)}</div>
+            </td>
             <td>{formatDateTime(game.createdAt)}</td>
             <td>{formatDateTime(game.lastPlayedAt)}</td>
             <td>
@@ -74,14 +90,14 @@ const ExistingGamesIf = props => (
     )
 )
 
-const CreateGame = ({error, games, player, createExistingGame, createNewGame, setNewGamePlayer}) => (
+const CreateGame = ({error, games, createExistingGame, ...newGame}) => (
     <div>
         <Header />
         <div style={{maxWidth: 500, marginLeft: 'auto', marginRight: 'auto'}}>
             <div className="panel panel-default">
                 <div className="panel-body">
                     {error && <div className="alert alert-danger">Creating game failed.</div>}
-                    <NewGame player={player} createNewGame={createNewGame} setNewGamePlayer={setNewGamePlayer} />
+                    <NewGame {...newGame} />
                     <ExistingGamesIf games={games} createExistingGame={createExistingGame} />
                 </div>
             </div>

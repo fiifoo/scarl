@@ -112,12 +112,21 @@ object WorldInfo {
   def apply(state: RunState): WorldInfo = {
     WorldInfo(
       site = state.game.area,
-      regions = state.game.world.assets.regions,
+      regions = regions(state.game.world, state.game.area),
       sites = state.game.world.assets.sites,
       transportRegions = state.game.world.transports,
       transports = state.game.world.assets.transports,
       system = state.game.world.system
     )
+  }
+
+  // Assets have the regions of all worlds.
+  private def regions(world: WorldState, area: SiteId): Map[RegionId, Region] = {
+    val hubs = world.transports.keys flatMap world.assets.transports.get map (_.hub)
+    val sites = (world.conduits.values flatMap (x => List(x.source, x.target))) ++ hubs ++ List(area)
+    val ids = (sites map (world.assets.sites(_).region)).toSet ++ world.transports.values
+
+    world.assets.regions filter (x => ids.contains(x._1))
   }
 }
 

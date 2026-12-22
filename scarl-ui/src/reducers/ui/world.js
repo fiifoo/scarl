@@ -28,7 +28,8 @@ export default (state = initial, action) => {
         case types.CONNECTION_CLOSED: {
             return initial
         }
-        case types.RECEIVE_GAME_START: {
+        case types.RECEIVE_GAME_START:
+        case types.RECEIVE_AREA_CHANGE: {
             const body = getCurrentStellarBody(WorldInfo.read(action.data))
 
             return body ? state.setIn(['systemView', 'center'], body.position) : state

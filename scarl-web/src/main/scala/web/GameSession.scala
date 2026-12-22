@@ -3,7 +3,7 @@ package web
 import game.{CreateGame, SaveGame}
 import io.github.fiifoo.scarl.game.api.InMessage
 import io.github.fiifoo.scarl.game.{CalculateBrains, RunState}
-import io.github.fiifoo.scarl.world.WorldAssets
+import io.github.fiifoo.scarl.world.{WorldAssets, WorldId}
 import models.json.{ReadInMessage, WriteOutMessage}
 import play.api.libs.json.{JsValue, Json}
 
@@ -15,10 +15,10 @@ import scala.scalajs.js.annotation.JSExport
   * One running game. Replaces the old server side GameInstance: same message loop, but out messages go to the
   * emit callback (a JSON array string per batch, as the WebSocket used to send them).
   */
-class GameSession(assets: WorldAssets, save: Option[JsValue], emit: js.Function1[String, Unit]) {
+class GameSession(assets: WorldAssets, save: Option[JsValue], world: WorldId, emit: js.Function1[String, Unit]) {
 
   private val saveGame = new SaveGame
-  private var state: RunState = CreateGame(assets, save)
+  private var state: RunState = CreateGame(assets, save, world)
   state = this.sendMessages(state)
 
   @JSExport

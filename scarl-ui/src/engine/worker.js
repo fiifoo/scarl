@@ -6,6 +6,7 @@
 // 'json' is the same JSON array of {type, data} messages the server used to send.
 
 import { buildAssets, startGame } from 'scarl-engine'
+import { DEFAULT_SCENARIO } from '../game/scenarios'
 import { deleteGame, getGame, listGames, putGame } from './gameStore'
 
 const LOCK_PREFIX = 'scarl-game-'
@@ -73,7 +74,14 @@ const fail = async () => {
 const createGame = async ({type, data}) => {
     if (type === 'CreateNewGame') {
         const timestamp = now()
-        game = {id: Date.now(), player: data.player, save: null, createdAt: timestamp, lastPlayedAt: timestamp}
+        game = {
+            id: Date.now(),
+            player: data.player,
+            scenario: data.scenario,
+            save: null,
+            createdAt: timestamp,
+            lastPlayedAt: timestamp,
+        }
     } else if (type === 'CreateExistingGame') {
         game = await getGame(data.game)
     } else {
@@ -86,7 +94,7 @@ const createGame = async ({type, data}) => {
     }
 
     try {
-        session = startGame(assets, game.save, emit)
+        session = startGame(assets, game.save, game.scenario || DEFAULT_SCENARIO, emit)
     } catch (error) {
         console.error(error)
 

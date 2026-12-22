@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux'
-import { createExistingGame, createNewGame, setNewGamePlayer } from '../../actions/createActions'
+import { createExistingGame, createNewGame, setNewGamePlayer, setNewGameScenario } from '../../actions/createActions'
 import CreateGame from './CreateGame.jsx'
 
 const ComponentIf = ({connection, created, ...props}) => (
@@ -18,10 +18,12 @@ const GameContainer = connect(
         error: state.ui.create.error,
         games: state.games,
         player: state.ui.create.player,
+        scenario: state.ui.create.scenario,
     }), {
         createExistingGame,
         createNewGame,
         setNewGamePlayer,
+        setNewGameScenario,
     }
 )(ComponentIf)
 

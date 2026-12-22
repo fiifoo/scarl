@@ -56,6 +56,8 @@ The **player** is a Nomad envoy, sent to the system in a personal ship. DiCe is 
 
 ### 1. Awakening
 
+*Implemented, together with the choice and the arrival: world `campaign`, ids starting with `campaign/`.*
+
 The ship computer wakes the player early, in the Kuiper belt of the system. There is a gravitational anomaly among the
 comets and other minor bodies.
 
@@ -66,6 +68,9 @@ one of the system's two stars. All orbits will be destabilized and radiation fro
 ### 2. Choice
 
 The player either informs the authorities or remains silent. Either way they continue to Scippe.
+
+A warning sets the goal `campaign/warned`. Silence sets nothing. Going back to stasis without talking to the computer
+counts as silence.
 
 ### 3. Arrival
 
@@ -180,11 +185,13 @@ there. The first matching variant wins, so a "helped" variant listed before "ove
 
 ## Conflicts
 
-1. **The campaign has no start of its own.** It shares a world with the existing scenario and starts from the Iridan
-   assault. A new game always uses the first world in the data. The campaign needs its own world and a way to choose it.
-2. **The existing scenario does not fit the campaign timeline as such.** In it Scippe is at open war with the Iridans
+1. **The existing scenario does not fit the campaign timeline as such.** In it Scippe is at open war with the Iridans
    and Nomads are helping. Its ending text calls it a simulation, so it could be exactly that: something the envoy runs
    aboard the ship. Or it is just unrelated.
+2. **Orbits are not broken yet.** The ship computer says so, but the campaign uses the same undisturbed solar system as
+   the existing scenario. It also still has two test planets.
+3. **People don't know about the warning.** Only the arrival on the ship depends on it so far.
+4. **The existing scenario still gives access to DiCe and the mine**, from the time when it was the only start.
 
 ## Open questions
 
