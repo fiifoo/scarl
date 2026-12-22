@@ -231,9 +231,16 @@ const seekTarget = (missile = false) => (dispatch, getState) => {
     }
 }
 
-const changeMode = mode => dispatch => dispatch({
-    type: types.CHANGE_GAME_MODE,
-    mode,
+const changeMode = mode => dispatch => dispatch((dispatch, getState) => {
+    // Only way forward from ended game is the game over screen.
+    if (getState().game.over && mode !== modes.GAME_OVER_SCREEN) {
+        return
+    }
+
+    dispatch({
+        type: types.CHANGE_GAME_MODE,
+        mode,
+    })
 })
 
 const isUseScannerAction = (getState, type, data) => {

@@ -23,6 +23,7 @@ const validModes = Set([
 
 const preventMouseModes = Set([
     modes.COMMUNICATE,
+    modes.GAME_OVER,
 ])
 
 const _autoMove = location => (dispatch, getState) => {
