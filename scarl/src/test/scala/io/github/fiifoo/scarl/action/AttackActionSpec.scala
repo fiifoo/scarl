@@ -15,7 +15,7 @@ import scala.Ordering.Double.TotalOrdering
 class AttackActionSpec extends AnyFlatSpec with Matchers {
 
   "AttackAction" should "damage creatures" in {
-    var s = TestCreatureFactory.generate(State(), 2, TestCreatureFactory.create(behavior = TestAttackTactic))
+    var s = TestCreatureFactory.generate(State(), 2, TestCreatureFactory.create(health = 1000, behavior = TestAttackTactic))
 
     var damage1 = 0.0
     var damage2 = 0.0

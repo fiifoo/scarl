@@ -7,7 +7,7 @@ import io.github.fiifoo.scarl.area.{Area, AreaId}
 import io.github.fiifoo.scarl.core.State
 import io.github.fiifoo.scarl.core.assets._
 import io.github.fiifoo.scarl.core.creature.{Faction, FactionId}
-import io.github.fiifoo.scarl.core.entity.{ActorQueue, Creature, SafeCreatureId}
+import io.github.fiifoo.scarl.core.entity.{ActorQueue, Creature, SafeCreatureId, Selectors}
 import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.core.kind._
 import io.github.fiifoo.scarl.core.math.Rng
@@ -121,7 +121,7 @@ case class CombatPowerSimulation(matches: Int = 25,
   private def calculateScore(instance: State, opponents: Set[SafeCreatureId]): Double = {
     (opponents foldLeft 0.0) ((score, opponent) => {
       score + (opponent(instance) map (opponent => {
-        opponent.damage / opponent.stats.health.max
+        opponent.damage / Selectors.getCreatureStats(instance)(opponent.id).health.max
       }) getOrElse 1.0)
     })
   }
