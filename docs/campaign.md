@@ -18,6 +18,15 @@ The existing scenario (assault on the Iridan AI core) is separate, finished and 
   goes into variety: multiple endings and dynamic events.
 - **Runs differ.** The same situation sometimes goes differently, which makes replaying worthwhile after both a win and
   a loss. What the Iridans end up doing is the first example.
+- **Places change by being replaced.** When something significant changes, the old version of an area is gone and a newly
+  generated one takes its place, with its own people and conversations. If the player has not been there yet, they only
+  ever see the new version. Same idea as doors, where a closed door is replaced by an open one. Only small differences
+  in conversations need to be based on goals.
+
+### Way of working
+
+Endings are left open for now. Lore and factions are fleshed out first to see where they lead. In parallel, some content
+is made for the beginning of the campaign to learn how content creation works in practice.
 
 ## Story
 
@@ -150,16 +159,22 @@ Exists:
 - Areas are filled randomly from themed rooms, creatures and items.
 - Actions and conversations can set goals. A region can have variants which require goals and swap its areas (DiCe gate
   does).
+- Conversations can set a goal with a given probability. This is enough to roll something for the whole run, such as the
+  mood of the Iridans, in the first conversation of the game.
+- Conversations remember what has been said and move on, but only within the same area.
 
 Missing:
 
-- Nothing is rolled for the whole run at the start, such as the mood of the Iridans. Starting a run with some randomly
-  picked goals would be enough, since variants already react to goals.
+- **Replacing visited areas.** A region locks its variant on the first visit. It should be checked again when the player
+  enters the region from outside, and if the variant has changed, the stored areas and maps of the region dropped so
+  that they are generated again. Anything left there is lost.
+- Conversations and their choices can't require goals.
 - Goals are only on or off. Several small nudges can't add up to a tipping point.
-- Conversations can't depend on goals, so people don't know what has happened elsewhere.
-- A region locks its variant on the first visit. Nothing changes in places the player has already been to.
 - Nothing happens on its own as time passes, although travel does take time.
 - There are no endings. A run ends only in death.
+
+Once visited areas can be replaced, DiCe gate would become overrun after the mine even if the player has already helped
+there. The first matching variant wins, so a "helped" variant listed before "overrun" solves this.
 
 ## Conflicts
 
