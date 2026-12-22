@@ -29,6 +29,9 @@ facility on the planet is called **DiCe**.
 **Ayres Convention** is a galactic agreement which says that going full replicator is a bad idea, and that anyone doing
 so will be collectively exterminated.
 
+**Iridans** are a machine collective and by their nature always suspected of breaking the convention. They know it, and
+are defensive about it.
+
 The **player** is a Nomad envoy, sent to the system in a personal ship. DiCe is their destination.
 
 ### 1. Awakening
@@ -54,6 +57,12 @@ there are three leads:
 | Signal from a crash site directly below | Sort of a tutorial and initial source of resources, if the player chooses to go | Not implemented |
 | Urgent mayday from DiCe | The original destination | Partly implemented |
 | Scans of a nearby mining site | Materials | Implemented |
+
+### Iridan temptation
+
+With the system in turmoil, the Iridans might seize the situation: consume the whole system and cover all traces of it.
+That would break Ayres Convention. When the game starts they are thinking about it but nothing is decided, and it is not
+a fixed outcome.
 
 ## What the game already says
 
@@ -84,8 +93,7 @@ there are three leads:
 
 - A mine construction site, overrun by Scipoi. At the bottom an Iridan prospector is claiming the site.
 - The prospector apologizes for attacking a Nomad and gives up the claim. If accused, it admits a "minor violation of
-  Ayres Convention" and says that extraordinary times require non-standard actions. Given what the convention is about,
-  this is a much more serious admission than it sounds.
+  Ayres Convention" and says that extraordinary times require non-standard actions. It is defensive because Iridans are suspects by default.
 - Reward is a large source of materials for the ship (goal `generic/gain-ship-materials`).
 
 ### Factions
@@ -138,8 +146,9 @@ Simulated with 10 solar masses at 10 % of light speed, passing Beta Thales B:
 - What crashed below, and is anyone alive?
 - What does DiCe stand for?
 - Where is BTG during all this, and what is left of it?
-- How far have the Iridans gone against Ayres Convention? They have factories, and swarms built on site from improvised
-  materials. The Skyfarers have similar swarms.
+- What tips the Iridans one way or the other? Can the player affect it, and can they notice it happening?
+- Would the Iridans have to silence the player too, as a witness and a Nomad?
+- Skyfarers also build swarms on site from improvised materials. Are they suspects as well?
 - Who enforces the convention when help is years away? Is that why everyone is so careful with Nomads?
 - Are the Scipoi native to Scippe? Why do they attack now?
 - What is the player working towards after the first three sites?
