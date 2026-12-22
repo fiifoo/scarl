@@ -48,5 +48,8 @@ Without an author the command only checks the texts. The build fails if any text
 
 ## Deployment
 
+Development happens in `dev`. `master` is the published game. Saves only load with the same game data they were made
+with, so publishing changed data makes existing saves unusable.
+
 Pushing to `master` builds everything and deploys to GitHub Pages (`.github/workflows/pages.yml`): the game at the
 site root, the admin under `admin/`. Enable Pages with source "GitHub Actions" in the repository settings.
