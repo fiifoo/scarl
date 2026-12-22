@@ -48,8 +48,16 @@ Without an author the command only checks the texts. The build fails if any text
 
 ## Deployment
 
-Development happens in `dev`. `master` is the published game. Saves only load with the same game data they were made
-with, so publishing changed data makes existing saves unusable.
+Development happens in `dev`. `master` is the published game.
+
+Players have saved games, which need to load in the new version:
+
+- Do not remove or rename ids in the game data (creatures, items, areas and so on) that a save may refer to.
+- When adding a field to anything that is saved, make it optional.
+- `scarl-web/src/test/resources/saves` has real saves of released versions and `SaveGameSpec` checks that they load. Add
+  one when a release introduces something new to saves.
+
+Areas already visited stay as they were when the game was saved. New data shows up in areas generated after that.
 
 Pushing to `master` builds everything and deploys to GitHub Pages (`.github/workflows/pages.yml`): the game at the
 site root, the admin under `admin/`. Enable Pages with source "GitHub Actions" in the repository settings.

@@ -5,19 +5,16 @@ import io.github.fiifoo.scarl.world.WorldAssets
 import models.GameSave
 import play.api.libs.json.JsValue
 
+/**
+  * Saves refer to game data by ids, so a save made with older game data loads as long as the ids it uses still exist.
+  */
 object LoadGame {
 
   def apply(assets: WorldAssets)(json: JsValue): GameState = {
     val data = GameSave.format.reads(json).get
 
-    val gameState = Load(data.state.copy(world = data.state.world.copy(
+    Load(data.state.copy(world = data.state.world.copy(
       assets = assets
     )))
-
-    if (data.checkHashCode != gameState.hashCode) {
-      throw new Exception("Corrupt save data.")
-    }
-
-    gameState
   }
 }

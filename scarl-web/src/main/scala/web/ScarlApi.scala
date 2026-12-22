@@ -19,7 +19,7 @@ object ScarlApi {
   }
 
   /**
-    * Starts a new game in the given world (save null or undefined) or loads one. Throws if the save is corrupt.
+    * Starts a new game in the given world (save null or undefined) or loads one. Throws if the save can't be read.
     */
   @JSExportTopLevel("startGame")
   def startGame(assets: WorldAssets, save: js.UndefOr[String], world: String, emit: js.Function1[String, Unit]): GameSession = {

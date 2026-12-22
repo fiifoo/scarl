@@ -20,7 +20,7 @@ class SaveGame {
   def apply(state: RunState): String = {
     val game = EndGame(state)
 
-    s"""{"state":${this.write(game)},"checkHashCode":${game.hashCode}}"""
+    s"""{"state":${this.write(game)}}"""
   }
 
   private def write(game: GameState): String = {
