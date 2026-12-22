@@ -1,0 +1,1938 @@
+{
+  "communications.siux/diplomat/main.message" : {
+    "text" : "Interfacing... A Nomad, I have erred.\n\nSituation here became chaotic and I had to defend myself blindly. Please accept my apology and spare me. My defences will no longer bother you, if any remain.",
+    "author" : "human"
+  },
+  "communications.siux/diplomat/main.choices.0.description" : {
+    "text" : "Accept apology",
+    "author" : "human"
+  },
+  "communications.siux/diplomat/main.choices.1.description" : {
+    "text" : "Kill diplomat",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/greet.message" : {
+    "text" : "Please do not attack.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/overrun.message" : {
+    "text" : "Everyone out there's dead aren't they? We tried to stop them but with this shit equipment it was hopeless and had to barricade here.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/overrun.choices.0.description" : {
+    "text" : "Ask about situation.",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/main.message" : {
+    "text" : "You are a Nomad.\n\n...\n\nThis was not expected. Iridan do not wish conflict with the Nomads. Attack against you was unintentional.\n\nYou are here for this source of materials are you not. As a reparation we will relinquish our claim for this particular site.",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/main.choices.0.description" : {
+    "text" : "Respond cordially",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/main.choices.1.description" : {
+    "text" : "Respond accusively",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/main-fix-gate.message" : {
+    "text" : "You will? Amazing.\n\nI will coordinate repairs with your machines and see you inside afterwards.",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/bye.message" : {
+    "text" : "This site is yours.",
+    "author" : "human"
+  },
+  "communications.generic/death-pain.message" : {
+    "text" : "Cries in pain",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-security/door/overrun.message" : {
+    "text" : "Finally! ... \n\nBTG? No. Who the hell are you? Never mind. Just come in since you made it this far and we are fucked anyway.",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/main-cordial.message" : {
+    "text" : "We are pleased for this settlement.\n\nSituation in this system is extraordinary. I am sure we will find solutions to benefit all parties in the future.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/default.message" : {
+    "text" : "Damn, we sure appreciate you got here when you did. Whoever you are. \n\nWe don't stand a chance against the Scipoi with our equipment and haven't heard anything from BTG.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/default.choices.0.description" : {
+    "text" : "Ask about situation.",
+    "author" : "human"
+  },
+  "communications.nomad/apparition.message" : {
+    "text" : "Victory!\n\nLooks like creator of this simulation did not implement any way to end it. Sorry about that. Anyway, this is the end. Or beginning of eternity if you look it like that.",
+    "author" : "human"
+  },
+  "communications.scippe/liason-greet.message" : {
+    "text" : "Finally. I've been told to assist you.",
+    "author" : "human"
+  },
+  "communications.generic/farewell-repeatable.message" : {
+    "text" : "Farewell.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/main.message" : {
+    "text" : "Orbital and surface solar collectors are gone and so is our main power network. Everything still operational runs on emergency power.\n\nLift down to main DiCe levels is operational and I can give you security access. I expect things down there to be quite chaotic. Because of Scipoi of course but also not all visitors there are, well, very diplomatic and might have seized the opportunity.\n\nGate to DiCe Negotiations was hit by orbital debris and I lack both resources and machinery to repair it.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/main.choices.0.description" : {
+    "text" : "Leave.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/main.choices.1.description" : {
+    "text" : "Provide materials and machines from ship for gate repairs.",
+    "author" : "human"
+  },
+  "communications.scippe/liason.message" : {
+    "text" : "Iridan Collective AI core is somewhere down there.\n\nOur troops will help you with surface assault but can't follow you deeper. They've been thrown to fighting from whatever life they had. Please try to keep some of them alive.\n\nYou can choose your landing site near Iridan tech laboratories or communications relay. There's bound to some mining activity there too. Iridans use shitload of resources.\n\nGood luck.",
+    "author" : "human"
+  },
+  "communications.iridan/unfinished-mine/prospector/main-accuse.message" : {
+    "text" : "Your position is understandable.\n\nWe repeat our apology for this minor violation of Ayres Convention. Situation in this system is extraordinary and extraordinary times require non-standard actions.",
+    "author" : "human"
+  },
+  "communications.placeholder.message" : {
+    "text" : "Just holding space here.",
+    "author" : "human"
+  },
+  "communications.scippe/dice/gate-officer/bye.message" : {
+    "text" : "Stay safe.",
+    "author" : "human"
+  },
+  "keys.iridan/access-codes.name" : {
+    "text" : "Iridan access codes",
+    "author" : "human"
+  },
+  "keys.scippe/dice/access-codes.name" : {
+    "text" : "DiCe access codes",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/scout.name" : {
+    "text" : "Iridan scout",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/scout.description" : {
+    "text" : "Elusive machine with ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-damager-2.name" : {
+    "text" : "Iridan eagle",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-damager-2.description" : {
+    "text" : "Deadly machine with strong ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/biojack-burn.name" : {
+    "text" : "Skyfarer biojack",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/biojack-burn.description" : {
+    "text" : "Neurally slaved via network. Armed with chemical flamethrower.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/dice/gate-officer/overrun.name" : {
+    "text" : "Gate security officer",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/dice/gate-officer/overrun.description" : {
+    "text" : "Bearded man in officer uniform.",
+    "author" : "human"
+  },
+  "kinds.creatures.player.name" : {
+    "text" : "Player",
+    "author" : "human"
+  },
+  "kinds.creatures.player.description" : {
+    "text" : "It's you.",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/missile-smart.name" : {
+    "text" : "Missile",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/missile-smart.description" : {
+    "text" : "Explosive missile capable of path finding.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/security.name" : {
+    "text" : "Scippe security",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/security.description" : {
+    "text" : "Standard security with non-lethal weapons.",
+    "author" : "human"
+  },
+  "kinds.creatures.siux/drone.name" : {
+    "text" : "Siux drone",
+    "author" : "human"
+  },
+  "kinds.creatures.siux/drone.description" : {
+    "text" : "Effective combat drone.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/scout-2.name" : {
+    "text" : "Iridan hunter",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/scout-2.description" : {
+    "text" : "Deadly hunter machine with ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/civilian.name" : {
+    "text" : "Scippe civilian",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/civilian.description" : {
+    "text" : "Unarmed civilian.",
+    "author" : "human"
+  },
+  "kinds.creatures.siux/turret.name" : {
+    "text" : "Siux turret",
+    "author" : "human"
+  },
+  "kinds.creatures.siux/turret.description" : {
+    "text" : "Stationary weapons platform.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ai-core.name" : {
+    "text" : "Iridan AI core",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ai-core.description" : {
+    "text" : "Central AI substrate.",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/missile.name" : {
+    "text" : "Missile",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/missile.description" : {
+    "text" : "Explosive missile.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-armored.name" : {
+    "text" : "Iridan tortoise",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-armored.description" : {
+    "text" : "Heavily armored machine with melee attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/unfinished-mine/prospector.name" : {
+    "text" : "Iridan prospector",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/unfinished-mine/prospector.description" : {
+    "text" : "Machine specialized for preparing mining sites for excavation.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/control-freak.name" : {
+    "text" : "Skyfarer control freak",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/control-freak.description" : {
+    "text" : "Usually accompanied by biojacks whom he controls rather freakily.",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/missile.name" : {
+    "text" : "Unstable chemicals",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/missile.description" : {
+    "text" : "Explosive missile.",
+    "author" : "human"
+  },
+  "kinds.creatures.siux/diplomat.name" : {
+    "text" : "Siux diplomat",
+    "author" : "human"
+  },
+  "kinds.creatures.exodus/carapace.name" : {
+    "text" : "Exodus carapace",
+    "author" : "human"
+  },
+  "kinds.creatures.exodus/carapace.description" : {
+    "text" : "Integrates defeated enemy technology to self. Heavily armored.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/shooter.name" : {
+    "text" : "Scippe shooter",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/shooter.description" : {
+    "text" : "Untrained soldier with bad equipment.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/liaison.name" : {
+    "text" : "Scippe Irregulars liaison",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/liaison.description" : {
+    "text" : "Contact personnel of Scippe Irregulars.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/dice/gate-officer/default.name" : {
+    "text" : "Gate security officer",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/dice/gate-officer/default.description" : {
+    "text" : "Bearded man in officer uniform.",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/apparition.name" : {
+    "text" : "Ghostly apparition",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/apparition.description" : {
+    "text" : "???",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-damager.name" : {
+    "text" : "Iridan tiger",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-damager.description" : {
+    "text" : "Machine with strong melee attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/swarm.name" : {
+    "text" : "Skyfarer swarm",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/swarm.description" : {
+    "text" : "Low cost machine usually built on site from improvised materials.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/biojack-stun.name" : {
+    "text" : "Skyfarer biojack",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/biojack-stun.description" : {
+    "text" : "Neurally slaved via network. Armed with lethal stun rifle.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone.name" : {
+    "text" : "Skyfarer drone",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone.usable.data.transformDescription" : {
+    "text" : "Drone shuts down.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone.description" : {
+    "text" : "Effective combat drone.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/security-drone.name" : {
+    "text" : "Scippe security drone",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/security-drone.description" : {
+    "text" : "Security drone with non-lethal weapons.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-evasive.name" : {
+    "text" : "Iridan sparrow",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-evasive.description" : {
+    "text" : "Evasive machine with ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/turret.name" : {
+    "text" : "Iridan turret",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/turret.description" : {
+    "text" : "Stationary weapons platform.",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/youngling.name" : {
+    "text" : "Scipoi youngling",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/youngling.description" : {
+    "text" : "Fast animal with melee attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/turret.name" : {
+    "text" : "Nomad turret",
+    "author" : "human"
+  },
+  "kinds.creatures.nomad/turret.description" : {
+    "text" : "Stationary weapons platform.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/blacksmith.name" : {
+    "text" : "Skyfarer blacksmith",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/blacksmith.description" : {
+    "text" : "Master of manufacturing.",
+    "author" : "human"
+  },
+  "kinds.creatures.player-god.name" : {
+    "text" : "Player",
+    "author" : "human"
+  },
+  "kinds.creatures.player-god.description" : {
+    "text" : "It's you.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/clone.name" : {
+    "text" : "Skyfarer clone",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/clone.description" : {
+    "text" : "Single-minded thing bred for a task.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-damager-2.name" : {
+    "text" : "Iridan bear",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-damager-2.description" : {
+    "text" : "Deadly machine with strong melee attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/turret.name" : {
+    "text" : "Scippe security turret",
+    "author" : "human"
+  },
+  "kinds.creatures.scippe/civilians/turret.description" : {
+    "text" : "Non-lethal weapons platform.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-fast.name" : {
+    "text" : "Iridan wolf",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/melee-fast.description" : {
+    "text" : "Fast machine with melee attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/crawler.name" : {
+    "text" : "Scipoi crawler",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/crawler.description" : {
+    "text" : "Crawls in floor protected by its armor until it attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.test/placeholder.name" : {
+    "text" : "Placeholder",
+    "author" : "human"
+  },
+  "kinds.creatures.test/placeholder.description" : {
+    "text" : "Holds place.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-armored.name" : {
+    "text" : "Iridan owl",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-armored.description" : {
+    "text" : "Heavily armored machine with ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/avatar.name" : {
+    "text" : "Iridan avatar",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/avatar.description" : {
+    "text" : "Avatar of central AI substrate.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/swarm.traits.events.death.data.power.data.createDescription" : {
+    "text" : "Swarm replicates on death.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/swarm.name" : {
+    "text" : "Iridan swarm",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/swarm.description" : {
+    "text" : "Low cost machine usually built on site from improvised materials.",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-damager.name" : {
+    "text" : "Iridan raven",
+    "author" : "human"
+  },
+  "kinds.creatures.iridan/ranged-damager.description" : {
+    "text" : "Machine with strong ranged attacks.",
+    "author" : "human"
+  },
+  "kinds.creatures.exodus/invertebrate.name" : {
+    "text" : "Exodus invertebrate",
+    "author" : "human"
+  },
+  "kinds.creatures.exodus/invertebrate.description" : {
+    "text" : "Integrates defeated enemy technology to self. Highly morphic regenerating body.",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/worker.name" : {
+    "text" : "Scipoi worker",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/worker.description" : {
+    "text" : "Weird looking animal with very unstable chemical processes.",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/builder.name" : {
+    "text" : "Scipoi builder",
+    "author" : "human"
+  },
+  "kinds.creatures.scipoi/builder.description" : {
+    "text" : "Weird looking animal with very unstable chemical processes.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone-captured.name" : {
+    "text" : "Skyfarer drone",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone-captured.usable.data.transformDescription" : {
+    "text" : "Drone shuts down.",
+    "author" : "human"
+  },
+  "kinds.creatures.skyfarer/drone-captured.description" : {
+    "text" : "Effective combat drone.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/weapon-boser.name" : {
+    "text" : "Iridan boser",
+    "author" : "human"
+  },
+  "kinds.items.iridan/weapon-boser.description" : {
+    "text" : "Fires a beam of concentrated bosons.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-infiltration.name" : {
+    "text" : "Nomad infiltration legs",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-infiltration.description" : {
+    "text" : "Agile leg armor with superb speed.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-tunnel-down.name" : {
+    "text" : "Tunnel downwards",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-tunnel-down.description" : {
+    "text" : "Natural passageway.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-assault.name" : {
+    "text" : "Nomad assault armor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-assault.description" : {
+    "text" : "Heavy duty body armor with decent power source.",
+    "author" : "human"
+  },
+  "kinds.items.exodus/components-machinery.name" : {
+    "text" : "Exodus machinery",
+    "author" : "human"
+  },
+  "kinds.items.exodus/components-machinery.usable.data.description" : {
+    "text" : "You disassemble device for components.",
+    "author" : "human"
+  },
+  "kinds.items.exodus/components-machinery.description" : {
+    "text" : "Contains usefull components.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-closed.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-closed.trap.data.hitDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target}.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-closed.trap.data.deflectDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target} with no effect.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-closed.trap.data.missDescription" : {
+    "text" : "Electrical surge emanates from lock narrowly missing {target}.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-closed.description" : {
+    "text" : "Could be accessed with right security codes.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deploy-explosive-mine.name" : {
+    "text" : "Nomad mines",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deploy-explosive-mine.description" : {
+    "text" : "Deploys smart mines.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/materials-equipment.name" : {
+    "text" : "Skyfarer equipment",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/materials-equipment.usable.data.description" : {
+    "text" : "You disassemble device for components.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/materials-equipment.description" : {
+    "text" : "Could be recycled for materials.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/conduit-shuttle-exit.name" : {
+    "text" : "Shuttle exit",
+    "author" : "human"
+  },
+  "kinds.items.nomad/conduit-shuttle-exit.description" : {
+    "text" : "Exit of Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-up-labs.name" : {
+    "text" : "Stairs up to tech laboratories",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-up-labs.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-smart-gun-merged.name" : {
+    "text" : "Skyfarer smart gun (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-smart-gun-merged.description" : {
+    "text" : "Fires rounds of piercing bullets with effective targeting system.",
+    "author" : "human"
+  },
+  "kinds.items.siux/portal-empty.name" : {
+    "text" : "Siux drone storage (empty)",
+    "author" : "human"
+  },
+  "kinds.items.siux/portal-empty.description" : {
+    "text" : "Storage space for a number of combat drones.",
+    "author" : "human"
+  },
+  "kinds.items.siux/portal.name" : {
+    "text" : "Siux drone storage",
+    "author" : "human"
+  },
+  "kinds.items.siux/portal.description" : {
+    "text" : "Storage space for a number of combat drones.",
+    "author" : "human"
+  },
+  "kinds.items.old/healing-chamber.name" : {
+    "text" : "Healing chamber",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-infiltration.name" : {
+    "text" : "Nomad infiltration arms",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-infiltration.description" : {
+    "text" : "Agile hand armor with decent hand coordination and hacking spikes.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.name" : {
+    "text" : "Laser trap",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.trap.data.hitDescription" : {
+    "text" : "Laser beam shoots from ceiling and hits {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.trap.data.deflectDescription" : {
+    "text" : "Laser beam shoots from ceiling and hits {target} with no effect.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.trap.data.missDescription" : {
+    "text" : "Laser beam shoots from ceiling narrowly missing {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.usable.data.removeDescription" : {
+    "text" : "Trap is disabled.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-laser.description" : {
+    "text" : "Trap hidden in ceiling.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-laser-light.name" : {
+    "text" : "Nomad light laser",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-laser-light.description" : {
+    "text" : "Fires a beam of concentrated photons.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-body-heavy-merged.name" : {
+    "text" : "Skyfarer heavy armor (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-body-heavy-merged.description" : {
+    "text" : "Heavy duty body armor.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/components-machinery.name" : {
+    "text" : "Skyfarer machinery",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/components-machinery.usable.data.description" : {
+    "text" : "You disassemble device for components.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/components-machinery.description" : {
+    "text" : "Contains usefull components.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-timed-active.name" : {
+    "text" : "Nomad explosive",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-timed-active.usable.data.removeDescription" : {
+    "text" : "Explosive deactivates.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-timed-active.description" : {
+    "text" : "Timed explosive about to explode.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/deflector-merged.name" : {
+    "text" : "Iridan deflector (merged)",
+    "author" : "human"
+  },
+  "kinds.items.iridan/deflector-merged.description" : {
+    "text" : "Somewhat cumbersome high quality deflector.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.name" : {
+    "text" : "Immobilizing trap",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.hitDescription" : {
+    "text" : "Threads spring from floor to grapple {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.deflectDescription" : {
+    "text" : "Threads spring from floor to grapple {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.missDescription" : {
+    "text" : "Threads spring from floor to grapple {target} but miss.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.usable.data.removeDescription" : {
+    "text" : "Trap is disabled.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-immobilizing-trigger.description" : {
+    "text" : "Trap hidden in floor.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-cargo-lift-up.name" : {
+    "text" : "Lift up",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-cargo-lift-up.description" : {
+    "text" : "Lift for transporting cargo.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-open.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-open.description" : {
+    "text" : "Could be accessed with right security codes.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter-active.name" : {
+    "text" : "Skyfarer antimatter explosive",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter-active.usable.data.transformDescription" : {
+    "text" : "Explosive deactivates.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter-active.description" : {
+    "text" : "Timed explosive about to explode.",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-measurement-device.name" : {
+    "text" : "Measurement device",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-measurement-device.usable.data.description" : {
+    "text" : "You disassemble device for components.",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-measurement-device.description" : {
+    "text" : "Contains usefull components.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-envoy.name" : {
+    "text" : "Nomad envoy arms",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-envoy.description" : {
+    "text" : "Standard nomad first contact apparel.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/gate-security/door-coms/overrun.name" : {
+    "text" : "Door communications panel",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/gate-security/door-coms/overrun.description" : {
+    "text" : "Appears to be online.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-whip-plasma-merged.name" : {
+    "text" : "Skyfarer plasma whip (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-whip-plasma-merged.description" : {
+    "text" : "Weird technology forcing plasma to concentrate as a whip.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine.name" : {
+    "text" : "Skyfarer mine",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine.usable.data.transformDescription" : {
+    "text" : "Mine activates.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine.description" : {
+    "text" : "Smart mine.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-blade.name" : {
+    "text" : "Nomad blade",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-blade.description" : {
+    "text" : "Blade with a nanotech edge.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-closed.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-closed.trap.data.hitDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target}.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-closed.trap.data.deflectDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target} with no effect.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-closed.trap.data.missDescription" : {
+    "text" : "Electrical surge emanates from lock narrowly missing {target}.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/dice/door-secure-closed.description" : {
+    "text" : "Could be accessed with right security codes.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-spear.name" : {
+    "text" : "Nomad spear",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-spear.description" : {
+    "text" : "Spear with a nanotech tip.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-down-mine.name" : {
+    "text" : "Stairs down towards mines",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-down-mine.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deploy-explosive-timed.name" : {
+    "text" : "Nomad explosives",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deploy-explosive-timed.description" : {
+    "text" : "Deploys timed explosives.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-hand-melee-merged.name" : {
+    "text" : "Skyfarer power gloves (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-hand-melee-merged.description" : {
+    "text" : "Hand armor with excellent melee hand coordination and strike power.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/portal.name" : {
+    "text" : "Iridan factory exit",
+    "author" : "human"
+  },
+  "kinds.items.iridan/portal.usable.data.removeDescription" : {
+    "text" : "Factory exit deactivates.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/portal.description" : {
+    "text" : "Could be deactivated with right security access codes.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-envoy.name" : {
+    "text" : "Nomad envoy legs",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-envoy.description" : {
+    "text" : "Standard nomad first contact apparel.",
+    "author" : "human"
+  },
+  "kinds.items.generic/decoration/controls-spacecraft.name" : {
+    "text" : "Spacecraft controls",
+    "author" : "human"
+  },
+  "kinds.items.generic/decoration/controls-spacecraft.description" : {
+    "text" : "Piloting controls of this vessel.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/medkit.name" : {
+    "text" : "Nomad medkit",
+    "author" : "human"
+  },
+  "kinds.items.nomad/medkit.description" : {
+    "text" : "Very effective healing kit.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.name" : {
+    "text" : "Plasma trap",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.trap.data.hitDescription" : {
+    "text" : "Pulse of plasma shoots from ceiling and hits {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.trap.data.deflectDescription" : {
+    "text" : "Pulse of plasma shoots from ceiling and hits {target} with no effect.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.trap.data.missDescription" : {
+    "text" : "Pulse of plasma shoots from ceiling narrowly missing {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.usable.data.removeDescription" : {
+    "text" : "Trap is disabled.",
+    "author" : "human"
+  },
+  "kinds.items.generic/trap-plasma.description" : {
+    "text" : "Trap hidden in ceiling.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/interface-coms-node.name" : {
+    "text" : "Communications node",
+    "author" : "human"
+  },
+  "kinds.items.iridan/interface-coms-node.usable.data.description" : {
+    "text" : "Your virus infiltrates Iridan communications network.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/interface-coms-node.description" : {
+    "text" : "Interface with access to area data streams.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-leg-heavy-merged.name" : {
+    "text" : "Skyfarer leg plating (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-leg-heavy-merged.description" : {
+    "text" : "Heavy duty leg armor.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-assault-pod-labs.name" : {
+    "text" : "Assault pod to tech laboratories area",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-assault-pod-labs.description" : {
+    "text" : "Assault pod capable of landing from orbit.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine-active.name" : {
+    "text" : "Skyfarer mine",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine-active.usable.data.transformDescription" : {
+    "text" : "Mine deactivates.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-mine-active.description" : {
+    "text" : "Active smart mine.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-cargo-lift-down.name" : {
+    "text" : "Lift down",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-cargo-lift-down.description" : {
+    "text" : "Lift for transporting cargo.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/drone.name" : {
+    "text" : "Skyfarer drone",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/drone.usable.data.transformDescription" : {
+    "text" : "Drone starts humming.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/drone.description" : {
+    "text" : "Effective combat drone.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter.name" : {
+    "text" : "Skyfarer antimatter explosive",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter.usable.data.transformDescription" : {
+    "text" : "Explosive activates.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/explosive-timed-antimatter.description" : {
+    "text" : "Timed explosive.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-assault.name" : {
+    "text" : "Nomad assault arms",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-hand-assault.description" : {
+    "text" : "Heady duty hand armor with excellent hand coordination.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-leg-heavy.name" : {
+    "text" : "Skyfarer leg plating",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-leg-heavy.description" : {
+    "text" : "Heavy duty leg armor.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/civilians/portal-empty.name" : {
+    "text" : "Scippe security drone storage (empty)",
+    "author" : "human"
+  },
+  "kinds.items.scippe/civilians/portal-empty.description" : {
+    "text" : "Storage space for a number of security drones.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/civilians/portal.name" : {
+    "text" : "Scippe security drone storage",
+    "author" : "human"
+  },
+  "kinds.items.scippe/civilians/portal.description" : {
+    "text" : "Storage space for a number of security drones.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-up-coms.name" : {
+    "text" : "Stairs up to communications relay",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-up-coms.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/swarm/portal.name" : {
+    "text" : "Skyfarer excavation",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/swarm/portal.description" : {
+    "text" : "Excavation with limited construction capability.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/swarm/portal-empty.name" : {
+    "text" : "Skyfarer excavation (empty)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/swarm/portal-empty.description" : {
+    "text" : "Excavation with limited construction capability.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-assault.name" : {
+    "text" : "Nomad assault legs",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-leg-assault.description" : {
+    "text" : "Heavy duty leg armor with decent speed.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-infiltration.name" : {
+    "text" : "Nomad infiltration armor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-infiltration.description" : {
+    "text" : "Agile body armor with excellect power source.",
+    "author" : "human"
+  },
+  "kinds.items.old/healing-chamber-active.name" : {
+    "text" : "Active healing chamber",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-very-secure-open.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-very-secure-open.description" : {
+    "text" : "Robust, locked and with no apparent way to hack it.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-hand-melee.name" : {
+    "text" : "Skyfarer power gloves",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-hand-melee.description" : {
+    "text" : "Hand armor with excellent melee hand coordination and strike power.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-hidden.name" : {
+    "text" : "Doorway",
+    "author" : "human"
+  },
+  "kinds.items.generic/pressure-plate-hidden.name" : {
+    "text" : "Pressure plate",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-open.name" : {
+    "text" : "Door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-open.description" : {
+    "text" : "Ordinary door.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-very-secure-closed.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-very-secure-closed.description" : {
+    "text" : "Robust, locked and with no apparent way to hack it.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deflector.name" : {
+    "text" : "Nomad deflector",
+    "author" : "human"
+  },
+  "kinds.items.nomad/deflector.description" : {
+    "text" : "Light deflector.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-infiltration.name" : {
+    "text" : "Nomad infiltration visor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-infiltration.description" : {
+    "text" : "Agile visor with advanced sensors.",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-coms-equipment.name" : {
+    "text" : "Communications equipment",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-coms-equipment.usable.data.description" : {
+    "text" : "You disassemble equipment for components.",
+    "author" : "human"
+  },
+  "kinds.items.generic/components-coms-equipment.description" : {
+    "text" : "Contains usefull components.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-whip-plasma.name" : {
+    "text" : "Skyfarer plasma whip",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-whip-plasma.description" : {
+    "text" : "Weird technology forcing plasma to concentrate as a whip.",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-hollow-empty.name" : {
+    "text" : "Scipoi hollow (empty)",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-hollow-empty.description" : {
+    "text" : "Small hollowed space.",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-hollow.name" : {
+    "text" : "Scipoi hollow",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-hollow.description" : {
+    "text" : "Small hollowed space.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-closed.name" : {
+    "text" : "Door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-closed.description" : {
+    "text" : "Ordinary door.",
+    "author" : "human"
+  },
+  "kinds.items.test/components.name" : {
+    "text" : "Piles of components (TEST)",
+    "author" : "human"
+  },
+  "kinds.items.test/components.usable.data.description" : {
+    "text" : "You pick up a pile of components.",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials.name" : {
+    "text" : "Large materials source",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials.usable.data.description" : {
+    "text" : "Materials prepared for transportation to ship.",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials.description" : {
+    "text" : "Large source of rare materials that could be used for ship resources.",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-chasm.name" : {
+    "text" : "Scipoi chasm",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-chasm.usable.data.description" : {
+    "text" : "You drop an explosive to a narrow in the chasm.",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-chasm.usable.data.removeDescription" : {
+    "text" : "Chasm becomes obstructed by the explosion.",
+    "author" : "human"
+  },
+  "kinds.items.scipoi/portal-chasm.description" : {
+    "text" : "Could be collapsed by an explosion.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/deflector.name" : {
+    "text" : "Iridan deflector",
+    "author" : "human"
+  },
+  "kinds.items.iridan/deflector.description" : {
+    "text" : "Somewhat cumbersome high quality deflector.",
+    "author" : "human"
+  },
+  "kinds.items.generic/materials.name" : {
+    "text" : "Rare materials",
+    "author" : "human"
+  },
+  "kinds.items.generic/materials.usable.data.description" : {
+    "text" : "Materials collected.",
+    "author" : "human"
+  },
+  "kinds.items.generic/materials.description" : {
+    "text" : "Miscellaneous rare materials.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-down-core.name" : {
+    "text" : "Stairs down to AI core",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-stairs-down-core.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-laser-heavy.name" : {
+    "text" : "Nomad heavy laser",
+    "author" : "human"
+  },
+  "kinds.items.nomad/weapon-laser-heavy.description" : {
+    "text" : "Fires a beam of concentrated photons.",
+    "author" : "human"
+  },
+  "kinds.items.generic/gate-open.name" : {
+    "text" : "Lowered blast door",
+    "author" : "human"
+  },
+  "kinds.items.generic/gate-open.description" : {
+    "text" : "Fully open blast door.",
+    "author" : "human"
+  },
+  "kinds.items.old/healing-chamber-inactive.name" : {
+    "text" : "Inactive healing chamber",
+    "author" : "human"
+  },
+  "kinds.items.nomad/launcher-missile-smart.name" : {
+    "text" : "Nomad smart missile launcher",
+    "author" : "human"
+  },
+  "kinds.items.nomad/launcher-missile-smart.description" : {
+    "text" : "Launches explosive missiles capable of path finding.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-body-heavy.name" : {
+    "text" : "Skyfarer heavy armor",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-body-heavy.description" : {
+    "text" : "Heavy duty body armor.",
+    "author" : "human"
+  },
+  "kinds.items.generic/interface-hidden.name" : {
+    "text" : "Hidden interface",
+    "author" : "human"
+  },
+  "kinds.items.generic/interface-hidden.description" : {
+    "text" : "Operable interface hidden from plain sight.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-lift-up.name" : {
+    "text" : "Lift up",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-lift-up.description" : {
+    "text" : "Goes up.",
+    "author" : "human"
+  },
+  "kinds.items.generic/decoration/seat-pilot.name" : {
+    "text" : "Pilot seat",
+    "author" : "human"
+  },
+  "kinds.items.generic/decoration/seat-pilot.description" : {
+    "text" : "Seat for pilot of this vessel.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-stairs-up.name" : {
+    "text" : "Stairs up",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-stairs-up.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials-prepared.name" : {
+    "text" : "Large materials source",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials-prepared.usable.data.description" : {
+    "text" : "Some materials collected for personal use.",
+    "author" : "human"
+  },
+  "kinds.items.generic/ship-materials-prepared.description" : {
+    "text" : "Large source of rare materials prepared for transportation.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-assault-pod-coms.name" : {
+    "text" : "Assault pod to communications relay area",
+    "author" : "human"
+  },
+  "kinds.items.iridan/conduit-assault-pod-coms.description" : {
+    "text" : "Assault pod capable of landing from orbit.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-smart-gun.name" : {
+    "text" : "Skyfarer smart gun",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/weapon-smart-gun.description" : {
+    "text" : "Fires rounds of piercing bullets with effective targeting system.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-envoy.name" : {
+    "text" : "Nomad envoy visor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-envoy.description" : {
+    "text" : "Standard nomad first contact apparel.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-mine-active.name" : {
+    "text" : "Nomad mine",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-mine-active.usable.data.removeDescription" : {
+    "text" : "Mine deactivates.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/explosive-mine-active.description" : {
+    "text" : "Active smart mine.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-open.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-open.description" : {
+    "text" : "Robust and locked.",
+    "author" : "human"
+  },
+  "kinds.items.iridan/weapon-boser-merged.name" : {
+    "text" : "Iridan boser (merged)",
+    "author" : "human"
+  },
+  "kinds.items.iridan/weapon-boser-merged.description" : {
+    "text" : "Fires a beam of concentrated bosons.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/launcher-missile.name" : {
+    "text" : "Nomad missile launcher",
+    "author" : "human"
+  },
+  "kinds.items.nomad/launcher-missile.description" : {
+    "text" : "Launches explosive missiles.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-tunnel-up.name" : {
+    "text" : "Tunnel upwards",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-tunnel-up.description" : {
+    "text" : "Natural passageway.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/conduit-shuttle-entrance.name" : {
+    "text" : "Shuttle entrance",
+    "author" : "human"
+  },
+  "kinds.items.nomad/conduit-shuttle-entrance.description" : {
+    "text" : "Entrance to Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-head-ranged.name" : {
+    "text" : "Skyfarer visor",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-head-ranged.description" : {
+    "text" : "Visor with advanced targeting. ",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-envoy.name" : {
+    "text" : "Nomad envoy armor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-body-envoy.description" : {
+    "text" : "Standard nomad first contact apparel.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/weapon-shard-blast.name" : {
+    "text" : "Scippe shard blast",
+    "author" : "human"
+  },
+  "kinds.items.scippe/weapon-shard-blast.description" : {
+    "text" : "Improvised weapon. More of a directed explosion than a gun.",
+    "author" : "human"
+  },
+  "kinds.items.generic/fence-energy-open.name" : {
+    "text" : "Energy fence",
+    "author" : "human"
+  },
+  "kinds.items.generic/fence-energy-open.description" : {
+    "text" : "Impassable wall of energy.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-closed.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-closed.trap.data.hitDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-closed.trap.data.deflectDescription" : {
+    "text" : "Electrical surge emanates from lock and hits {target} with no effect.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-closed.trap.data.missDescription" : {
+    "text" : "Electrical surge emanates from lock narrowly missing {target}.",
+    "author" : "human"
+  },
+  "kinds.items.generic/door-secure-closed.description" : {
+    "text" : "Robust and locked.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-lift-down.name" : {
+    "text" : "Lift down",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-lift-down.description" : {
+    "text" : "Goes down.",
+    "author" : "human"
+  },
+  "kinds.items.generic/fence-energy-closed.name" : {
+    "text" : "Energy fence",
+    "author" : "human"
+  },
+  "kinds.items.generic/fence-energy-closed.description" : {
+    "text" : "Impassable wall of energy.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-stairs-down.name" : {
+    "text" : "Stairs down",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-stairs-down.description" : {
+    "text" : "Constructed passageway.",
+    "author" : "human"
+  },
+  "kinds.items.scippe/weapon-shard-blast-merged.name" : {
+    "text" : "Scippe shard blast (merged)",
+    "author" : "human"
+  },
+  "kinds.items.scippe/weapon-shard-blast-merged.description" : {
+    "text" : "Improvised weapon. More of a directed explosion than a gun.",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-fissure.name" : {
+    "text" : "Deep fissure",
+    "author" : "human"
+  },
+  "kinds.items.generic/conduit-fissure.description" : {
+    "text" : "Leads somewhere underground.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-assault.name" : {
+    "text" : "Nomad assault visor",
+    "author" : "human"
+  },
+  "kinds.items.nomad/armor-head-assault.description" : {
+    "text" : "Heavy duty visor.",
+    "author" : "human"
+  },
+  "kinds.items.nomad/scanner.name" : {
+    "text" : "Nomad scanner",
+    "author" : "human"
+  },
+  "kinds.items.nomad/scanner.description" : {
+    "text" : "Scans area efficiently.",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-head-ranged-merged.name" : {
+    "text" : "Skyfarer visor (merged)",
+    "author" : "human"
+  },
+  "kinds.items.skyfarer/armor-head-ranged-merged.description" : {
+    "text" : "Visor with advanced targeting. ",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-open.name" : {
+    "text" : "Secure door",
+    "author" : "human"
+  },
+  "kinds.items.iridan/door-secure-open.description" : {
+    "text" : "Could be accessed with right security codes.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor.name" : {
+    "text" : "Floor",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor.description" : {
+    "text" : "Solid constructed floor.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor-cave.name" : {
+    "text" : "Cave floor",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor-cave.description" : {
+    "text" : "Easily traversable cave floor.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/ground.name" : {
+    "text" : "Ground",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/ground.description" : {
+    "text" : "Natural ground with solid footing.",
+    "author" : "human"
+  },
+  "kinds.terrains.nomad/entrance-shuttle.name" : {
+    "text" : "Entrance platform",
+    "author" : "human"
+  },
+  "kinds.terrains.nomad/entrance-shuttle.description" : {
+    "text" : "Entrance platform to Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.terrains.nomad/floor-shuttle.name" : {
+    "text" : "Shuttle floor",
+    "author" : "human"
+  },
+  "kinds.terrains.nomad/floor-shuttle.description" : {
+    "text" : "Floor of Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor-lift.name" : {
+    "text" : "Lift floor",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/floor-lift.description" : {
+    "text" : "Sturdy lift floor.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/rails-magnetic.name" : {
+    "text" : "Magnetic rails",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/rails-magnetic.description" : {
+    "text" : "Rails with high magnetic field.",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/chasm.name" : {
+    "text" : "Chasm",
+    "author" : "human"
+  },
+  "kinds.terrains.generic/chasm.description" : {
+    "text" : "Deep chasm.",
+    "author" : "human"
+  },
+  "kinds.walls.siux/wall.name" : {
+    "text" : "Wall of exotic material",
+    "author" : "human"
+  },
+  "kinds.walls.siux/wall.description" : {
+    "text" : "Wall grown by Siux technology.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cave-indestructible.name" : {
+    "text" : "Cave wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cave-indestructible.description" : {
+    "text" : "Very solid.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall.name" : {
+    "text" : "Wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall.description" : {
+    "text" : "Ordinary constructed wall.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cliff-indestructible.name" : {
+    "text" : "Cliff",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cliff-indestructible.description" : {
+    "text" : "Very solid.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/window.name" : {
+    "text" : "Window",
+    "author" : "human"
+  },
+  "kinds.walls.generic/window.description" : {
+    "text" : "Transparent wall.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-assault-pod.name" : {
+    "text" : "Assault pod",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-assault-pod.description" : {
+    "text" : "Wall of an assault pod.",
+    "author" : "human"
+  },
+  "kinds.walls.nomad/cockpit-shuttle.name" : {
+    "text" : "Shuttle cockpit",
+    "author" : "human"
+  },
+  "kinds.walls.nomad/cockpit-shuttle.description" : {
+    "text" : "Cockpit of a Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cliff.name" : {
+    "text" : "Cliff",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cliff.description" : {
+    "text" : "Unclimbable rock cliff.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/gate-closed.name" : {
+    "text" : "Blast door",
+    "author" : "human"
+  },
+  "kinds.walls.generic/gate-closed.description" : {
+    "text" : "Very thick blast door.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-lift.name" : {
+    "text" : "Lift wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-lift.description" : {
+    "text" : "Sturdy lift wall.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-indestructible.name" : {
+    "text" : "Wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-indestructible.description" : {
+    "text" : "Very solid.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cave.name" : {
+    "text" : "Cave wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-cave.description" : {
+    "text" : "Excavated or natural cave wall.",
+    "author" : "human"
+  },
+  "kinds.walls.nomad/hull-shuttle.name" : {
+    "text" : "Shuttle hull",
+    "author" : "human"
+  },
+  "kinds.walls.nomad/hull-shuttle.description" : {
+    "text" : "Hull of a Nomad shuttle spacecraft.",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-reinforced.name" : {
+    "text" : "Reinforced wall",
+    "author" : "human"
+  },
+  "kinds.walls.generic/wall-reinforced.description" : {
+    "text" : "Wall designed to withstand attacks.",
+    "author" : "human"
+  },
+  "kinds.widgets.siux/portal.data.summonDescription" : {
+    "text" : "{target} appears from storage.",
+    "author" : "human"
+  },
+  "kinds.widgets.generic/trap-laser.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "kinds.widgets.old/healing-chamber-widget-active.data.transformDescription" : {
+    "text" : "Healing chamber deactivates.",
+    "author" : "human"
+  },
+  "kinds.widgets.generic/trap-immobilizing-trigger.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "kinds.widgets.skyfarer/explosive-mine.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "kinds.widgets.iridan/portal.data.summonDescription" : {
+    "text" : "{target} is constructed.",
+    "author" : "human"
+  },
+  "kinds.widgets.generic/trap-plasma.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "kinds.widgets.old/healing-chamber-widget.data.transformDescription" : {
+    "text" : "Healing chamber activates.",
+    "author" : "human"
+  },
+  "kinds.widgets.scippe/civilians/portal.data.summonDescription" : {
+    "text" : "{target} appears from storage.",
+    "author" : "human"
+  },
+  "kinds.widgets.skyfarer/swarm/portal.data.summonDescription" : {
+    "text" : "{target} appears from excavation.",
+    "author" : "human"
+  },
+  "kinds.widgets.generic/pressure-plate-hidden.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "kinds.widgets.scipoi/portal-hollow.data.summonDescription" : {
+    "text" : "{target} appears from hollow.",
+    "author" : "human"
+  },
+  "kinds.widgets.scipoi/portal-chasm.data.summonDescription" : {
+    "text" : "{target} crawls up from chasm.",
+    "author" : "human"
+  },
+  "kinds.widgets.nomad/explosive-mine.data.triggerDescription" : {
+    "text" : "Click.",
+    "author" : "human"
+  },
+  "regions.iridan/underground.name" : {
+    "text" : "Iridan underground facility",
+    "author" : "human"
+  },
+  "regions.test/some.name" : {
+    "text" : "Some test region",
+    "author" : "human"
+  },
+  "regions.test/other.name" : {
+    "text" : "Other test region",
+    "author" : "human"
+  },
+  "regions.nomad/spaceship.name" : {
+    "text" : "Nomad spaceship",
+    "author" : "human"
+  },
+  "regions.scipoi/unfinished-mine.name" : {
+    "text" : "Mine construction site",
+    "author" : "human"
+  },
+  "regions.scippe/dice/entrance.name" : {
+    "text" : "Scippe DiCe entrance",
+    "author" : "human"
+  },
+  "regions.scippe/dice.name" : {
+    "text" : "Scippe DiCe",
+    "author" : "human"
+  },
+  "sites.scipoi/unfinished-mine/shuttle.name" : {
+    "text" : "Shuttle landing near mine entrance",
+    "author" : "human"
+  },
+  "sites.iridan/nexus.name" : {
+    "text" : "Iridan central cavern",
+    "author" : "human"
+  },
+  "sites.iridan/start.name" : {
+    "text" : "Scippe orbit",
+    "author" : "human"
+  },
+  "sites.iridan/labs-surface.name" : {
+    "text" : "Iridan tech laboratories surface",
+    "author" : "human"
+  },
+  "sites.iridan/labs.name" : {
+    "text" : "Iridan tech laboratories",
+    "author" : "human"
+  },
+  "sites.iridan/mine-approach.name" : {
+    "text" : "Iridan mine approach",
+    "author" : "human"
+  },
+  "sites.scippe/dice/surface.name" : {
+    "text" : "DiCe entrance",
+    "author" : "human"
+  },
+  "sites.nomad/spaceship-hub.name" : {
+    "text" : "Nomad spaceship hub",
+    "author" : "human"
+  },
+  "sites.scippe/dice/1.name" : {
+    "text" : "DiCe 1",
+    "author" : "human"
+  },
+  "sites.scippe/dice/2.name" : {
+    "text" : "DiCe 2",
+    "author" : "human"
+  },
+  "sites.scippe/dice/3.name" : {
+    "text" : "DiCe 3",
+    "author" : "human"
+  },
+  "sites.scipoi/unfinished-mine/mine-1.name" : {
+    "text" : "Mine construction site upper level",
+    "author" : "human"
+  },
+  "sites.iridan/coms-surface.name" : {
+    "text" : "Iridan communications relay surface",
+    "author" : "human"
+  },
+  "sites.iridan/coms.name" : {
+    "text" : "Iridan communications relay",
+    "author" : "human"
+  },
+  "sites.iridan/mine.name" : {
+    "text" : "Iridan mine",
+    "author" : "human"
+  },
+  "sites.scipoi/unfinished-mine/mine-final.name" : {
+    "text" : "Mine construction site lower level",
+    "author" : "human"
+  },
+  "sites.scippe/dice/shuttle.name" : {
+    "text" : "Shuttle near DiCe entrance",
+    "author" : "human"
+  },
+  "sites.scipoi/unfinished-mine/surface.name" : {
+    "text" : "Mine entrance",
+    "author" : "human"
+  },
+  "sites.test/some-placeholder.name" : {
+    "text" : "Placeholder site",
+    "author" : "human"
+  },
+  "sites.scippe/dice/negotiations.name" : {
+    "text" : "DiCe negotiations",
+    "author" : "human"
+  },
+  "sites.iridan/core-approach.name" : {
+    "text" : "Iridan AI core approach",
+    "author" : "human"
+  },
+  "sites.test/other-placeholder.name" : {
+    "text" : "Placeholder site",
+    "author" : "human"
+  },
+  "sites.iridan/core.name" : {
+    "text" : "Iridan AI core",
+    "author" : "human"
+  },
+  "spaceships.nomad.name" : {
+    "text" : "Nomad ship",
+    "author" : "human"
+  },
+  "stellarBodies.sun/companion.name" : {
+    "text" : "Beta Thales B",
+    "author" : "human"
+  },
+  "stellarBodies.planet/test-other.name" : {
+    "text" : "Other test",
+    "author" : "human"
+  },
+  "stellarBodies.planet/scippe.name" : {
+    "text" : "Scippe",
+    "author" : "human"
+  },
+  "stellarBodies.sun/primary.name" : {
+    "text" : "Beta Thales A",
+    "author" : "human"
+  },
+  "stellarBodies.planet/test-some.name" : {
+    "text" : "Some test",
+    "author" : "human"
+  },
+  "templates.generic/trap/corridor-ambush.data.content.machinery.0.description" : {
+    "text" : "Walls open around you!",
+    "author" : "human"
+  },
+  "templates.iridan/house/coms-node.data.content.machinery.0.description" : {
+    "text" : "Iridan factory exits activate.",
+    "author" : "human"
+  },
+  "templates.iridan/house/coms-node.data.content.machinery.1.description" : {
+    "text" : "Energy fences appear from walls.",
+    "author" : "human"
+  },
+  "templates.iridan/house/coms-node.data.content.machinery.2.description" : {
+    "text" : "It appears to control energy fences in this room.",
+    "author" : "human"
+  },
+  "templates.iridan/house/ai-core.data.content.machinery.0.description" : {
+    "text" : "Area seems to power off.",
+    "author" : "human"
+  },
+  "templates.iridan/house/ai-core.data.content.machinery.1.mechanism.data.createDescription" : {
+    "text" : "{target} appears.",
+    "author" : "human"
+  },
+  "templates.generic/trap/corridor-turret-immobilize.data.content.machinery.0.description" : {
+    "text" : "Walls open around you!",
+    "author" : "human"
+  },
+  "templates.generic/trap-room-ambush.data.features.0.data.description" : {
+    "text" : "Something seems to activate in the floor.",
+    "author" : "human"
+  },
+  "transports.nomad/spaceship.name" : {
+    "text" : "Nomad spaceship",
+    "author" : "human"
+  }
+}

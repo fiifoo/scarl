@@ -28,6 +28,8 @@ The existing scenario (assault on the Iridan AI core) is separate, finished and 
 Endings are left open for now. Lore and factions are fleshed out first to see where they lead. In parallel, some content
 is made for the beginning of the campaign to learn how content creation works in practice.
 
+New texts are written by AI and flagged as such in `data/texts.json` (see README). A human writer may replace them later.
+
 ## Story
 
 ### Setting

@@ -2,13 +2,17 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readData } from './texts.js'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 // Output of `sbt web/fastLinkJS` or `sbt web/fullLinkJS`.
 export const engine = path.join(root, 'scarl-web', 'target', 'js', 'main.js')
 
-const DATA_FILES = ['data.json', 'simulations.json']
+const DATA_FILES = {
+    'data.json': () => JSON.stringify(readData()),
+    'simulations.json': () => readFileSync(path.join(root, 'data', 'simulations.json')),
+}
 
 // Serves the game data files at <base>data/* in dev (read fresh on every request) and copies them into the build.
 export const gameData = () => ({
@@ -21,22 +25,24 @@ export const gameData = () => ({
     configureServer(server) {
         server.middlewares.use((req, res, next) => {
             const url = req.url.split('?')[0]
-            const name = DATA_FILES.find(file => url === `${server.config.base}data/${file}`)
+            const name = Object.keys(DATA_FILES).find(file => url === `${server.config.base}data/${file}`)
 
             if (! name) {
                 return next()
             }
 
+            const content = DATA_FILES[name]()
+
             res.setHeader('Content-Type', 'application/json')
             res.setHeader('Cache-Control', 'no-store')
-            res.end(readFileSync(path.join(root, 'data', name)))
+            res.end(content)
         })
     },
     generateBundle() {
-        DATA_FILES.forEach(name => this.emitFile({
+        Object.entries(DATA_FILES).forEach(([name, read]) => this.emitFile({
             type: 'asset',
             fileName: `data/${name}`,
-            source: readFileSync(path.join(root, 'data', name)),
+            source: read(),
         }))
     },
 })

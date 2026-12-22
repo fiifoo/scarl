@@ -1288,7 +1288,7 @@
     } ] ]
   },
   "communications" : [ [ "siux/diplomat/main", {
-    "message" : "Interfacing... A Nomad, I have erred.\n\nSituation here became chaotic and I had to defend myself blindly. Please accept my apology and spare me. My defences will no longer bother you, if any remain.",
+    "message" : "text:communications.siux/diplomat/main.message",
     "repeatable" : false,
     "creaturePower" : {
       "type" : "CompositeCreaturePower",
@@ -1315,44 +1315,44 @@
     "itemPower" : null,
     "choices" : [ {
       "communication" : "generic/farewell-repeatable",
-      "description" : "Accept apology"
+      "description" : "text:communications.siux/diplomat/main.choices.0.description"
     }, {
       "communication" : "generic/death-pain",
-      "description" : "Kill diplomat"
+      "description" : "text:communications.siux/diplomat/main.choices.1.description"
     } ],
     "id" : "siux/diplomat/main"
   } ], [ "iridan/unfinished-mine/prospector/greet", {
-    "message" : "Please do not attack.",
+    "message" : "text:communications.iridan/unfinished-mine/prospector/greet.message",
     "repeatable" : true,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ ],
     "id" : "iridan/unfinished-mine/prospector/greet"
   } ], [ "scippe/dice/gate-officer/overrun", {
-    "message" : "Everyone out there's dead aren't they? We tried to stop them but with this shit equipment it was hopeless and had to barricade here.",
+    "message" : "text:communications.scippe/dice/gate-officer/overrun.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ {
       "communication" : "scippe/dice/gate-officer/main",
-      "description" : "Ask about situation."
+      "description" : "text:communications.scippe/dice/gate-officer/overrun.choices.0.description"
     } ],
     "id" : "scippe/dice/gate-officer/overrun"
   } ], [ "iridan/unfinished-mine/prospector/main", {
-    "message" : "You are a Nomad.\n\n...\n\nThis was not expected. Iridan do not wish conflict with the Nomads. Attack against you was unintentional.\n\nYou are here for this source of materials are you not. As a reparation we will relinquish our claim for this particular site.",
+    "message" : "text:communications.iridan/unfinished-mine/prospector/main.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ {
       "communication" : "iridan/unfinished-mine/prospector/main-cordial",
-      "description" : "Respond cordially"
+      "description" : "text:communications.iridan/unfinished-mine/prospector/main.choices.0.description"
     }, {
       "communication" : "iridan/unfinished-mine/prospector/main-accuse",
-      "description" : "Respond accusively"
+      "description" : "text:communications.iridan/unfinished-mine/prospector/main.choices.1.description"
     } ],
     "id" : "iridan/unfinished-mine/prospector/main"
   } ], [ "scippe/dice/gate-officer/main-fix-gate", {
-    "message" : "You will? Amazing.\n\nI will coordinate repairs with your machines and see you inside afterwards.",
+    "message" : "text:communications.scippe/dice/gate-officer/main-fix-gate.message",
     "repeatable" : false,
     "creaturePower" : {
       "type" : "CompositeCreaturePower",
@@ -1372,14 +1372,14 @@
     "choices" : [ ],
     "id" : "scippe/dice/gate-officer/main-fix-gate"
   } ], [ "iridan/unfinished-mine/prospector/bye", {
-    "message" : "This site is yours.",
+    "message" : "text:communications.iridan/unfinished-mine/prospector/bye.message",
     "repeatable" : true,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ ],
     "id" : "iridan/unfinished-mine/prospector/bye"
   } ], [ "generic/death-pain", {
-    "message" : "Cries in pain",
+    "message" : "text:communications.generic/death-pain.message",
     "repeatable" : false,
     "creaturePower" : {
       "type" : "DeathPower",
@@ -1392,7 +1392,7 @@
     "choices" : [ ],
     "id" : "generic/death-pain"
   } ], [ "scippe/dice/gate-security/door/overrun", {
-    "message" : "Finally! ... \n\nBTG? No. Who the hell are you? Never mind. Just come in since you made it this far and we are fucked anyway.",
+    "message" : "text:communications.scippe/dice/gate-security/door/overrun.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : {
@@ -1405,42 +1405,42 @@
     "choices" : [ ],
     "id" : "scippe/dice/gate-security/door/overrun"
   } ], [ "iridan/unfinished-mine/prospector/main-cordial", {
-    "message" : "We are pleased for this settlement.\n\nSituation in this system is extraordinary. I am sure we will find solutions to benefit all parties in the future.",
+    "message" : "text:communications.iridan/unfinished-mine/prospector/main-cordial.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ ],
     "id" : "iridan/unfinished-mine/prospector/main-cordial"
   } ], [ "scippe/dice/gate-officer/default", {
-    "message" : "Damn, we sure appreciate you got here when you did. Whoever you are. \n\nWe don't stand a chance against the Scipoi with our equipment and haven't heard anything from BTG.",
+    "message" : "text:communications.scippe/dice/gate-officer/default.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ {
       "communication" : "scippe/dice/gate-officer/main",
-      "description" : "Ask about situation."
+      "description" : "text:communications.scippe/dice/gate-officer/default.choices.0.description"
     } ],
     "id" : "scippe/dice/gate-officer/default"
   } ], [ "nomad/apparition", {
-    "message" : "Victory!\n\nLooks like creator of this simulation did not implement any way to end it. Sorry about that. Anyway, this is the end. Or beginning of eternity if you look it like that.",
+    "message" : "text:communications.nomad/apparition.message",
     "repeatable" : true,
     "id" : "nomad/apparition",
     "choices" : [ ]
   } ], [ "scippe/liason-greet", {
-    "message" : "Finally. I've been told to assist you.",
+    "message" : "text:communications.scippe/liason-greet.message",
     "repeatable" : false,
     "id" : "scippe/liason-greet",
     "creaturePower" : null,
     "choices" : [ ]
   } ], [ "generic/farewell-repeatable", {
-    "message" : "Farewell.",
+    "message" : "text:communications.generic/farewell-repeatable.message",
     "repeatable" : true,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ ],
     "id" : "generic/farewell-repeatable"
   } ], [ "scippe/dice/gate-officer/main", {
-    "message" : "Orbital and surface solar collectors are gone and so is our main power network. Everything still operational runs on emergency power.\n\nLift down to main DiCe levels is operational and I can give you security access. I expect things down there to be quite chaotic. Because of Scipoi of course but also not all visitors there are, well, very diplomatic and might have seized the opportunity.\n\nGate to DiCe Negotiations was hit by orbital debris and I lack both resources and machinery to repair it.",
+    "message" : "text:communications.scippe/dice/gate-officer/main.message",
     "repeatable" : true,
     "creaturePower" : {
       "type" : "ReceiveKeyPower",
@@ -1455,32 +1455,32 @@
     "itemPower" : null,
     "choices" : [ {
       "communication" : "scippe/dice/gate-officer/bye",
-      "description" : "Leave."
+      "description" : "text:communications.scippe/dice/gate-officer/main.choices.0.description"
     }, {
       "communication" : "scippe/dice/gate-officer/main-fix-gate",
-      "description" : "Provide materials and machines from ship for gate repairs."
+      "description" : "text:communications.scippe/dice/gate-officer/main.choices.1.description"
     } ],
     "id" : "scippe/dice/gate-officer/main"
   } ], [ "scippe/liason", {
-    "message" : "Iridan Collective AI core is somewhere down there.\n\nOur troops will help you with surface assault but can't follow you deeper. They've been thrown to fighting from whatever life they had. Please try to keep some of them alive.\n\nYou can choose your landing site near Iridan tech laboratories or communications relay. There's bound to some mining activity there too. Iridans use shitload of resources.\n\nGood luck.",
+    "message" : "text:communications.scippe/liason.message",
     "repeatable" : true,
     "id" : "scippe/liason",
     "creaturePower" : null,
     "choices" : [ ]
   } ], [ "iridan/unfinished-mine/prospector/main-accuse", {
-    "message" : "Your position is understandable.\n\nWe repeat our apology for this minor violation of Ayres Convention. Situation in this system is extraordinary and extraordinary times require non-standard actions.",
+    "message" : "text:communications.iridan/unfinished-mine/prospector/main-accuse.message",
     "repeatable" : false,
     "creaturePower" : null,
     "itemPower" : null,
     "choices" : [ ],
     "id" : "iridan/unfinished-mine/prospector/main-accuse"
   } ], [ "placeholder", {
-    "message" : "Just holding space here.",
+    "message" : "text:communications.placeholder.message",
     "repeatable" : true,
     "id" : "placeholder",
     "choices" : [ ]
   } ], [ "scippe/dice/gate-officer/bye", {
-    "message" : "Stay safe.",
+    "message" : "text:communications.scippe/dice/gate-officer/bye.message",
     "repeatable" : true,
     "creaturePower" : null,
     "itemPower" : null,
@@ -1558,10 +1558,10 @@
     "id" : "siux/truce"
   } ] ],
   "keys" : [ [ "iridan/access-codes", {
-    "name" : "Iridan access codes",
+    "name" : "text:keys.iridan/access-codes.name",
     "id" : "iridan/access-codes"
   } ], [ "scippe/dice/access-codes", {
-    "name" : "DiCe access codes",
+    "name" : "text:keys.scippe/dice/access-codes.name",
     "id" : "scippe/dice/access-codes"
   } ] ],
   "kinds" : {
@@ -1584,7 +1584,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan scout",
+      "name" : "text:kinds.creatures.iridan/scout.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "ScoutTactic",
@@ -1601,7 +1601,7 @@
       "id" : "iridan/scout",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Elusive machine with ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/scout.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -1681,7 +1681,7 @@
         "security" : 60,
         "sub" : null
       },
-      "name" : "Iridan eagle",
+      "name" : "text:kinds.creatures.iridan/ranged-damager-2.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -1698,7 +1698,7 @@
       "id" : "iridan/ranged-damager-2",
       "inventory" : [ ],
       "faction" : "iridan/hunters",
-      "description" : "Deadly machine with strong ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/ranged-damager-2.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -1778,7 +1778,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Skyfarer biojack",
+      "name" : "text:kinds.creatures.skyfarer/biojack-burn.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -1795,7 +1795,7 @@
       "id" : "skyfarer/biojack-burn",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Neurally slaved via network. Armed with chemical flamethrower.",
+      "description" : "text:kinds.creatures.skyfarer/biojack-burn.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -1875,7 +1875,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Gate security officer",
+      "name" : "text:kinds.creatures.scippe/dice/gate-officer/overrun.name",
       "responses" : [ [ "nomad", [ "scippe/dice/gate-officer/overrun", "scippe/dice/gate-officer/main" ] ] ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -1886,7 +1886,7 @@
       "id" : "scippe/dice/gate-officer/overrun",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Bearded man in officer uniform.",
+      "description" : "text:kinds.creatures.scippe/dice/gate-officer/overrun.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -1975,7 +1975,7 @@
         "experience" : 0,
         "level" : 0
       },
-      "name" : "Player",
+      "name" : "text:kinds.creatures.player.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -1986,7 +1986,7 @@
       "id" : "player",
       "inventory" : [ "nomad/scanner", "nomad/medkit", "nomad/deploy-explosive-mine", "nomad/deploy-explosive-timed", "nomad/weapon-blade" ],
       "faction" : "nomad",
-      "description" : "It's you.",
+      "description" : "text:kinds.creatures.player.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2066,7 +2066,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Missile",
+      "name" : "text:kinds.creatures.nomad/missile-smart.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "PassTactic",
@@ -2077,7 +2077,7 @@
       "id" : "nomad/missile-smart",
       "inventory" : [ ],
       "faction" : "none",
-      "description" : "Explosive missile capable of path finding.",
+      "description" : "text:kinds.creatures.nomad/missile-smart.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2152,7 +2152,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Scippe security",
+      "name" : "text:kinds.creatures.scippe/civilians/security.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -2163,7 +2163,7 @@
       "id" : "scippe/civilians/security",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Standard security with non-lethal weapons.",
+      "description" : "text:kinds.creatures.scippe/civilians/security.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2248,7 +2248,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Siux drone",
+      "name" : "text:kinds.creatures.siux/drone.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -2259,7 +2259,7 @@
       "id" : "siux/drone",
       "inventory" : [ ],
       "faction" : "siux",
-      "description" : "Effective combat drone.",
+      "description" : "text:kinds.creatures.siux/drone.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2339,7 +2339,7 @@
         "security" : 60,
         "sub" : null
       },
-      "name" : "Iridan hunter",
+      "name" : "text:kinds.creatures.iridan/scout-2.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "ScoutTactic",
@@ -2356,7 +2356,7 @@
       "id" : "iridan/scout-2",
       "inventory" : [ ],
       "faction" : "iridan/hunters",
-      "description" : "Deadly hunter machine with ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/scout-2.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2431,7 +2431,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Scippe civilian",
+      "name" : "text:kinds.creatures.scippe/civilians/civilian.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -2442,7 +2442,7 @@
       "id" : "scippe/civilians/civilian",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Unarmed civilian.",
+      "description" : "text:kinds.creatures.scippe/civilians/civilian.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2545,7 +2545,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Siux turret",
+      "name" : "text:kinds.creatures.siux/turret.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -2562,7 +2562,7 @@
       "id" : "siux/turret",
       "inventory" : [ ],
       "faction" : "siux",
-      "description" : "Stationary weapons platform.",
+      "description" : "text:kinds.creatures.siux/turret.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2647,7 +2647,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Iridan AI core",
+      "name" : "text:kinds.creatures.iridan/ai-core.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "PassTactic",
@@ -2658,7 +2658,7 @@
       "id" : "iridan/ai-core",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Central AI substrate.",
+      "description" : "text:kinds.creatures.iridan/ai-core.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2735,7 +2735,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Missile",
+      "name" : "text:kinds.creatures.nomad/missile.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "PassTactic",
@@ -2746,7 +2746,7 @@
       "id" : "nomad/missile",
       "inventory" : [ ],
       "faction" : "none",
-      "description" : "Explosive missile.",
+      "description" : "text:kinds.creatures.nomad/missile.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2825,7 +2825,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Iridan tortoise",
+      "name" : "text:kinds.creatures.iridan/melee-armored.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -2842,7 +2842,7 @@
       "id" : "iridan/melee-armored",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Heavily armored machine with melee attacks.",
+      "description" : "text:kinds.creatures.iridan/melee-armored.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -2917,7 +2917,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Iridan prospector",
+      "name" : "text:kinds.creatures.iridan/unfinished-mine/prospector.name",
       "responses" : [ [ "nomad", [ "iridan/unfinished-mine/prospector/main", "iridan/unfinished-mine/prospector/bye" ] ] ],
       "behavior" : {
         "type" : "GreetTactic",
@@ -2928,7 +2928,7 @@
       "id" : "iridan/unfinished-mine/prospector",
       "inventory" : [ ],
       "faction" : "iridan/command",
-      "description" : "Machine specialized for preparing mining sites for excavation.",
+      "description" : "text:kinds.creatures.iridan/unfinished-mine/prospector.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3026,7 +3026,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Skyfarer control freak",
+      "name" : "text:kinds.creatures.skyfarer/control-freak.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3037,7 +3037,7 @@
       "id" : "skyfarer/control-freak",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Usually accompanied by biojacks whom he controls rather freakily.",
+      "description" : "text:kinds.creatures.skyfarer/control-freak.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3124,7 +3124,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Unstable chemicals",
+      "name" : "text:kinds.creatures.scipoi/missile.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "PassTactic",
@@ -3135,7 +3135,7 @@
       "id" : "scipoi/missile",
       "inventory" : [ ],
       "faction" : "none",
-      "description" : "Explosive missile.",
+      "description" : "text:kinds.creatures.scipoi/missile.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3216,7 +3216,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Siux diplomat",
+      "name" : "text:kinds.creatures.siux/diplomat.name",
       "responses" : [ [ "nomad", [ "siux/diplomat/main", "generic/farewell-repeatable" ] ] ],
       "behavior" : {
         "type" : "GreetTactic",
@@ -3310,7 +3310,7 @@
         "level" : 0
       },
       "locked" : null,
-      "name" : "Exodus carapace",
+      "name" : "text:kinds.creatures.exodus/carapace.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3321,7 +3321,7 @@
       "id" : "exodus/carapace",
       "inventory" : [ ],
       "faction" : "exodus",
-      "description" : "Integrates defeated enemy technology to self. Heavily armored.",
+      "description" : "text:kinds.creatures.exodus/carapace.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3396,7 +3396,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Scippe shooter",
+      "name" : "text:kinds.creatures.scippe/shooter.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3407,7 +3407,7 @@
       "id" : "scippe/shooter",
       "inventory" : [ ],
       "faction" : "scippe",
-      "description" : "Untrained soldier with bad equipment.",
+      "description" : "text:kinds.creatures.scippe/shooter.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3483,7 +3483,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Scippe Irregulars liaison",
+      "name" : "text:kinds.creatures.scippe/liaison.name",
       "responses" : [ [ "nomad", [ "scippe/liason" ] ] ],
       "behavior" : {
         "type" : "GreetTactic",
@@ -3494,7 +3494,7 @@
       "id" : "scippe/liaison",
       "inventory" : [ ],
       "faction" : "scippe",
-      "description" : "Contact personnel of Scippe Irregulars.",
+      "description" : "text:kinds.creatures.scippe/liaison.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3569,7 +3569,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Gate security officer",
+      "name" : "text:kinds.creatures.scippe/dice/gate-officer/default.name",
       "responses" : [ [ "nomad", [ "scippe/dice/gate-officer/default", "scippe/dice/gate-officer/main" ] ] ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -3580,7 +3580,7 @@
       "id" : "scippe/dice/gate-officer/default",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Bearded man in officer uniform.",
+      "description" : "text:kinds.creatures.scippe/dice/gate-officer/default.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3666,7 +3666,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Ghostly apparition",
+      "name" : "text:kinds.creatures.nomad/apparition.name",
       "responses" : [ [ "nomad", [ "nomad/apparition" ] ] ],
       "behavior" : {
         "type" : "GreetTactic",
@@ -3677,7 +3677,7 @@
       "id" : "nomad/apparition",
       "inventory" : [ ],
       "faction" : "nomad",
-      "description" : "???",
+      "description" : "text:kinds.creatures.nomad/apparition.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3757,7 +3757,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan tiger",
+      "name" : "text:kinds.creatures.iridan/melee-damager.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3774,7 +3774,7 @@
       "id" : "iridan/melee-damager",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Machine with strong melee attacks.",
+      "description" : "text:kinds.creatures.iridan/melee-damager.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3857,7 +3857,7 @@
         "security" : 20,
         "sub" : null
       },
-      "name" : "Skyfarer swarm",
+      "name" : "text:kinds.creatures.skyfarer/swarm.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3874,7 +3874,7 @@
       "id" : "skyfarer/swarm",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Low cost machine usually built on site from improvised materials.",
+      "description" : "text:kinds.creatures.skyfarer/swarm.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -3954,7 +3954,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Skyfarer biojack",
+      "name" : "text:kinds.creatures.skyfarer/biojack-stun.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -3971,7 +3971,7 @@
       "id" : "skyfarer/biojack-stun",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Neurally slaved via network. Armed with lethal stun rifle.",
+      "description" : "text:kinds.creatures.skyfarer/biojack-stun.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4061,7 +4061,7 @@
         "security" : 50,
         "sub" : null
       },
-      "name" : "Skyfarer drone",
+      "name" : "text:kinds.creatures.skyfarer/drone.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4075,14 +4075,14 @@
             "data" : null,
             "value" : "skyfarer/drone"
           },
-          "transformDescription" : "Drone shuts down."
+          "transformDescription" : "text:kinds.creatures.skyfarer/drone.usable.data.transformDescription"
         }
       },
       "greetings" : [ ],
       "id" : "skyfarer/drone",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Effective combat drone.",
+      "description" : "text:kinds.creatures.skyfarer/drone.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4157,7 +4157,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Scippe security drone",
+      "name" : "text:kinds.creatures.scippe/civilians/security-drone.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4168,7 +4168,7 @@
       "id" : "scippe/civilians/security-drone",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Security drone with non-lethal weapons.",
+      "description" : "text:kinds.creatures.scippe/civilians/security-drone.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4268,7 +4268,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan sparrow",
+      "name" : "text:kinds.creatures.iridan/ranged-evasive.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4285,7 +4285,7 @@
       "id" : "iridan/ranged-evasive",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Evasive machine with ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/ranged-evasive.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4388,7 +4388,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan turret",
+      "name" : "text:kinds.creatures.iridan/turret.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -4405,7 +4405,7 @@
       "id" : "iridan/turret",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Stationary weapons platform.",
+      "description" : "text:kinds.creatures.iridan/turret.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4481,7 +4481,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Scipoi youngling",
+      "name" : "text:kinds.creatures.scipoi/youngling.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4492,7 +4492,7 @@
       "id" : "scipoi/youngling",
       "inventory" : [ ],
       "faction" : "scipoi",
-      "description" : "Fast animal with melee attacks.",
+      "description" : "text:kinds.creatures.scipoi/youngling.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4572,7 +4572,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Nomad turret",
+      "name" : "text:kinds.creatures.nomad/turret.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -4589,7 +4589,7 @@
       "id" : "nomad/turret",
       "inventory" : [ ],
       "faction" : "nomad",
-      "description" : "Stationary weapons platform.",
+      "description" : "text:kinds.creatures.nomad/turret.description",
       "stats" : {
         "launcher" : {
           "range" : 10,
@@ -4665,7 +4665,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Skyfarer blacksmith",
+      "name" : "text:kinds.creatures.skyfarer/blacksmith.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4676,7 +4676,7 @@
       "id" : "skyfarer/blacksmith",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Master of manufacturing.",
+      "description" : "text:kinds.creatures.skyfarer/blacksmith.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4755,7 +4755,7 @@
         "experience" : 0,
         "level" : 0
       },
-      "name" : "Player",
+      "name" : "text:kinds.creatures.player-god.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4766,7 +4766,7 @@
       "id" : "player-god",
       "inventory" : [ "nomad/scanner", "nomad/medkit", "nomad/deploy-explosive-mine", "nomad/deploy-explosive-timed", "nomad/weapon-blade" ],
       "faction" : "nomad",
-      "description" : "It's you.",
+      "description" : "text:kinds.creatures.player-god.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4841,7 +4841,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Skyfarer clone",
+      "name" : "text:kinds.creatures.skyfarer/clone.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4852,7 +4852,7 @@
       "id" : "skyfarer/clone",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Single-minded thing bred for a task.",
+      "description" : "text:kinds.creatures.skyfarer/clone.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -4932,7 +4932,7 @@
         "security" : 60,
         "sub" : null
       },
-      "name" : "Iridan bear",
+      "name" : "text:kinds.creatures.iridan/melee-damager-2.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -4949,7 +4949,7 @@
       "id" : "iridan/melee-damager-2",
       "inventory" : [ ],
       "faction" : "iridan/hunters",
-      "description" : "Deadly machine with strong melee attacks.",
+      "description" : "text:kinds.creatures.iridan/melee-damager-2.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5052,7 +5052,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Scippe security turret",
+      "name" : "text:kinds.creatures.scippe/civilians/turret.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "TurretTactic",
@@ -5069,7 +5069,7 @@
       "id" : "scippe/civilians/turret",
       "inventory" : [ ],
       "faction" : "scippe/civilians",
-      "description" : "Non-lethal weapons platform.",
+      "description" : "text:kinds.creatures.scippe/civilians/turret.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5169,7 +5169,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan wolf",
+      "name" : "text:kinds.creatures.iridan/melee-fast.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5186,7 +5186,7 @@
       "id" : "iridan/melee-fast",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Fast machine with melee attacks.",
+      "description" : "text:kinds.creatures.iridan/melee-fast.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5262,7 +5262,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Scipoi crawler",
+      "name" : "text:kinds.creatures.scipoi/crawler.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5273,7 +5273,7 @@
       "id" : "scipoi/crawler",
       "inventory" : [ ],
       "faction" : "scipoi",
-      "description" : "Crawls in floor protected by its armor until it attacks.",
+      "description" : "text:kinds.creatures.scipoi/crawler.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5350,7 +5350,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Placeholder",
+      "name" : "text:kinds.creatures.test/placeholder.name",
       "responses" : [ [ "nomad", [ "placeholder" ] ] ],
       "behavior" : {
         "type" : "GreetTactic",
@@ -5361,7 +5361,7 @@
       "id" : "test/placeholder",
       "inventory" : [ ],
       "faction" : "nomad",
-      "description" : "Holds place.",
+      "description" : "text:kinds.creatures.test/placeholder.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5441,7 +5441,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan owl",
+      "name" : "text:kinds.creatures.iridan/ranged-armored.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5458,7 +5458,7 @@
       "id" : "iridan/ranged-armored",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Heavily armored machine with ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/ranged-armored.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5533,7 +5533,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Iridan avatar",
+      "name" : "text:kinds.creatures.iridan/avatar.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5544,7 +5544,7 @@
       "id" : "iridan/avatar",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Avatar of central AI substrate.",
+      "description" : "text:kinds.creatures.iridan/avatar.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5625,7 +5625,7 @@
                     "data" : null,
                     "value" : "iridan/swarm"
                   },
-                  "createDescription" : "Swarm replicates on death."
+                  "createDescription" : "text:kinds.creatures.iridan/swarm.traits.events.death.data.power.data.createDescription"
                 }
               },
               "probability" : 20
@@ -5647,7 +5647,7 @@
         "security" : 20,
         "sub" : null
       },
-      "name" : "Iridan swarm",
+      "name" : "text:kinds.creatures.iridan/swarm.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5664,7 +5664,7 @@
       "id" : "iridan/swarm",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Low cost machine usually built on site from improvised materials.",
+      "description" : "text:kinds.creatures.iridan/swarm.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5744,7 +5744,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Iridan raven",
+      "name" : "text:kinds.creatures.iridan/ranged-damager.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5761,7 +5761,7 @@
       "id" : "iridan/ranged-damager",
       "inventory" : [ ],
       "faction" : "iridan",
-      "description" : "Machine with strong ranged attacks.",
+      "description" : "text:kinds.creatures.iridan/ranged-damager.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5841,7 +5841,7 @@
         "level" : 0
       },
       "locked" : null,
-      "name" : "Exodus invertebrate",
+      "name" : "text:kinds.creatures.exodus/invertebrate.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5852,7 +5852,7 @@
       "id" : "exodus/invertebrate",
       "inventory" : [ ],
       "faction" : "exodus",
-      "description" : "Integrates defeated enemy technology to self. Highly morphic regenerating body.",
+      "description" : "text:kinds.creatures.exodus/invertebrate.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -5938,7 +5938,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Scipoi worker",
+      "name" : "text:kinds.creatures.scipoi/worker.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -5949,7 +5949,7 @@
       "id" : "scipoi/worker",
       "inventory" : [ ],
       "faction" : "scipoi",
-      "description" : "Weird looking animal with very unstable chemical processes.",
+      "description" : "text:kinds.creatures.scipoi/worker.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -6035,7 +6035,7 @@
       "recipes" : [ ],
       "character" : null,
       "locked" : null,
-      "name" : "Scipoi builder",
+      "name" : "text:kinds.creatures.scipoi/builder.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "RoamTactic",
@@ -6046,7 +6046,7 @@
       "id" : "scipoi/builder",
       "inventory" : [ ],
       "faction" : "scipoi",
-      "description" : "Weird looking animal with very unstable chemical processes.",
+      "description" : "text:kinds.creatures.scipoi/builder.description",
       "stats" : {
         "launcher" : {
           "range" : 7,
@@ -6126,7 +6126,7 @@
       "equipments" : [ ],
       "recipes" : [ ],
       "character" : null,
-      "name" : "Skyfarer drone",
+      "name" : "text:kinds.creatures.skyfarer/drone-captured.name",
       "responses" : [ ],
       "behavior" : {
         "type" : "FollowOwnerTactic",
@@ -6140,14 +6140,14 @@
             "data" : null,
             "value" : "skyfarer/drone"
           },
-          "transformDescription" : "Drone shuts down."
+          "transformDescription" : "text:kinds.creatures.skyfarer/drone-captured.usable.data.transformDescription"
         }
       },
       "greetings" : [ ],
       "id" : "skyfarer/drone-captured",
       "inventory" : [ ],
       "faction" : "skyfarer",
-      "description" : "Effective combat drone.",
+      "description" : "text:kinds.creatures.skyfarer/drone-captured.description",
       "stats" : {
         "launcher" : {
           "range" : 0,
@@ -6279,7 +6279,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Iridan boser",
+      "name" : "text:kinds.items.iridan/weapon-boser.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6288,7 +6288,7 @@
       "pickable" : true,
       "id" : "iridan/weapon-boser",
       "weapon" : null,
-      "description" : "Fires a beam of concentrated bosons.",
+      "description" : "text:kinds.items.iridan/weapon-boser.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/armor-leg-infiltration", {
@@ -6300,7 +6300,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad infiltration legs",
+      "name" : "text:kinds.items.nomad/armor-leg-infiltration.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6309,7 +6309,7 @@
       "pickable" : true,
       "id" : "nomad/armor-leg-infiltration",
       "weapon" : null,
-      "description" : "Agile leg armor with superb speed.",
+      "description" : "text:kinds.items.nomad/armor-leg-infiltration.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -6380,14 +6380,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Tunnel downwards",
+      "name" : "text:kinds.items.generic/conduit-tunnel-down.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-tunnel-down",
       "weapon" : null,
-      "description" : "Natural passageway.",
+      "description" : "text:kinds.items.generic/conduit-tunnel-down.description",
       "armor" : null
     } ], [ "nomad/armor-body-assault", {
       "launcher" : null,
@@ -6398,7 +6398,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad assault armor",
+      "name" : "text:kinds.items.nomad/armor-body-assault.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6407,7 +6407,7 @@
       "pickable" : true,
       "id" : "nomad/armor-body-assault",
       "weapon" : null,
-      "description" : "Heavy duty body armor with decent power source.",
+      "description" : "text:kinds.items.nomad/armor-body-assault.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -6481,14 +6481,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Exodus machinery",
+      "name" : "text:kinds.items.exodus/components-machinery.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You disassemble device for components.",
+          "description" : "text:kinds.items.exodus/components-machinery.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -6501,7 +6501,7 @@
       "pickable" : false,
       "id" : "exodus/components-machinery",
       "weapon" : null,
-      "description" : "Contains usefull components.",
+      "description" : "text:kinds.items.exodus/components-machinery.description",
       "armor" : null,
       "key" : null
     } ], [ "iridan/door-secure-closed", {
@@ -6517,7 +6517,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Secure door",
+      "name" : "text:kinds.items.iridan/door-secure-closed.name",
       "concealment" : 0,
       "trap" : {
         "type" : "TrapAttackPower",
@@ -6526,9 +6526,9 @@
           "resources" : null,
           "attack" : 100,
           "damage" : 50,
-          "hitDescription" : "Electrical surge emanates from lock and hits {target}.",
-          "deflectDescription" : "Electrical surge emanates from lock and hits {target} with no effect.",
-          "missDescription" : "Electrical surge emanates from lock narrowly missing {target}.",
+          "hitDescription" : "text:kinds.items.iridan/door-secure-closed.trap.data.hitDescription",
+          "deflectDescription" : "text:kinds.items.iridan/door-secure-closed.trap.data.deflectDescription",
+          "missDescription" : "text:kinds.items.iridan/door-secure-closed.trap.data.missDescription",
           "conditions" : [ ]
         }
       },
@@ -6541,7 +6541,7 @@
       "pickable" : false,
       "id" : "iridan/door-secure-closed",
       "weapon" : null,
-      "description" : "Could be accessed with right security codes.",
+      "description" : "text:kinds.items.iridan/door-secure-closed.description",
       "armor" : null
     } ], [ "nomad/deploy-explosive-mine", {
       "launcher" : null,
@@ -6552,7 +6552,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad mines",
+      "name" : "text:kinds.items.nomad/deploy-explosive-mine.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -6577,7 +6577,7 @@
       "pickable" : true,
       "id" : "nomad/deploy-explosive-mine",
       "weapon" : null,
-      "description" : "Deploys smart mines.",
+      "description" : "text:kinds.items.nomad/deploy-explosive-mine.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/materials-equipment", {
@@ -6589,14 +6589,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer equipment",
+      "name" : "text:kinds.items.skyfarer/materials-equipment.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You disassemble device for components.",
+          "description" : "text:kinds.items.skyfarer/materials-equipment.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -6609,7 +6609,7 @@
       "pickable" : false,
       "id" : "skyfarer/materials-equipment",
       "weapon" : null,
-      "description" : "Could be recycled for materials.",
+      "description" : "text:kinds.items.skyfarer/materials-equipment.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/conduit-shuttle-exit", {
@@ -6618,14 +6618,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Shuttle exit",
+      "name" : "text:kinds.items.nomad/conduit-shuttle-exit.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "nomad/conduit-shuttle-exit",
       "weapon" : null,
-      "description" : "Exit of Nomad shuttle spacecraft.",
+      "description" : "text:kinds.items.nomad/conduit-shuttle-exit.description",
       "armor" : null
     } ], [ "iridan/conduit-stairs-up-labs", {
       "display" : "<",
@@ -6633,14 +6633,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs up to tech laboratories",
+      "name" : "text:kinds.items.iridan/conduit-stairs-up-labs.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-stairs-up-labs",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.iridan/conduit-stairs-up-labs.description",
       "armor" : null
     } ], [ "skyfarer/weapon-smart-gun-merged", {
       "launcher" : null,
@@ -6712,7 +6712,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer smart gun (merged)",
+      "name" : "text:kinds.items.skyfarer/weapon-smart-gun-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6721,7 +6721,7 @@
       "pickable" : true,
       "id" : "skyfarer/weapon-smart-gun-merged",
       "weapon" : null,
-      "description" : "Fires rounds of piercing bullets with effective targeting system.",
+      "description" : "text:kinds.items.skyfarer/weapon-smart-gun-merged.description",
       "armor" : null,
       "key" : null
     } ], [ "siux/portal-empty", {
@@ -6731,14 +6731,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Siux drone storage (empty)",
+      "name" : "text:kinds.items.siux/portal-empty.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "siux/portal-empty",
       "weapon" : null,
-      "description" : "Storage space for a number of combat drones.",
+      "description" : "text:kinds.items.siux/portal-empty.description",
       "armor" : null
     } ], [ "siux/portal", {
       "display" : "O",
@@ -6747,14 +6747,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Siux drone storage",
+      "name" : "text:kinds.items.siux/portal.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "siux/portal",
       "weapon" : null,
-      "description" : "Storage space for a number of combat drones.",
+      "description" : "text:kinds.items.siux/portal.description",
       "armor" : null
     } ], [ "old/healing-chamber", {
       "display" : "H",
@@ -6762,7 +6762,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Healing chamber",
+      "name" : "text:kinds.items.old/healing-chamber.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
@@ -6779,7 +6779,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad infiltration arms",
+      "name" : "text:kinds.items.nomad/armor-hand-infiltration.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6788,7 +6788,7 @@
       "pickable" : true,
       "id" : "nomad/armor-hand-infiltration",
       "weapon" : null,
-      "description" : "Agile hand armor with decent hand coordination and hacking spikes.",
+      "description" : "text:kinds.items.nomad/armor-hand-infiltration.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -6863,16 +6863,16 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Laser trap",
+      "name" : "text:kinds.items.generic/trap-laser.name",
       "concealment" : 150,
       "trap" : {
         "type" : "TrapAttackPower",
         "data" : {
           "attack" : 100,
           "damage" : 40,
-          "hitDescription" : "Laser beam shoots from ceiling and hits {target}.",
-          "deflectDescription" : "Laser beam shoots from ceiling and hits {target} with no effect.",
-          "missDescription" : "Laser beam shoots from ceiling narrowly missing {target}.",
+          "hitDescription" : "text:kinds.items.generic/trap-laser.trap.data.hitDescription",
+          "deflectDescription" : "text:kinds.items.generic/trap-laser.trap.data.deflectDescription",
+          "missDescription" : "text:kinds.items.generic/trap-laser.trap.data.missDescription",
           "conditions" : [ ]
         }
       },
@@ -6880,13 +6880,13 @@
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "removeDescription" : "Trap is disabled."
+          "removeDescription" : "text:kinds.items.generic/trap-laser.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "generic/trap-laser",
       "weapon" : null,
-      "description" : "Trap hidden in ceiling.",
+      "description" : "text:kinds.items.generic/trap-laser.description",
       "armor" : null
     } ], [ "nomad/weapon-laser-light", {
       "launcher" : null,
@@ -6958,7 +6958,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad light laser",
+      "name" : "text:kinds.items.nomad/weapon-laser-light.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6967,7 +6967,7 @@
       "pickable" : true,
       "id" : "nomad/weapon-laser-light",
       "weapon" : null,
-      "description" : "Fires a beam of concentrated photons.",
+      "description" : "text:kinds.items.nomad/weapon-laser-light.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/armor-body-heavy-merged", {
@@ -6979,7 +6979,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer heavy armor (merged)",
+      "name" : "text:kinds.items.skyfarer/armor-body-heavy-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -6988,7 +6988,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-body-heavy-merged",
       "weapon" : null,
-      "description" : "Heavy duty body armor.",
+      "description" : "text:kinds.items.skyfarer/armor-body-heavy-merged.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -7062,14 +7062,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer machinery",
+      "name" : "text:kinds.items.skyfarer/components-machinery.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You disassemble device for components.",
+          "description" : "text:kinds.items.skyfarer/components-machinery.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -7082,7 +7082,7 @@
       "pickable" : false,
       "id" : "skyfarer/components-machinery",
       "weapon" : null,
-      "description" : "Contains usefull components.",
+      "description" : "text:kinds.items.skyfarer/components-machinery.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/explosive-timed-active", {
@@ -7102,7 +7102,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Nomad explosive",
+      "name" : "text:kinds.items.nomad/explosive-timed-active.name",
       "concealment" : 30,
       "trap" : null,
       "door" : null,
@@ -7116,13 +7116,13 @@
             "materials" : 10,
             "components" : 0
           },
-          "removeDescription" : "Explosive deactivates."
+          "removeDescription" : "text:kinds.items.nomad/explosive-timed-active.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "nomad/explosive-timed-active",
       "weapon" : null,
-      "description" : "Timed explosive about to explode.",
+      "description" : "text:kinds.items.nomad/explosive-timed-active.description",
       "armor" : null
     } ], [ "iridan/deflector-merged", {
       "launcher" : null,
@@ -7194,7 +7194,7 @@
       },
       "hidden" : false,
       "locked" : null,
-      "name" : "Iridan deflector (merged)",
+      "name" : "text:kinds.items.iridan/deflector-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7203,7 +7203,7 @@
       "pickable" : true,
       "id" : "iridan/deflector-merged",
       "weapon" : null,
-      "description" : "Somewhat cumbersome high quality deflector.",
+      "description" : "text:kinds.items.iridan/deflector-merged.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/trap-immobilizing-trigger", {
@@ -7216,7 +7216,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Immobilizing trap",
+      "name" : "text:kinds.items.generic/trap-immobilizing-trigger.name",
       "concealment" : 150,
       "trap" : {
         "type" : "CompositeItemPower",
@@ -7236,9 +7236,9 @@
                   "strength" : 30
                 }
               } ],
-              "hitDescription" : "Threads spring from floor to grapple {target}.",
-              "deflectDescription" : "Threads spring from floor to grapple {target}.",
-              "missDescription" : "Threads spring from floor to grapple {target} but miss."
+              "hitDescription" : "text:kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.hitDescription",
+              "deflectDescription" : "text:kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.deflectDescription",
+              "missDescription" : "text:kinds.items.generic/trap-immobilizing-trigger.trap.data.powers.0.data.missDescription"
             }
           }, {
             "type" : "ActivateMachineryPower",
@@ -7253,13 +7253,13 @@
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "removeDescription" : "Trap is disabled."
+          "removeDescription" : "text:kinds.items.generic/trap-immobilizing-trigger.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "generic/trap-immobilizing-trigger",
       "weapon" : null,
-      "description" : "Trap hidden in floor.",
+      "description" : "text:kinds.items.generic/trap-immobilizing-trigger.description",
       "armor" : null
     } ], [ "generic/conduit-cargo-lift-up", {
       "display" : ">",
@@ -7267,14 +7267,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Lift up",
+      "name" : "text:kinds.items.generic/conduit-cargo-lift-up.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-cargo-lift-up",
       "weapon" : null,
-      "description" : "Lift for transporting cargo.",
+      "description" : "text:kinds.items.generic/conduit-cargo-lift-up.description",
       "armor" : null
     } ], [ "scippe/dice/door-secure-open", {
       "display" : "/",
@@ -7282,7 +7282,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Secure door",
+      "name" : "text:kinds.items.scippe/dice/door-secure-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -7292,7 +7292,7 @@
       "pickable" : false,
       "id" : "scippe/dice/door-secure-open",
       "weapon" : null,
-      "description" : "Could be accessed with right security codes.",
+      "description" : "text:kinds.items.scippe/dice/door-secure-open.description",
       "armor" : null
     } ], [ "skyfarer/explosive-timed-antimatter-active", {
       "display" : "¤",
@@ -7311,7 +7311,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Skyfarer antimatter explosive",
+      "name" : "text:kinds.items.skyfarer/explosive-timed-antimatter-active.name",
       "concealment" : 30,
       "door" : null,
       "usable" : {
@@ -7322,13 +7322,13 @@
             "data" : null,
             "value" : "skyfarer/explosive-timed-antimatter"
           },
-          "transformDescription" : "Explosive deactivates."
+          "transformDescription" : "text:kinds.items.skyfarer/explosive-timed-antimatter-active.usable.data.transformDescription"
         }
       },
       "pickable" : false,
       "id" : "skyfarer/explosive-timed-antimatter-active",
       "weapon" : null,
-      "description" : "Timed explosive about to explode.",
+      "description" : "text:kinds.items.skyfarer/explosive-timed-antimatter-active.description",
       "armor" : null
     } ], [ "generic/components-measurement-device", {
       "launcher" : null,
@@ -7339,14 +7339,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Measurement device",
+      "name" : "text:kinds.items.generic/components-measurement-device.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You disassemble device for components.",
+          "description" : "text:kinds.items.generic/components-measurement-device.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -7359,7 +7359,7 @@
       "pickable" : false,
       "id" : "generic/components-measurement-device",
       "weapon" : null,
-      "description" : "Contains usefull components.",
+      "description" : "text:kinds.items.generic/components-measurement-device.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/armor-hand-envoy", {
@@ -7371,7 +7371,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad envoy arms",
+      "name" : "text:kinds.items.nomad/armor-hand-envoy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7380,7 +7380,7 @@
       "pickable" : true,
       "id" : "nomad/armor-hand-envoy",
       "weapon" : null,
-      "description" : "Standard nomad first contact apparel.",
+      "description" : "text:kinds.items.nomad/armor-hand-envoy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -7452,7 +7452,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Door communications panel",
+      "name" : "text:kinds.items.scippe/dice/gate-security/door-coms/overrun.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -7481,7 +7481,7 @@
       "pickable" : false,
       "id" : "scippe/dice/gate-security/door-coms/overrun",
       "weapon" : null,
-      "description" : "Appears to be online.",
+      "description" : "text:kinds.items.scippe/dice/gate-security/door-coms/overrun.description",
       "armor" : null
     } ], [ "skyfarer/weapon-whip-plasma-merged", {
       "launcher" : null,
@@ -7492,7 +7492,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer plasma whip (merged)",
+      "name" : "text:kinds.items.skyfarer/weapon-whip-plasma-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7563,7 +7563,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Weird technology forcing plasma to concentrate as a whip.",
+      "description" : "text:kinds.items.skyfarer/weapon-whip-plasma-merged.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/explosive-mine", {
@@ -7573,7 +7573,7 @@
       "explosive" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Skyfarer mine",
+      "name" : "text:kinds.items.skyfarer/explosive-mine.name",
       "concealment" : 0,
       "door" : null,
       "usable" : {
@@ -7584,13 +7584,13 @@
             "data" : null,
             "value" : "skyfarer/explosive-mine"
           },
-          "transformDescription" : "Mine activates."
+          "transformDescription" : "text:kinds.items.skyfarer/explosive-mine.usable.data.transformDescription"
         }
       },
       "pickable" : true,
       "id" : "skyfarer/explosive-mine",
       "weapon" : null,
-      "description" : "Smart mine.",
+      "description" : "text:kinds.items.skyfarer/explosive-mine.description",
       "armor" : null
     } ], [ "nomad/weapon-blade", {
       "launcher" : null,
@@ -7601,7 +7601,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad blade",
+      "name" : "text:kinds.items.nomad/weapon-blade.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7672,7 +7672,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Blade with a nanotech edge.",
+      "description" : "text:kinds.items.nomad/weapon-blade.description",
       "armor" : null,
       "key" : null
     } ], [ "scippe/dice/door-secure-closed", {
@@ -7688,7 +7688,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Secure door",
+      "name" : "text:kinds.items.scippe/dice/door-secure-closed.name",
       "concealment" : 0,
       "trap" : {
         "type" : "TrapAttackPower",
@@ -7697,9 +7697,9 @@
           "resources" : null,
           "attack" : 100,
           "damage" : 50,
-          "hitDescription" : "Electrical surge emanates from lock and hits {target}.",
-          "deflectDescription" : "Electrical surge emanates from lock and hits {target} with no effect.",
-          "missDescription" : "Electrical surge emanates from lock narrowly missing {target}.",
+          "hitDescription" : "text:kinds.items.scippe/dice/door-secure-closed.trap.data.hitDescription",
+          "deflectDescription" : "text:kinds.items.scippe/dice/door-secure-closed.trap.data.deflectDescription",
+          "missDescription" : "text:kinds.items.scippe/dice/door-secure-closed.trap.data.missDescription",
           "conditions" : [ ]
         }
       },
@@ -7712,7 +7712,7 @@
       "pickable" : false,
       "id" : "scippe/dice/door-secure-closed",
       "weapon" : null,
-      "description" : "Could be accessed with right security codes.",
+      "description" : "text:kinds.items.scippe/dice/door-secure-closed.description",
       "armor" : null
     } ], [ "nomad/weapon-spear", {
       "launcher" : null,
@@ -7723,7 +7723,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad spear",
+      "name" : "text:kinds.items.nomad/weapon-spear.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7794,7 +7794,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Spear with a nanotech tip.",
+      "description" : "text:kinds.items.nomad/weapon-spear.description",
       "armor" : null,
       "key" : null
     } ], [ "iridan/conduit-stairs-down-mine", {
@@ -7803,14 +7803,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs down towards mines",
+      "name" : "text:kinds.items.iridan/conduit-stairs-down-mine.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-stairs-down-mine",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.iridan/conduit-stairs-down-mine.description",
       "armor" : null
     } ], [ "nomad/deploy-explosive-timed", {
       "launcher" : null,
@@ -7821,7 +7821,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad explosives",
+      "name" : "text:kinds.items.nomad/deploy-explosive-timed.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -7846,7 +7846,7 @@
       "pickable" : true,
       "id" : "nomad/deploy-explosive-timed",
       "weapon" : null,
-      "description" : "Deploys timed explosives.",
+      "description" : "text:kinds.items.nomad/deploy-explosive-timed.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/armor-hand-melee-merged", {
@@ -7858,7 +7858,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer power gloves (merged)",
+      "name" : "text:kinds.items.skyfarer/armor-hand-melee-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7867,7 +7867,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-hand-melee-merged",
       "weapon" : null,
-      "description" : "Hand armor with excellent melee hand coordination and strike power.",
+      "description" : "text:kinds.items.skyfarer/armor-hand-melee-merged.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -7944,19 +7944,19 @@
         },
         "security" : 0
       },
-      "name" : "Iridan factory exit",
+      "name" : "text:kinds.items.iridan/portal.name",
       "concealment" : 0,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "removeDescription" : "Factory exit deactivates."
+          "removeDescription" : "text:kinds.items.iridan/portal.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "iridan/portal",
       "weapon" : null,
-      "description" : "Could be deactivated with right security access codes.",
+      "description" : "text:kinds.items.iridan/portal.description",
       "armor" : null
     } ], [ "nomad/armor-leg-envoy", {
       "launcher" : null,
@@ -7967,7 +7967,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad envoy legs",
+      "name" : "text:kinds.items.nomad/armor-leg-envoy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -7976,7 +7976,7 @@
       "pickable" : true,
       "id" : "nomad/armor-leg-envoy",
       "weapon" : null,
-      "description" : "Standard nomad first contact apparel.",
+      "description" : "text:kinds.items.nomad/armor-leg-envoy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8050,7 +8050,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Spacecraft controls",
+      "name" : "text:kinds.items.generic/decoration/controls-spacecraft.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -8058,7 +8058,7 @@
       "pickable" : false,
       "id" : "generic/decoration/controls-spacecraft",
       "weapon" : null,
-      "description" : "Piloting controls of this vessel.",
+      "description" : "text:kinds.items.generic/decoration/controls-spacecraft.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/medkit", {
@@ -8070,7 +8070,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad medkit",
+      "name" : "text:kinds.items.nomad/medkit.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -8089,7 +8089,7 @@
       "pickable" : true,
       "id" : "nomad/medkit",
       "weapon" : null,
-      "description" : "Very effective healing kit.",
+      "description" : "text:kinds.items.nomad/medkit.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/trap-plasma", {
@@ -8102,16 +8102,16 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Plasma trap",
+      "name" : "text:kinds.items.generic/trap-plasma.name",
       "concealment" : 150,
       "trap" : {
         "type" : "TrapAttackPower",
         "data" : {
           "attack" : 60,
           "damage" : 50,
-          "hitDescription" : "Pulse of plasma shoots from ceiling and hits {target}.",
-          "deflectDescription" : "Pulse of plasma shoots from ceiling and hits {target} with no effect.",
-          "missDescription" : "Pulse of plasma shoots from ceiling narrowly missing {target}.",
+          "hitDescription" : "text:kinds.items.generic/trap-plasma.trap.data.hitDescription",
+          "deflectDescription" : "text:kinds.items.generic/trap-plasma.trap.data.deflectDescription",
+          "missDescription" : "text:kinds.items.generic/trap-plasma.trap.data.missDescription",
           "conditions" : [ ]
         }
       },
@@ -8119,13 +8119,13 @@
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "removeDescription" : "Trap is disabled."
+          "removeDescription" : "text:kinds.items.generic/trap-plasma.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "generic/trap-plasma",
       "weapon" : null,
-      "description" : "Trap hidden in ceiling.",
+      "description" : "text:kinds.items.generic/trap-plasma.description",
       "armor" : null
     } ], [ "iridan/interface-coms-node", {
       "launcher" : null,
@@ -8136,20 +8136,20 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Communications node",
+      "name" : "text:kinds.items.iridan/interface-coms-node.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "ReceiveKeyPower",
         "data" : {
-          "description" : "Your virus infiltrates Iridan communications network."
+          "description" : "text:kinds.items.iridan/interface-coms-node.usable.data.description"
         }
       },
       "pickable" : false,
       "id" : "iridan/interface-coms-node",
       "weapon" : null,
-      "description" : "Interface with access to area data streams.",
+      "description" : "text:kinds.items.iridan/interface-coms-node.description",
       "armor" : null,
       "key" : {
         "kind" : "iridan/access-codes"
@@ -8163,7 +8163,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer leg plating (merged)",
+      "name" : "text:kinds.items.skyfarer/armor-leg-heavy-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8172,7 +8172,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-leg-heavy-merged",
       "weapon" : null,
-      "description" : "Heavy duty leg armor.",
+      "description" : "text:kinds.items.skyfarer/armor-leg-heavy-merged.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8243,14 +8243,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Assault pod to tech laboratories area",
+      "name" : "text:kinds.items.iridan/conduit-assault-pod-labs.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-assault-pod-labs",
       "weapon" : null,
-      "description" : "Assault pod capable of landing from orbit.",
+      "description" : "text:kinds.items.iridan/conduit-assault-pod-labs.description",
       "armor" : null
     } ], [ "skyfarer/explosive-mine-active", {
       "display" : "¤",
@@ -8269,7 +8269,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Skyfarer mine",
+      "name" : "text:kinds.items.skyfarer/explosive-mine-active.name",
       "concealment" : 30,
       "trap" : {
         "type" : "ExplodePower",
@@ -8286,13 +8286,13 @@
             "data" : null,
             "value" : "skyfarer/explosive-mine"
           },
-          "transformDescription" : "Mine deactivates."
+          "transformDescription" : "text:kinds.items.skyfarer/explosive-mine-active.usable.data.transformDescription"
         }
       },
       "pickable" : false,
       "id" : "skyfarer/explosive-mine-active",
       "weapon" : null,
-      "description" : "Active smart mine.",
+      "description" : "text:kinds.items.skyfarer/explosive-mine-active.description",
       "armor" : null
     } ], [ "generic/conduit-cargo-lift-down", {
       "display" : ">",
@@ -8300,14 +8300,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Lift down",
+      "name" : "text:kinds.items.generic/conduit-cargo-lift-down.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-cargo-lift-down",
       "weapon" : null,
-      "description" : "Lift for transporting cargo.",
+      "description" : "text:kinds.items.generic/conduit-cargo-lift-down.description",
       "armor" : null
     } ], [ "skyfarer/drone", {
       "display" : "d",
@@ -8315,7 +8315,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Skyfarer drone",
+      "name" : "text:kinds.items.skyfarer/drone.name",
       "concealment" : 0,
       "door" : null,
       "usable" : {
@@ -8326,13 +8326,13 @@
             "data" : null,
             "value" : "skyfarer/drone-captured"
           },
-          "transformDescription" : "Drone starts humming."
+          "transformDescription" : "text:kinds.items.skyfarer/drone.usable.data.transformDescription"
         }
       },
       "pickable" : true,
       "id" : "skyfarer/drone",
       "weapon" : null,
-      "description" : "Effective combat drone.",
+      "description" : "text:kinds.items.skyfarer/drone.description",
       "armor" : null
     } ], [ "skyfarer/explosive-timed-antimatter", {
       "display" : "¤",
@@ -8341,7 +8341,7 @@
       "explosive" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Skyfarer antimatter explosive",
+      "name" : "text:kinds.items.skyfarer/explosive-timed-antimatter.name",
       "concealment" : 0,
       "door" : null,
       "usable" : {
@@ -8352,13 +8352,13 @@
             "data" : null,
             "value" : "skyfarer/explosive-timed-antimatter"
           },
-          "transformDescription" : "Explosive activates."
+          "transformDescription" : "text:kinds.items.skyfarer/explosive-timed-antimatter.usable.data.transformDescription"
         }
       },
       "pickable" : true,
       "id" : "skyfarer/explosive-timed-antimatter",
       "weapon" : null,
-      "description" : "Timed explosive.",
+      "description" : "text:kinds.items.skyfarer/explosive-timed-antimatter.description",
       "armor" : null
     } ], [ "nomad/armor-hand-assault", {
       "launcher" : null,
@@ -8369,7 +8369,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad assault arms",
+      "name" : "text:kinds.items.nomad/armor-hand-assault.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8378,7 +8378,7 @@
       "pickable" : true,
       "id" : "nomad/armor-hand-assault",
       "weapon" : null,
-      "description" : "Heady duty hand armor with excellent hand coordination.",
+      "description" : "text:kinds.items.nomad/armor-hand-assault.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8452,7 +8452,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer leg plating",
+      "name" : "text:kinds.items.skyfarer/armor-leg-heavy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8461,7 +8461,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-leg-heavy",
       "weapon" : null,
-      "description" : "Heavy duty leg armor.",
+      "description" : "text:kinds.items.skyfarer/armor-leg-heavy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8533,14 +8533,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scippe security drone storage (empty)",
+      "name" : "text:kinds.items.scippe/civilians/portal-empty.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "scippe/civilians/portal-empty",
       "weapon" : null,
-      "description" : "Storage space for a number of security drones.",
+      "description" : "text:kinds.items.scippe/civilians/portal-empty.description",
       "armor" : null
     } ], [ "scippe/civilians/portal", {
       "display" : "O",
@@ -8549,14 +8549,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scippe security drone storage",
+      "name" : "text:kinds.items.scippe/civilians/portal.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "scippe/civilians/portal",
       "weapon" : null,
-      "description" : "Storage space for a number of security drones.",
+      "description" : "text:kinds.items.scippe/civilians/portal.description",
       "armor" : null
     } ], [ "iridan/conduit-stairs-up-coms", {
       "display" : "<",
@@ -8564,14 +8564,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs up to communications relay",
+      "name" : "text:kinds.items.iridan/conduit-stairs-up-coms.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-stairs-up-coms",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.iridan/conduit-stairs-up-coms.description",
       "armor" : null
     } ], [ "skyfarer/swarm/portal", {
       "display" : "O",
@@ -8580,14 +8580,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer excavation",
+      "name" : "text:kinds.items.skyfarer/swarm/portal.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "skyfarer/swarm/portal",
       "weapon" : null,
-      "description" : "Excavation with limited construction capability.",
+      "description" : "text:kinds.items.skyfarer/swarm/portal.description",
       "armor" : null
     } ], [ "skyfarer/swarm/portal-empty", {
       "display" : "O",
@@ -8596,14 +8596,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer excavation (empty)",
+      "name" : "text:kinds.items.skyfarer/swarm/portal-empty.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "skyfarer/swarm/portal-empty",
       "weapon" : null,
-      "description" : "Excavation with limited construction capability.",
+      "description" : "text:kinds.items.skyfarer/swarm/portal-empty.description",
       "armor" : null
     } ], [ "nomad/armor-leg-assault", {
       "launcher" : null,
@@ -8614,7 +8614,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad assault legs",
+      "name" : "text:kinds.items.nomad/armor-leg-assault.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8623,7 +8623,7 @@
       "pickable" : true,
       "id" : "nomad/armor-leg-assault",
       "weapon" : null,
-      "description" : "Heavy duty leg armor with decent speed.",
+      "description" : "text:kinds.items.nomad/armor-leg-assault.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8697,7 +8697,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad infiltration armor",
+      "name" : "text:kinds.items.nomad/armor-body-infiltration.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8706,7 +8706,7 @@
       "pickable" : true,
       "id" : "nomad/armor-body-infiltration",
       "weapon" : null,
-      "description" : "Agile body armor with excellect power source.",
+      "description" : "text:kinds.items.nomad/armor-body-infiltration.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8777,7 +8777,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Active healing chamber",
+      "name" : "text:kinds.items.old/healing-chamber-active.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
@@ -8791,7 +8791,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Secure door",
+      "name" : "text:kinds.items.generic/door-very-secure-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -8801,7 +8801,7 @@
       "pickable" : false,
       "id" : "generic/door-very-secure-open",
       "weapon" : null,
-      "description" : "Robust, locked and with no apparent way to hack it.",
+      "description" : "text:kinds.items.generic/door-very-secure-open.description",
       "armor" : null
     } ], [ "skyfarer/armor-hand-melee", {
       "launcher" : null,
@@ -8812,7 +8812,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer power gloves",
+      "name" : "text:kinds.items.skyfarer/armor-hand-melee.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -8821,7 +8821,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-hand-melee",
       "weapon" : null,
-      "description" : "Hand armor with excellent melee hand coordination and strike power.",
+      "description" : "text:kinds.items.skyfarer/armor-hand-melee.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -8892,7 +8892,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : true,
-      "name" : "Doorway",
+      "name" : "text:kinds.items.generic/door-hidden.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
@@ -8906,7 +8906,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : true,
-      "name" : "Pressure plate",
+      "name" : "text:kinds.items.generic/pressure-plate-hidden.name",
       "concealment" : 0,
       "trap" : {
         "type" : "ActivateMachineryPower",
@@ -8926,7 +8926,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Door",
+      "name" : "text:kinds.items.generic/door-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -8936,7 +8936,7 @@
       "pickable" : false,
       "id" : "generic/door-open",
       "weapon" : null,
-      "description" : "Ordinary door.",
+      "description" : "text:kinds.items.generic/door-open.description",
       "armor" : null
     } ], [ "generic/door-very-secure-closed", {
       "display" : "+",
@@ -8949,7 +8949,7 @@
         "security" : 0,
         "sub" : null
       },
-      "name" : "Secure door",
+      "name" : "text:kinds.items.generic/door-very-secure-closed.name",
       "concealment" : 0,
       "trap" : null,
       "door" : {
@@ -8961,7 +8961,7 @@
       "pickable" : false,
       "id" : "generic/door-very-secure-closed",
       "weapon" : null,
-      "description" : "Robust, locked and with no apparent way to hack it.",
+      "description" : "text:kinds.items.generic/door-very-secure-closed.description",
       "armor" : null
     } ], [ "nomad/deflector", {
       "launcher" : null,
@@ -9033,7 +9033,7 @@
       },
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad deflector",
+      "name" : "text:kinds.items.nomad/deflector.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9042,7 +9042,7 @@
       "pickable" : true,
       "id" : "nomad/deflector",
       "weapon" : null,
-      "description" : "Light deflector.",
+      "description" : "text:kinds.items.nomad/deflector.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/armor-head-infiltration", {
@@ -9054,7 +9054,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad infiltration visor",
+      "name" : "text:kinds.items.nomad/armor-head-infiltration.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9063,7 +9063,7 @@
       "pickable" : true,
       "id" : "nomad/armor-head-infiltration",
       "weapon" : null,
-      "description" : "Agile visor with advanced sensors.",
+      "description" : "text:kinds.items.nomad/armor-head-infiltration.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -9137,14 +9137,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Communications equipment",
+      "name" : "text:kinds.items.generic/components-coms-equipment.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You disassemble equipment for components.",
+          "description" : "text:kinds.items.generic/components-coms-equipment.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -9157,7 +9157,7 @@
       "pickable" : false,
       "id" : "generic/components-coms-equipment",
       "weapon" : null,
-      "description" : "Contains usefull components.",
+      "description" : "text:kinds.items.generic/components-coms-equipment.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/weapon-whip-plasma", {
@@ -9169,7 +9169,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer plasma whip",
+      "name" : "text:kinds.items.skyfarer/weapon-whip-plasma.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9240,7 +9240,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Weird technology forcing plasma to concentrate as a whip.",
+      "description" : "text:kinds.items.skyfarer/weapon-whip-plasma.description",
       "armor" : null,
       "key" : null
     } ], [ "scipoi/portal-hollow-empty", {
@@ -9250,14 +9250,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scipoi hollow (empty)",
+      "name" : "text:kinds.items.scipoi/portal-hollow-empty.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "scipoi/portal-hollow-empty",
       "weapon" : null,
-      "description" : "Small hollowed space.",
+      "description" : "text:kinds.items.scipoi/portal-hollow-empty.description",
       "armor" : null
     } ], [ "scipoi/portal-hollow", {
       "display" : "O",
@@ -9266,14 +9266,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scipoi hollow",
+      "name" : "text:kinds.items.scipoi/portal-hollow.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "scipoi/portal-hollow",
       "weapon" : null,
-      "description" : "Small hollowed space.",
+      "description" : "text:kinds.items.scipoi/portal-hollow.description",
       "armor" : null
     } ], [ "generic/door-closed", {
       "display" : "+",
@@ -9281,7 +9281,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Door",
+      "name" : "text:kinds.items.generic/door-closed.name",
       "concealment" : 0,
       "door" : {
         "open" : false,
@@ -9292,7 +9292,7 @@
       "pickable" : false,
       "id" : "generic/door-closed",
       "weapon" : null,
-      "description" : "Ordinary door.",
+      "description" : "text:kinds.items.generic/door-closed.description",
       "armor" : null
     } ], [ "test/components", {
       "launcher" : null,
@@ -9303,7 +9303,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Piles of components (TEST)",
+      "name" : "text:kinds.items.test/components.name",
       "recyclable" : null,
       "concealment" : 0,
       "trap" : null,
@@ -9311,7 +9311,7 @@
       "usable" : {
         "type" : "VoidPower",
         "data" : {
-          "description" : "You pick up a pile of components.",
+          "description" : "text:kinds.items.test/components.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -9334,14 +9334,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Large materials source",
+      "name" : "text:kinds.items.generic/ship-materials.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "CompositeItemPower",
         "data" : {
-          "description" : "Materials prepared for transportation to ship.",
+          "description" : "text:kinds.items.generic/ship-materials.usable.data.description",
           "resources" : null,
           "powers" : [ {
             "type" : "TransformPower",
@@ -9368,7 +9368,7 @@
       "pickable" : false,
       "id" : "generic/ship-materials",
       "weapon" : null,
-      "description" : "Large source of rare materials that could be used for ship resources.",
+      "description" : "text:kinds.items.generic/ship-materials.description",
       "armor" : null,
       "key" : null
     } ], [ "scipoi/portal-chasm", {
@@ -9378,26 +9378,26 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scipoi chasm",
+      "name" : "text:kinds.items.scipoi/portal-chasm.name",
       "concealment" : 0,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "You drop an explosive to a narrow in the chasm.",
+          "description" : "text:kinds.items.scipoi/portal-chasm.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
             "materials" : -15,
             "components" : 0
           },
-          "removeDescription" : "Chasm becomes obstructed by the explosion."
+          "removeDescription" : "text:kinds.items.scipoi/portal-chasm.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "scipoi/portal-chasm",
       "weapon" : null,
-      "description" : "Could be collapsed by an explosion.",
+      "description" : "text:kinds.items.scipoi/portal-chasm.description",
       "armor" : null
     } ], [ "iridan/deflector", {
       "launcher" : null,
@@ -9469,7 +9469,7 @@
       },
       "hidden" : false,
       "locked" : null,
-      "name" : "Iridan deflector",
+      "name" : "text:kinds.items.iridan/deflector.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9478,7 +9478,7 @@
       "pickable" : true,
       "id" : "iridan/deflector",
       "weapon" : null,
-      "description" : "Somewhat cumbersome high quality deflector.",
+      "description" : "text:kinds.items.iridan/deflector.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/materials", {
@@ -9490,14 +9490,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Rare materials",
+      "name" : "text:kinds.items.generic/materials.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "RemoveItemPower",
         "data" : {
-          "description" : "Materials collected.",
+          "description" : "text:kinds.items.generic/materials.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -9510,7 +9510,7 @@
       "pickable" : false,
       "id" : "generic/materials",
       "weapon" : null,
-      "description" : "Miscellaneous rare materials.",
+      "description" : "text:kinds.items.generic/materials.description",
       "armor" : null,
       "key" : null
     } ], [ "iridan/conduit-stairs-down-core", {
@@ -9519,14 +9519,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs down to AI core",
+      "name" : "text:kinds.items.iridan/conduit-stairs-down-core.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-stairs-down-core",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.iridan/conduit-stairs-down-core.description",
       "armor" : null
     } ], [ "nomad/weapon-laser-heavy", {
       "launcher" : null,
@@ -9598,7 +9598,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad heavy laser",
+      "name" : "text:kinds.items.nomad/weapon-laser-heavy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9607,7 +9607,7 @@
       "pickable" : true,
       "id" : "nomad/weapon-laser-heavy",
       "weapon" : null,
-      "description" : "Fires a beam of concentrated photons.",
+      "description" : "text:kinds.items.nomad/weapon-laser-heavy.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/gate-open", {
@@ -9619,7 +9619,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Lowered blast door",
+      "name" : "text:kinds.items.generic/gate-open.name",
       "recyclable" : null,
       "concealment" : 0,
       "trap" : null,
@@ -9628,7 +9628,7 @@
       "pickable" : false,
       "id" : "generic/gate-open",
       "weapon" : null,
-      "description" : "Fully open blast door.",
+      "description" : "text:kinds.items.generic/gate-open.description",
       "armor" : null,
       "key" : null
     } ], [ "old/healing-chamber-inactive", {
@@ -9637,7 +9637,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Inactive healing chamber",
+      "name" : "text:kinds.items.old/healing-chamber-inactive.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
@@ -9715,7 +9715,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad smart missile launcher",
+      "name" : "text:kinds.items.nomad/launcher-missile-smart.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9724,7 +9724,7 @@
       "pickable" : true,
       "id" : "nomad/launcher-missile-smart",
       "weapon" : null,
-      "description" : "Launches explosive missiles capable of path finding.",
+      "description" : "text:kinds.items.nomad/launcher-missile-smart.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/armor-body-heavy", {
@@ -9736,7 +9736,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer heavy armor",
+      "name" : "text:kinds.items.skyfarer/armor-body-heavy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -9745,7 +9745,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-body-heavy",
       "weapon" : null,
-      "description" : "Heavy duty body armor.",
+      "description" : "text:kinds.items.skyfarer/armor-body-heavy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -9819,7 +9819,7 @@
       "shield" : null,
       "hidden" : true,
       "locked" : null,
-      "name" : "Hidden interface",
+      "name" : "text:kinds.items.generic/interface-hidden.name",
       "concealment" : 30,
       "trap" : null,
       "door" : null,
@@ -9832,7 +9832,7 @@
       "pickable" : false,
       "id" : "generic/interface-hidden",
       "weapon" : null,
-      "description" : "Operable interface hidden from plain sight.",
+      "description" : "text:kinds.items.generic/interface-hidden.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/conduit-lift-up", {
@@ -9841,14 +9841,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Lift up",
+      "name" : "text:kinds.items.generic/conduit-lift-up.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-lift-up",
       "weapon" : null,
-      "description" : "Goes up.",
+      "description" : "text:kinds.items.generic/conduit-lift-up.description",
       "armor" : null
     } ], [ "generic/decoration/seat-pilot", {
       "launcher" : null,
@@ -9859,7 +9859,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Pilot seat",
+      "name" : "text:kinds.items.generic/decoration/seat-pilot.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
@@ -9867,7 +9867,7 @@
       "pickable" : false,
       "id" : "generic/decoration/seat-pilot",
       "weapon" : null,
-      "description" : "Seat for pilot of this vessel.",
+      "description" : "text:kinds.items.generic/decoration/seat-pilot.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/conduit-stairs-up", {
@@ -9876,14 +9876,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs up",
+      "name" : "text:kinds.items.generic/conduit-stairs-up.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-stairs-up",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.generic/conduit-stairs-up.description",
       "armor" : null
     } ], [ "generic/ship-materials-prepared", {
       "launcher" : null,
@@ -9894,14 +9894,14 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Large materials source",
+      "name" : "text:kinds.items.generic/ship-materials-prepared.name",
       "concealment" : 0,
       "trap" : null,
       "door" : null,
       "usable" : {
         "type" : "VoidPower",
         "data" : {
-          "description" : "Some materials collected for personal use.",
+          "description" : "text:kinds.items.generic/ship-materials-prepared.usable.data.description",
           "resources" : {
             "health" : 0,
             "energy" : 0,
@@ -9913,7 +9913,7 @@
       "pickable" : false,
       "id" : "generic/ship-materials-prepared",
       "weapon" : null,
-      "description" : "Large source of rare materials prepared for transportation.",
+      "description" : "text:kinds.items.generic/ship-materials-prepared.description",
       "armor" : null,
       "key" : null
     } ], [ "iridan/conduit-assault-pod-coms", {
@@ -9922,14 +9922,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Assault pod to communications relay area",
+      "name" : "text:kinds.items.iridan/conduit-assault-pod-coms.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "iridan/conduit-assault-pod-coms",
       "weapon" : null,
-      "description" : "Assault pod capable of landing from orbit.",
+      "description" : "text:kinds.items.iridan/conduit-assault-pod-coms.description",
       "armor" : null
     } ], [ "skyfarer/weapon-smart-gun", {
       "launcher" : null,
@@ -10001,7 +10001,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer smart gun",
+      "name" : "text:kinds.items.skyfarer/weapon-smart-gun.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10010,7 +10010,7 @@
       "pickable" : true,
       "id" : "skyfarer/weapon-smart-gun",
       "weapon" : null,
-      "description" : "Fires rounds of piercing bullets with effective targeting system.",
+      "description" : "text:kinds.items.skyfarer/weapon-smart-gun.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/armor-head-envoy", {
@@ -10022,7 +10022,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad envoy visor",
+      "name" : "text:kinds.items.nomad/armor-head-envoy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10031,7 +10031,7 @@
       "pickable" : true,
       "id" : "nomad/armor-head-envoy",
       "weapon" : null,
-      "description" : "Standard nomad first contact apparel.",
+      "description" : "text:kinds.items.nomad/armor-head-envoy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -10113,7 +10113,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Nomad mine",
+      "name" : "text:kinds.items.nomad/explosive-mine-active.name",
       "concealment" : 30,
       "trap" : {
         "type" : "ExplodePower",
@@ -10132,13 +10132,13 @@
             "materials" : 15,
             "components" : 0
           },
-          "removeDescription" : "Mine deactivates."
+          "removeDescription" : "text:kinds.items.nomad/explosive-mine-active.usable.data.removeDescription"
         }
       },
       "pickable" : false,
       "id" : "nomad/explosive-mine-active",
       "weapon" : null,
-      "description" : "Active smart mine.",
+      "description" : "text:kinds.items.nomad/explosive-mine-active.description",
       "armor" : null
     } ], [ "generic/door-secure-open", {
       "display" : "/",
@@ -10146,7 +10146,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Secure door",
+      "name" : "text:kinds.items.generic/door-secure-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -10156,7 +10156,7 @@
       "pickable" : false,
       "id" : "generic/door-secure-open",
       "weapon" : null,
-      "description" : "Robust and locked.",
+      "description" : "text:kinds.items.generic/door-secure-open.description",
       "armor" : null
     } ], [ "iridan/weapon-boser-merged", {
       "launcher" : null,
@@ -10228,7 +10228,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Iridan boser (merged)",
+      "name" : "text:kinds.items.iridan/weapon-boser-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10237,7 +10237,7 @@
       "pickable" : true,
       "id" : "iridan/weapon-boser-merged",
       "weapon" : null,
-      "description" : "Fires a beam of concentrated bosons.",
+      "description" : "text:kinds.items.iridan/weapon-boser-merged.description",
       "armor" : null,
       "key" : null
     } ], [ "nomad/launcher-missile", {
@@ -10310,7 +10310,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad missile launcher",
+      "name" : "text:kinds.items.nomad/launcher-missile.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10319,7 +10319,7 @@
       "pickable" : true,
       "id" : "nomad/launcher-missile",
       "weapon" : null,
-      "description" : "Launches explosive missiles.",
+      "description" : "text:kinds.items.nomad/launcher-missile.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/conduit-tunnel-up", {
@@ -10328,14 +10328,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Tunnel upwards",
+      "name" : "text:kinds.items.generic/conduit-tunnel-up.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-tunnel-up",
       "weapon" : null,
-      "description" : "Natural passageway.",
+      "description" : "text:kinds.items.generic/conduit-tunnel-up.description",
       "armor" : null
     } ], [ "nomad/conduit-shuttle-entrance", {
       "display" : "<",
@@ -10343,14 +10343,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Shuttle entrance",
+      "name" : "text:kinds.items.nomad/conduit-shuttle-entrance.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "nomad/conduit-shuttle-entrance",
       "weapon" : null,
-      "description" : "Entrance to Nomad shuttle spacecraft.",
+      "description" : "text:kinds.items.nomad/conduit-shuttle-entrance.description",
       "armor" : null
     } ], [ "skyfarer/armor-head-ranged", {
       "launcher" : null,
@@ -10361,7 +10361,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer visor",
+      "name" : "text:kinds.items.skyfarer/armor-head-ranged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10370,7 +10370,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-head-ranged",
       "weapon" : null,
-      "description" : "Visor with advanced targeting. ",
+      "description" : "text:kinds.items.skyfarer/armor-head-ranged.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -10444,7 +10444,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad envoy armor",
+      "name" : "text:kinds.items.nomad/armor-body-envoy.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10453,7 +10453,7 @@
       "pickable" : true,
       "id" : "nomad/armor-body-envoy",
       "weapon" : null,
-      "description" : "Standard nomad first contact apparel.",
+      "description" : "text:kinds.items.nomad/armor-body-envoy.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -10527,7 +10527,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scippe shard blast",
+      "name" : "text:kinds.items.scippe/weapon-shard-blast.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10598,7 +10598,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Improvised weapon. More of a directed explosion than a gun.",
+      "description" : "text:kinds.items.scippe/weapon-shard-blast.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/fence-energy-open", {
@@ -10609,7 +10609,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Energy fence",
+      "name" : "text:kinds.items.generic/fence-energy-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -10620,7 +10620,7 @@
       "pickable" : true,
       "id" : "generic/fence-energy-open",
       "weapon" : null,
-      "description" : "Impassable wall of energy.",
+      "description" : "text:kinds.items.generic/fence-energy-open.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/door-secure-closed", {
@@ -10634,7 +10634,7 @@
         "security" : 30,
         "sub" : null
       },
-      "name" : "Secure door",
+      "name" : "text:kinds.items.generic/door-secure-closed.name",
       "concealment" : 0,
       "trap" : {
         "type" : "TrapAttackPower",
@@ -10643,9 +10643,9 @@
           "resources" : null,
           "attack" : 100,
           "damage" : 50,
-          "hitDescription" : "Electrical surge emanates from lock and hits {target}.",
-          "deflectDescription" : "Electrical surge emanates from lock and hits {target} with no effect.",
-          "missDescription" : "Electrical surge emanates from lock narrowly missing {target}.",
+          "hitDescription" : "text:kinds.items.generic/door-secure-closed.trap.data.hitDescription",
+          "deflectDescription" : "text:kinds.items.generic/door-secure-closed.trap.data.deflectDescription",
+          "missDescription" : "text:kinds.items.generic/door-secure-closed.trap.data.missDescription",
           "conditions" : [ ]
         }
       },
@@ -10658,7 +10658,7 @@
       "pickable" : false,
       "id" : "generic/door-secure-closed",
       "weapon" : null,
-      "description" : "Robust and locked.",
+      "description" : "text:kinds.items.generic/door-secure-closed.description",
       "armor" : null
     } ], [ "generic/conduit-lift-down", {
       "display" : ">",
@@ -10666,14 +10666,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Lift down",
+      "name" : "text:kinds.items.generic/conduit-lift-down.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-lift-down",
       "weapon" : null,
-      "description" : "Goes down.",
+      "description" : "text:kinds.items.generic/conduit-lift-down.description",
       "armor" : null
     } ], [ "generic/fence-energy-closed", {
       "display" : "+",
@@ -10686,7 +10686,7 @@
         "key" : null,
         "security" : 30
       },
-      "name" : "Energy fence",
+      "name" : "text:kinds.items.generic/fence-energy-closed.name",
       "concealment" : 0,
       "door" : {
         "open" : false,
@@ -10697,7 +10697,7 @@
       "pickable" : false,
       "id" : "generic/fence-energy-closed",
       "weapon" : null,
-      "description" : "Impassable wall of energy.",
+      "description" : "text:kinds.items.generic/fence-energy-closed.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/conduit-stairs-down", {
@@ -10706,14 +10706,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Stairs down",
+      "name" : "text:kinds.items.generic/conduit-stairs-down.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-stairs-down",
       "weapon" : null,
-      "description" : "Constructed passageway.",
+      "description" : "text:kinds.items.generic/conduit-stairs-down.description",
       "armor" : null
     } ], [ "scippe/weapon-shard-blast-merged", {
       "launcher" : null,
@@ -10724,7 +10724,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Scippe shard blast (merged)",
+      "name" : "text:kinds.items.scippe/weapon-shard-blast-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10795,7 +10795,7 @@
         },
         "twoHanded" : false
       },
-      "description" : "Improvised weapon. More of a directed explosion than a gun.",
+      "description" : "text:kinds.items.scippe/weapon-shard-blast-merged.description",
       "armor" : null,
       "key" : null
     } ], [ "generic/conduit-fissure", {
@@ -10804,14 +10804,14 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Deep fissure",
+      "name" : "text:kinds.items.generic/conduit-fissure.name",
       "concealment" : 0,
       "door" : null,
       "usable" : null,
       "pickable" : false,
       "id" : "generic/conduit-fissure",
       "weapon" : null,
-      "description" : "Leads somewhere underground.",
+      "description" : "text:kinds.items.generic/conduit-fissure.description",
       "armor" : null
     } ], [ "nomad/armor-head-assault", {
       "launcher" : null,
@@ -10822,7 +10822,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad assault visor",
+      "name" : "text:kinds.items.nomad/armor-head-assault.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10831,7 +10831,7 @@
       "pickable" : true,
       "id" : "nomad/armor-head-assault",
       "weapon" : null,
-      "description" : "Heavy duty visor.",
+      "description" : "text:kinds.items.nomad/armor-head-assault.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -10905,7 +10905,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Nomad scanner",
+      "name" : "text:kinds.items.nomad/scanner.name",
       "recyclable" : null,
       "concealment" : 0,
       "trap" : null,
@@ -10926,7 +10926,7 @@
       "pickable" : true,
       "id" : "nomad/scanner",
       "weapon" : null,
-      "description" : "Scans area efficiently.",
+      "description" : "text:kinds.items.nomad/scanner.description",
       "armor" : null,
       "key" : null
     } ], [ "skyfarer/armor-head-ranged-merged", {
@@ -10938,7 +10938,7 @@
       "shield" : null,
       "hidden" : false,
       "locked" : null,
-      "name" : "Skyfarer visor (merged)",
+      "name" : "text:kinds.items.skyfarer/armor-head-ranged-merged.name",
       "recyclable" : 1,
       "concealment" : 0,
       "trap" : null,
@@ -10947,7 +10947,7 @@
       "pickable" : true,
       "id" : "skyfarer/armor-head-ranged-merged",
       "weapon" : null,
-      "description" : "Visor with advanced targeting. ",
+      "description" : "text:kinds.items.skyfarer/armor-head-ranged-merged.description",
       "armor" : {
         "stats" : {
           "launcher" : {
@@ -11018,7 +11018,7 @@
       "rangedWeapon" : null,
       "shield" : null,
       "hidden" : false,
-      "name" : "Secure door",
+      "name" : "text:kinds.items.iridan/door-secure-open.name",
       "concealment" : 0,
       "door" : {
         "open" : true,
@@ -11028,177 +11028,177 @@
       "pickable" : false,
       "id" : "iridan/door-secure-open",
       "weapon" : null,
-      "description" : "Could be accessed with right security codes.",
+      "description" : "text:kinds.items.iridan/door-secure-open.description",
       "armor" : null
     } ] ],
     "terrains" : [ [ "generic/floor", {
-      "name" : "Floor",
+      "name" : "text:kinds.terrains.generic/floor.name",
       "display" : ".",
       "color" : "lightgray",
       "id" : "generic/floor",
-      "description" : "Solid constructed floor.",
+      "description" : "text:kinds.terrains.generic/floor.description",
       "impassable" : false
     } ], [ "generic/floor-cave", {
-      "name" : "Cave floor",
+      "name" : "text:kinds.terrains.generic/floor-cave.name",
       "display" : ".",
       "color" : "#795548",
       "id" : "generic/floor-cave",
-      "description" : "Easily traversable cave floor.",
+      "description" : "text:kinds.terrains.generic/floor-cave.description",
       "impassable" : false
     } ], [ "generic/ground", {
-      "name" : "Ground",
+      "name" : "text:kinds.terrains.generic/ground.name",
       "display" : ".",
       "color" : "brown",
       "id" : "generic/ground",
-      "description" : "Natural ground with solid footing.",
+      "description" : "text:kinds.terrains.generic/ground.description",
       "impassable" : false
     } ], [ "nomad/entrance-shuttle", {
-      "name" : "Entrance platform",
+      "name" : "text:kinds.terrains.nomad/entrance-shuttle.name",
       "display" : ".",
       "color" : "#3f51b5",
-      "description" : "Entrance platform to Nomad shuttle spacecraft.",
+      "description" : "text:kinds.terrains.nomad/entrance-shuttle.description",
       "id" : "nomad/entrance-shuttle",
       "impassable" : false
     } ], [ "nomad/floor-shuttle", {
-      "name" : "Shuttle floor",
+      "name" : "text:kinds.terrains.nomad/floor-shuttle.name",
       "display" : ".",
       "color" : "#3f51b5",
-      "description" : "Floor of Nomad shuttle spacecraft.",
+      "description" : "text:kinds.terrains.nomad/floor-shuttle.description",
       "id" : "nomad/floor-shuttle",
       "impassable" : false
     } ], [ "generic/floor-lift", {
-      "name" : "Lift floor",
+      "name" : "text:kinds.terrains.generic/floor-lift.name",
       "display" : ".",
       "color" : "#2196f3",
-      "description" : "Sturdy lift floor.",
+      "description" : "text:kinds.terrains.generic/floor-lift.description",
       "id" : "generic/floor-lift",
       "impassable" : false
     } ], [ "generic/rails-magnetic", {
-      "name" : "Magnetic rails",
+      "name" : "text:kinds.terrains.generic/rails-magnetic.name",
       "display" : ".",
       "color" : "#00bcd4",
-      "description" : "Rails with high magnetic field.",
+      "description" : "text:kinds.terrains.generic/rails-magnetic.description",
       "id" : "generic/rails-magnetic",
       "impassable" : false
     } ], [ "generic/chasm", {
-      "name" : "Chasm",
+      "name" : "text:kinds.terrains.generic/chasm.name",
       "display" : ".",
       "color" : "#333",
-      "description" : "Deep chasm.",
+      "description" : "text:kinds.terrains.generic/chasm.description",
       "impassable" : true,
       "id" : "generic/chasm"
     } ] ],
     "walls" : [ [ "siux/wall", {
-      "name" : "Wall of exotic material",
+      "name" : "text:kinds.walls.siux/wall.name",
       "display" : "#",
       "color" : "#673ab7",
-      "description" : "Wall grown by Siux technology.",
+      "description" : "text:kinds.walls.siux/wall.description",
       "hardness" : 200,
       "id" : "siux/wall",
       "transparent" : false
     } ], [ "generic/wall-cave-indestructible", {
-      "name" : "Cave wall",
+      "name" : "text:kinds.walls.generic/wall-cave-indestructible.name",
       "display" : "#",
       "color" : "#607d8b",
       "hardness" : null,
       "id" : "generic/wall-cave-indestructible",
-      "description" : "Very solid.",
+      "description" : "text:kinds.walls.generic/wall-cave-indestructible.description",
       "transparent" : false
     } ], [ "generic/wall", {
-      "name" : "Wall",
+      "name" : "text:kinds.walls.generic/wall.name",
       "display" : "#",
       "color" : "darkgrey",
       "id" : "generic/wall",
       "hardness" : 100,
-      "description" : "Ordinary constructed wall.",
+      "description" : "text:kinds.walls.generic/wall.description",
       "transparent" : false
     } ], [ "generic/wall-cliff-indestructible", {
-      "name" : "Cliff",
+      "name" : "text:kinds.walls.generic/wall-cliff-indestructible.name",
       "display" : "#",
       "color" : "#795548",
       "hardness" : null,
       "id" : "generic/wall-cliff-indestructible",
-      "description" : "Very solid.",
+      "description" : "text:kinds.walls.generic/wall-cliff-indestructible.description",
       "transparent" : false
     } ], [ "generic/window", {
-      "name" : "Window",
+      "name" : "text:kinds.walls.generic/window.name",
       "display" : "#",
       "color" : "#00bcd4",
-      "description" : "Transparent wall.",
+      "description" : "text:kinds.walls.generic/window.description",
       "hardness" : 50,
       "id" : "generic/window",
       "transparent" : true
     } ], [ "generic/wall-assault-pod", {
-      "name" : "Assault pod",
+      "name" : "text:kinds.walls.generic/wall-assault-pod.name",
       "display" : "#",
       "color" : "red",
       "id" : "generic/wall-assault-pod",
       "hardness" : 200,
-      "description" : "Wall of an assault pod.",
+      "description" : "text:kinds.walls.generic/wall-assault-pod.description",
       "transparent" : false
     } ], [ "nomad/cockpit-shuttle", {
-      "name" : "Shuttle cockpit",
+      "name" : "text:kinds.walls.nomad/cockpit-shuttle.name",
       "display" : "#",
       "color" : "#00bcd4",
-      "description" : "Cockpit of a Nomad shuttle spacecraft.",
+      "description" : "text:kinds.walls.nomad/cockpit-shuttle.description",
       "hardness" : null,
       "id" : "nomad/cockpit-shuttle",
       "transparent" : false
     } ], [ "generic/wall-cliff", {
-      "name" : "Cliff",
+      "name" : "text:kinds.walls.generic/wall-cliff.name",
       "display" : "#",
       "color" : "#795548",
       "id" : "generic/wall-cliff",
       "hardness" : 100,
-      "description" : "Unclimbable rock cliff.",
+      "description" : "text:kinds.walls.generic/wall-cliff.description",
       "transparent" : false
     } ], [ "generic/gate-closed", {
-      "name" : "Blast door",
+      "name" : "text:kinds.walls.generic/gate-closed.name",
       "display" : "#",
       "color" : "#2196f3",
-      "description" : "Very thick blast door.",
+      "description" : "text:kinds.walls.generic/gate-closed.description",
       "hardness" : null,
       "id" : "generic/gate-closed",
       "transparent" : false
     } ], [ "generic/wall-lift", {
-      "name" : "Lift wall",
+      "name" : "text:kinds.walls.generic/wall-lift.name",
       "display" : "#",
       "color" : "#2196f3",
-      "description" : "Sturdy lift wall.",
+      "description" : "text:kinds.walls.generic/wall-lift.description",
       "hardness" : null,
       "id" : "generic/wall-lift",
       "transparent" : false
     } ], [ "generic/wall-indestructible", {
-      "name" : "Wall",
+      "name" : "text:kinds.walls.generic/wall-indestructible.name",
       "display" : "#",
       "color" : "darkgrey",
       "hardness" : null,
       "id" : "generic/wall-indestructible",
-      "description" : "Very solid.",
+      "description" : "text:kinds.walls.generic/wall-indestructible.description",
       "transparent" : false
     } ], [ "generic/wall-cave", {
-      "name" : "Cave wall",
+      "name" : "text:kinds.walls.generic/wall-cave.name",
       "display" : "#",
       "color" : "#607d8b",
       "id" : "generic/wall-cave",
       "hardness" : 100,
-      "description" : "Excavated or natural cave wall.",
+      "description" : "text:kinds.walls.generic/wall-cave.description",
       "transparent" : false
     } ], [ "nomad/hull-shuttle", {
-      "name" : "Shuttle hull",
+      "name" : "text:kinds.walls.nomad/hull-shuttle.name",
       "display" : "#",
       "color" : "#673ab7",
-      "description" : "Hull of a Nomad shuttle spacecraft.",
+      "description" : "text:kinds.walls.nomad/hull-shuttle.description",
       "hardness" : null,
       "id" : "nomad/hull-shuttle",
       "transparent" : false
     } ], [ "generic/wall-reinforced", {
-      "name" : "Reinforced wall",
+      "name" : "text:kinds.walls.generic/wall-reinforced.name",
       "display" : "#",
       "color" : "white",
       "id" : "generic/wall-reinforced",
       "hardness" : 200,
-      "description" : "Wall designed to withstand attacks.",
+      "description" : "text:kinds.walls.generic/wall-reinforced.description",
       "transparent" : false
     } ] ],
     "widgets" : [ [ "siux/portal", {
@@ -11208,7 +11208,7 @@
         "summon" : "siux/default",
         "interval" : 500,
         "id" : "siux/portal",
-        "summonDescription" : "{target} appears from storage.",
+        "summonDescription" : "text:kinds.widgets.siux/portal.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory",
         "charge" : {
           "charges" : 3,
@@ -11225,7 +11225,7 @@
       "data" : {
         "item" : "generic/trap-laser",
         "discover" : "Discover.Triggerer",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.generic/trap-laser.data.triggerDescription",
         "id" : "generic/trap-laser",
         "smart" : true
       }
@@ -11237,7 +11237,7 @@
         "interval" : 100,
         "duration" : 400,
         "transformTo" : "old/healing-chamber-widget-inactive",
-        "transformDescription" : "Healing chamber deactivates.",
+        "transformDescription" : "text:kinds.widgets.old/healing-chamber-widget-active.data.transformDescription",
         "id" : "old/healing-chamber-widget-active"
       }
     } ], [ "generic/trap-immobilizing-trigger", {
@@ -11246,7 +11246,7 @@
         "item" : "generic/trap-immobilizing-trigger",
         "smart" : true,
         "discover" : "Discover.Triggerer",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.generic/trap-immobilizing-trigger.data.triggerDescription",
         "id" : "generic/trap-immobilizing-trigger"
       }
     } ], [ "skyfarer/explosive-mine", {
@@ -11254,7 +11254,7 @@
       "data" : {
         "item" : "skyfarer/explosive-mine-active",
         "discover" : "Discover.Triggerer",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.skyfarer/explosive-mine.data.triggerDescription",
         "id" : "skyfarer/explosive-mine",
         "smart" : true
       }
@@ -11265,7 +11265,7 @@
         "summon" : "iridan/default",
         "interval" : 4000,
         "id" : "iridan/portal",
-        "summonDescription" : "{target} is constructed.",
+        "summonDescription" : "text:kinds.widgets.iridan/portal.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory"
       }
     } ], [ "old/healing-chamber-widget-inactive", {
@@ -11282,7 +11282,7 @@
       "data" : {
         "item" : "generic/trap-plasma",
         "discover" : "Discover.Triggerer",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.generic/trap-plasma.data.triggerDescription",
         "id" : "generic/trap-plasma",
         "smart" : true
       }
@@ -11298,7 +11298,7 @@
       "data" : {
         "item" : "old/healing-chamber",
         "transformTo" : "old/healing-chamber-widget-active",
-        "transformDescription" : "Healing chamber activates.",
+        "transformDescription" : "text:kinds.widgets.old/healing-chamber-widget.data.transformDescription",
         "id" : "old/healing-chamber-widget"
       }
     } ], [ "scippe/civilians/portal", {
@@ -11308,7 +11308,7 @@
         "summon" : "scippe/civilians/robotic",
         "interval" : 500,
         "id" : "scippe/civilians/portal",
-        "summonDescription" : "{target} appears from storage.",
+        "summonDescription" : "text:kinds.widgets.scippe/civilians/portal.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory",
         "charge" : {
           "charges" : 3,
@@ -11334,7 +11334,7 @@
         "summon" : "skyfarer/swarm",
         "interval" : 500,
         "id" : "skyfarer/swarm/portal",
-        "summonDescription" : "{target} appears from excavation.",
+        "summonDescription" : "text:kinds.widgets.skyfarer/swarm/portal.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory",
         "charge" : {
           "charges" : 10,
@@ -11352,7 +11352,7 @@
         "item" : "generic/pressure-plate-hidden",
         "smart" : true,
         "discover" : "Discover.Nobody",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.generic/pressure-plate-hidden.data.triggerDescription",
         "id" : "generic/pressure-plate-hidden"
       }
     } ], [ "scipoi/portal-hollow", {
@@ -11362,7 +11362,7 @@
         "summon" : "scipoi/scippe-civilians",
         "interval" : 500,
         "id" : "scipoi/portal-hollow",
-        "summonDescription" : "{target} appears from hollow.",
+        "summonDescription" : "text:kinds.widgets.scipoi/portal-hollow.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory",
         "charge" : {
           "charges" : 3,
@@ -11381,7 +11381,7 @@
         "summon" : "scipoi/scippe-civilians",
         "interval" : 1000,
         "id" : "scipoi/portal-chasm",
-        "summonDescription" : "{target} crawls up from chasm.",
+        "summonDescription" : "text:kinds.widgets.scipoi/portal-chasm.data.summonDescription",
         "summonCategory" : "CreatureKind.DefaultCategory",
         "charge" : null
       }
@@ -11390,7 +11390,7 @@
       "data" : {
         "item" : "nomad/explosive-mine-active",
         "discover" : "Discover.Triggerer",
-        "triggerDescription" : "Click.",
+        "triggerDescription" : "text:kinds.widgets.nomad/explosive-mine.data.triggerDescription",
         "id" : "nomad/explosive-mine",
         "smart" : true
       }
@@ -12422,7 +12422,7 @@
     "entrances" : [ [ "TransportCategory.Spaceship", [ "iridan/start" ] ] ],
     "exits" : [ [ "TransportCategory.Spaceship", [ "iridan/start" ] ] ],
     "stellarBody" : "planet/scippe",
-    "name" : "Iridan underground facility"
+    "name" : "text:regions.iridan/underground.name"
   } ], [ "test/some", {
     "world" : "main",
     "entrances" : [ [ "TransportCategory.Spaceship", [ "test/some-placeholder" ] ] ],
@@ -12430,7 +12430,7 @@
     "variants" : [ ],
     "id" : "test/some",
     "stellarBody" : "planet/test-some",
-    "name" : "Some test region"
+    "name" : "text:regions.test/some.name"
   } ], [ "test/other", {
     "world" : "main",
     "entrances" : [ [ "TransportCategory.Spaceship", [ "test/other-placeholder" ] ] ],
@@ -12438,7 +12438,7 @@
     "variants" : [ ],
     "id" : "test/other",
     "stellarBody" : "planet/test-other",
-    "name" : "Other test region"
+    "name" : "text:regions.test/other.name"
   } ], [ "nomad/spaceship", {
     "world" : "main",
     "entrances" : [ ],
@@ -12446,7 +12446,7 @@
     "variants" : [ ],
     "id" : "nomad/spaceship",
     "stellarBody" : null,
-    "name" : "Nomad spaceship"
+    "name" : "text:regions.nomad/spaceship.name"
   } ], [ "scipoi/unfinished-mine", {
     "world" : "main",
     "id" : "scipoi/unfinished-mine",
@@ -12454,9 +12454,9 @@
     "entrances" : [ [ "TransportCategory.Spaceship", [ "scipoi/unfinished-mine/shuttle" ] ] ],
     "exits" : [ [ "TransportCategory.Spaceship", [ "scipoi/unfinished-mine/shuttle" ] ] ],
     "stellarBody" : "planet/scippe",
-    "name" : "Mine construction site"
+    "name" : "text:regions.scipoi/unfinished-mine.name"
   } ], [ "scippe/dice/entrance", {
-    "name" : "Scippe DiCe entrance",
+    "name" : "text:regions.scippe/dice/entrance.name",
     "description" : null,
     "world" : "main",
     "stellarBody" : "planet/scippe",
@@ -12472,7 +12472,7 @@
     } ],
     "id" : "scippe/dice/entrance"
   } ], [ "scippe/dice", {
-    "name" : "Scippe DiCe",
+    "name" : "text:regions.scippe/dice.name",
     "description" : null,
     "world" : "main",
     "stellarBody" : "planet/scippe",
@@ -12489,7 +12489,7 @@
     },
     "region" : "scipoi/unfinished-mine",
     "variants" : [ ],
-    "name" : "Shuttle landing near mine entrance"
+    "name" : "text:sites.scipoi/unfinished-mine/shuttle.name"
   } ], [ "iridan/nexus", {
     "id" : "iridan/nexus",
     "area" : {
@@ -12498,7 +12498,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan central cavern"
+    "name" : "text:sites.iridan/nexus.name"
   } ], [ "iridan/start", {
     "id" : "iridan/start",
     "area" : {
@@ -12507,7 +12507,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Scippe orbit"
+    "name" : "text:sites.iridan/start.name"
   } ], [ "iridan/labs-surface", {
     "id" : "iridan/labs-surface",
     "area" : {
@@ -12516,7 +12516,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan tech laboratories surface"
+    "name" : "text:sites.iridan/labs-surface.name"
   } ], [ "iridan/labs", {
     "id" : "iridan/labs",
     "area" : {
@@ -12525,7 +12525,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan tech laboratories"
+    "name" : "text:sites.iridan/labs.name"
   } ], [ "iridan/mine-approach", {
     "id" : "iridan/mine-approach",
     "area" : {
@@ -12534,9 +12534,9 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan mine approach"
+    "name" : "text:sites.iridan/mine-approach.name"
   } ], [ "scippe/dice/surface", {
-    "name" : "DiCe entrance",
+    "name" : "text:sites.scippe/dice/surface.name",
     "description" : null,
     "region" : "scippe/dice/entrance",
     "area" : {
@@ -12558,9 +12558,9 @@
     },
     "variants" : [ ],
     "id" : "nomad/spaceship-hub",
-    "name" : "Nomad spaceship hub"
+    "name" : "text:sites.nomad/spaceship-hub.name"
   } ], [ "scippe/dice/1", {
-    "name" : "DiCe 1",
+    "name" : "text:sites.scippe/dice/1.name",
     "description" : null,
     "region" : "scippe/dice",
     "area" : {
@@ -12570,7 +12570,7 @@
     "variants" : [ ],
     "id" : "scippe/dice/1"
   } ], [ "scippe/dice/2", {
-    "name" : "DiCe 2",
+    "name" : "text:sites.scippe/dice/2.name",
     "description" : null,
     "region" : "scippe/dice",
     "area" : {
@@ -12586,7 +12586,7 @@
     "variants" : [ ],
     "id" : "scippe/dice/2"
   } ], [ "scippe/dice/3", {
-    "name" : "DiCe 3",
+    "name" : "text:sites.scippe/dice/3.name",
     "description" : null,
     "region" : "scippe/dice",
     "area" : {
@@ -12603,7 +12603,7 @@
     },
     "region" : "scipoi/unfinished-mine",
     "variants" : [ ],
-    "name" : "Mine construction site upper level"
+    "name" : "text:sites.scipoi/unfinished-mine/mine-1.name"
   } ], [ "iridan/coms-surface", {
     "id" : "iridan/coms-surface",
     "area" : {
@@ -12612,7 +12612,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan communications relay surface"
+    "name" : "text:sites.iridan/coms-surface.name"
   } ], [ "iridan/coms", {
     "id" : "iridan/coms",
     "area" : {
@@ -12621,7 +12621,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan communications relay"
+    "name" : "text:sites.iridan/coms.name"
   } ], [ "iridan/mine", {
     "id" : "iridan/mine",
     "area" : {
@@ -12630,7 +12630,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan mine"
+    "name" : "text:sites.iridan/mine.name"
   } ], [ "scipoi/unfinished-mine/mine-final", {
     "id" : "scipoi/unfinished-mine/mine-final",
     "area" : {
@@ -12639,7 +12639,7 @@
     },
     "region" : "scipoi/unfinished-mine",
     "variants" : [ ],
-    "name" : "Mine construction site lower level"
+    "name" : "text:sites.scipoi/unfinished-mine/mine-final.name"
   } ], [ "scippe/dice/shuttle", {
     "id" : "scippe/dice/shuttle",
     "area" : {
@@ -12648,7 +12648,7 @@
     },
     "region" : "scippe/dice/entrance",
     "variants" : [ ],
-    "name" : "Shuttle near DiCe entrance"
+    "name" : "text:sites.scippe/dice/shuttle.name"
   } ], [ "scipoi/unfinished-mine/surface", {
     "id" : "scipoi/unfinished-mine/surface",
     "area" : {
@@ -12657,7 +12657,7 @@
     },
     "region" : "scipoi/unfinished-mine",
     "variants" : [ ],
-    "name" : "Mine entrance"
+    "name" : "text:sites.scipoi/unfinished-mine/surface.name"
   } ], [ "test/some-placeholder", {
     "region" : "test/some",
     "area" : {
@@ -12666,9 +12666,9 @@
     },
     "variants" : [ ],
     "id" : "test/some-placeholder",
-    "name" : "Placeholder site"
+    "name" : "text:sites.test/some-placeholder.name"
   } ], [ "scippe/dice/negotiations", {
-    "name" : "DiCe negotiations",
+    "name" : "text:sites.scippe/dice/negotiations.name",
     "description" : null,
     "region" : "scippe/dice/entrance",
     "area" : {
@@ -12685,7 +12685,7 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan AI core approach"
+    "name" : "text:sites.iridan/core-approach.name"
   } ], [ "test/other-placeholder", {
     "region" : "test/other",
     "area" : {
@@ -12694,7 +12694,7 @@
     },
     "variants" : [ ],
     "id" : "test/other-placeholder",
-    "name" : "Placeholder site"
+    "name" : "text:sites.test/other-placeholder.name"
   } ], [ "iridan/core", {
     "id" : "iridan/core",
     "area" : {
@@ -12703,10 +12703,10 @@
     },
     "region" : "iridan/underground",
     "variants" : [ ],
-    "name" : "Iridan AI core"
+    "name" : "text:sites.iridan/core.name"
   } ] ],
   "spaceships" : [ [ "nomad", {
-    "name" : "Nomad ship",
+    "name" : "text:spaceships.nomad.name",
     "description" : null,
     "color" : "#8bc34a",
     "acceleration" : 0.05,
@@ -12714,7 +12714,7 @@
   } ] ],
   "stellarBodies" : [ [ "sun/companion", {
     "color" : "#ff9800",
-    "name" : "Beta Thales B",
+    "name" : "text:stellarBodies.sun/companion.name",
     "mass" : 1,
     "id" : "sun/companion",
     "orbiters" : [ {
@@ -12728,7 +12728,7 @@
     "category" : "StellarBodySource.SunCategory"
   } ], [ "planet/test-other", {
     "category" : "StellarBodySource.PlanetCategory",
-    "name" : "Other test",
+    "name" : "text:stellarBodies.planet/test-other.name",
     "description" : null,
     "color" : "#795548",
     "mass" : 5,
@@ -12736,7 +12736,7 @@
     "id" : "planet/test-other"
   } ], [ "planet/scippe", {
     "color" : "#2196f3",
-    "name" : "Scippe",
+    "name" : "text:stellarBodies.planet/scippe.name",
     "mass" : 1,
     "id" : "planet/scippe",
     "orbiters" : [ ],
@@ -12744,7 +12744,7 @@
     "category" : "StellarBodySource.PlanetCategory"
   } ], [ "sun/primary", {
     "color" : "#ff9800",
-    "name" : "Beta Thales A",
+    "name" : "text:stellarBodies.sun/primary.name",
     "mass" : 3,
     "id" : "sun/primary",
     "orbiters" : [ {
@@ -12755,7 +12755,7 @@
     "category" : "StellarBodySource.SunCategory"
   } ], [ "planet/test-some", {
     "color" : "#f44336",
-    "name" : "Some test",
+    "name" : "text:stellarBodies.planet/test-some.name",
     "mass" : 0.108,
     "id" : "planet/test-some",
     "orbiters" : [ ],
@@ -21750,7 +21750,7 @@
             "data" : { }
           },
           "disposable" : true,
-          "description" : "Walls open around you!",
+          "description" : "text:templates.generic/trap/corridor-ambush.data.content.machinery.0.description",
           "controls" : [ {
             "x" : 2,
             "y" : 3
@@ -23334,7 +23334,7 @@
             }
           },
           "disposable" : true,
-          "description" : "Iridan factory exits activate.",
+          "description" : "text:templates.iridan/house/coms-node.data.content.machinery.0.description",
           "controls" : [ {
             "x" : 5,
             "y" : 1
@@ -23358,7 +23358,7 @@
             }
           },
           "disposable" : true,
-          "description" : "Energy fences appear from walls.",
+          "description" : "text:templates.iridan/house/coms-node.data.content.machinery.1.description",
           "controls" : [ {
             "x" : 6,
             "y" : 6
@@ -23394,7 +23394,7 @@
             "data" : null
           },
           "disposable" : false,
-          "description" : "It appears to control energy fences in this room.",
+          "description" : "text:templates.iridan/house/coms-node.data.content.machinery.2.description",
           "controls" : [ {
             "x" : 16,
             "y" : 10
@@ -27043,7 +27043,7 @@
             }
           },
           "tag" : "removable",
-          "description" : "Area seems to power off.",
+          "description" : "text:templates.iridan/house/ai-core.data.content.machinery.0.description",
           "disposable" : true,
           "controls" : [ {
             "x" : 15,
@@ -27077,7 +27077,7 @@
                 "data" : null,
                 "value" : "nomad/apparition"
               },
-              "createDescription" : "{target} appears."
+              "createDescription" : "text:templates.iridan/house/ai-core.data.content.machinery.1.mechanism.data.createDescription"
             }
           },
           "description" : null,
@@ -28104,7 +28104,7 @@
             "data" : { }
           },
           "disposable" : true,
-          "description" : "Walls open around you!",
+          "description" : "text:templates.generic/trap/corridor-turret-immobilize.data.content.machinery.0.description",
           "controls" : [ {
             "x" : 1,
             "y" : 3
@@ -31289,7 +31289,7 @@
               }
             }
           } ],
-          "description" : "Something seems to activate in the floor."
+          "description" : "text:templates.generic/trap-room-ambush.data.features.0.data.description"
         }
       } ],
       "entrances" : {
@@ -31514,7 +31514,7 @@
     "hub" : "nomad/spaceship-hub",
     "id" : "nomad/spaceship",
     "spaceship" : "nomad",
-    "name" : "Nomad spaceship"
+    "name" : "text:transports.nomad/spaceship.name"
   } ] ],
   "worlds" : [ [ "main", {
     "start" : "iridan/start",

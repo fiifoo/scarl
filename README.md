@@ -13,8 +13,8 @@ Scala.js and runs in a Web Worker. Saves are kept in the browser (IndexedDB). No
 | `scarl-ui/` | Game UI (React). |
 | `scarl-admin/` | Data editor (React). |
 | `ui-kit/` | Base styles and widgets (buttons, navs, tabs, dialog) shared by both frontends. |
-| `tools/` | Vite helpers shared by both frontends. |
-| `data/` | Game data: `data.json`, `simulations.json`. |
+| `tools/` | Vite helpers shared by both frontends, handling of game texts. |
+| `data/` | Game data: `data.json`, its texts in `texts.json`, `simulations.json`. |
 
 ## Requirements
 
@@ -31,8 +31,20 @@ sbt tools/run            # generate the admin models (rerun after engine model c
 Game: `cd scarl-ui && npm install && npm run dev`, open http://localhost:8080.
 
 Admin: `cd scarl-admin && npm install && npm run dev`, open http://localhost:8081. On the dev server, Save writes
-`data/data.json`, Run simulations writes `data/simulations.json` and tab layouts go to `user/admin/ui.json`. Built
+`data/data.json` and `data/texts.json`, Run simulations writes `data/simulations.json` and tab layouts go to `user/admin/ui.json`. Built
 versions of the admin are read-only.
+
+### Texts
+
+Texts shown to the player are in `data/texts.json`, each flagged with its author: `human` or `ai`. `data/data.json`
+refers to them. To rewrite a text, edit it in `texts.json` and set its author. Texts written or changed in the admin are
+flagged as `human`. When writing new texts directly into `data.json`, move them to `texts.json` with:
+
+```
+node tools/texts.js human    # or ai
+```
+
+Without an author the command only checks the texts. The build fails if any text is not flagged.
 
 ## Deployment
 

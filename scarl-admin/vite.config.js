@@ -3,10 +3,10 @@ import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import prettyJson from '../tools/prettyJson.js'
+import { writeData } from '../tools/texts.js'
 import { gameData, root, sharedConfig } from '../tools/viteScarl.js'
 
 const files = {
-    data: path.join(root, 'data', 'data.json'),
     simulations: path.join(root, 'data', 'simulations.json'),
     ui: path.join(root, 'user', 'admin', 'ui.json'),
 }
@@ -32,7 +32,7 @@ const devApi = () => ({
 
             try {
                 if (req.method === 'PUT' && url === '/api/data') {
-                    write(files.data, prettyJson(JSON.parse(await readBody(req))))
+                    writeData(JSON.parse(await readBody(req)), 'human')
                 } else if (req.method === 'PUT' && url === '/api/simulations') {
                     write(files.simulations, JSON.stringify(JSON.parse(await readBody(req))))
                 } else if (req.method === 'PUT' && url === '/api/ui') {
