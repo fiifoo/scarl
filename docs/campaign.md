@@ -5,10 +5,19 @@
 
 The existing scenario (assault on the Iridan AI core) is separate, finished and stays as it is.
 
-- [Story](#story): decided by the author.
+- [Design](#design) and [Story](#story): decided by the author.
 - [What the game already says](#what-the-game-already-says): found in `data/data.json`, written years ago. Not
   automatically canon.
 - [Conflicts](#conflicts) and [Open questions](#open-questions): to be resolved. Move answers to Story.
+
+## Design
+
+- **Traditional roguelike.** Dead is dead. Nothing carries over to the next run except what is in the player's head.
+- **No in-story explanation for repeated runs.** The setting does not fit one and it is not forced.
+- **Short and wide, not long and narrow.** The game is very punishing, so a run is on the shorter side and the content
+  goes into variety: multiple endings and dynamic events.
+- **Runs differ.** The same situation sometimes goes differently, which makes replaying worthwhile after both a win and
+  a loss. What the Iridans end up doing is the first example.
 
 ## Story
 
@@ -40,8 +49,8 @@ The ship computer wakes the player early, in the Kuiper belt of the system. Ther
 comets and other minor bodies.
 
 Player and ship collect data and the source is revealed to be a freakish accident: a stellar sized black hole is
-heading right through the system at roughly 10 % of light speed (may still be adjusted), and will almost collide with one of the system's two
-stars. All orbits will be destabilized and radiation from the star will blaze through the system.
+heading right through the system at roughly 10 % of light speed (may still be adjusted), and will almost collide with
+one of the system's two stars. All orbits will be destabilized and radiation from the star will blaze through the system.
 
 ### 2. Choice
 
@@ -133,6 +142,25 @@ Simulated with 10 solar masses at 10 % of light speed, passing Beta Thales B:
 - The game calculates orbits in steps of one hour, in which the black hole moves 0.7 AU. That is too coarse for a close
   pass. Either use smaller steps near it or start the playable part with the orbits already broken.
 
+### Engine support for runs that differ
+
+Exists:
+
+- A site can pick its area from weighted choices (DiCe level 2 does).
+- Areas are filled randomly from themed rooms, creatures and items.
+- Actions and conversations can set goals. A region can have variants which require goals and swap its areas (DiCe gate
+  does).
+
+Missing:
+
+- Nothing is rolled for the whole run at the start, such as the mood of the Iridans. Starting a run with some randomly
+  picked goals would be enough, since variants already react to goals.
+- Goals are only on or off. Several small nudges can't add up to a tipping point.
+- Conversations can't depend on goals, so people don't know what has happened elsewhere.
+- A region locks its variant on the first visit. Nothing changes in places the player has already been to.
+- Nothing happens on its own as time passes, although travel does take time.
+- There are no endings. A run ends only in death.
+
 ## Conflicts
 
 1. **The campaign has no start of its own.** It shares a world with the existing scenario and starts from the Iridan
@@ -156,3 +184,5 @@ Simulated with 10 solar masses at 10 % of light speed, passing Beta Thales B:
 - Who enforces the convention when help is years away? Is that why everyone is so careful with Nomads?
 - Are the Scipoi native to Scippe? Why do they attack now?
 - What is the player working towards after the first three sites?
+- What are the endings?
+- How long should a winning run take?
