@@ -64,6 +64,9 @@ With the system in turmoil, the Iridans might seize the situation: consume the w
 That would break Ayres Convention. When the game starts they are thinking about it but nothing is decided, and it is not
 a fixed outcome.
 
+The player's actions affect which way they go. The conversation with the prospector at the mine may have a minor impact.
+The real impact comes later, in a way not yet decided.
+
 ## What the game already says
 
 ### System
@@ -93,7 +96,8 @@ a fixed outcome.
 
 - A mine construction site, overrun by Scipoi. At the bottom an Iridan prospector is claiming the site.
 - The prospector apologizes for attacking a Nomad and gives up the claim. If accused, it admits a "minor violation of
-  Ayres Convention" and says that extraordinary times require non-standard actions. It is defensive because Iridans are suspects by default.
+  Ayres Convention" and says that extraordinary times require non-standard actions. It is defensive because Iridans are
+  suspects by default. The player's reply does not affect anything yet.
 - Reward is a large source of materials for the ship (goal `generic/gain-ship-materials`).
 
 ### Factions
@@ -146,7 +150,7 @@ Simulated with 10 solar masses at 10 % of light speed, passing Beta Thales B:
 - What crashed below, and is anyone alive?
 - What does DiCe stand for?
 - Where is BTG during all this, and what is left of it?
-- What tips the Iridans one way or the other? Can the player affect it, and can they notice it happening?
+- What is the later event where the player really affects the Iridans? Can the player notice what is at stake?
 - Would the Iridans have to silence the player too, as a witness and a Nomad?
 - Skyfarers also build swarms on site from improvised materials. Are they suspects as well?
 - Who enforces the convention when help is years away? Is that why everyone is so careful with Nomads?
