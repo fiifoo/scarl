@@ -184,6 +184,178 @@ Suggestions by AI:
 - The silent decision needs some small sign, or the player never learns what was avoided. For example, the Iridans
   leave sites they had claimed.
 
+### Ship upgrades
+
+- Upgrades for the ship could be manufactured, and the ship then employed in some situations.
+- For example, attacking the interstellar relay with the ship switches the area to a different one which is easier to
+  conquer, or even possible to conquer at all.
+- The scope of the game is not to be moved heavily towards the ship. The orbital simulation already increased it and
+  caused problems.
+
+Suggestions by AI:
+
+- The ship is never controlled or simulated. An upgrade is only a new choice somewhere, and using it replaces an area.
+- Nearly everything needed exists. Recipes can require items, using an item can set a goal, and a goal can choose the
+  variant of a region. If the player has already visited the place, replacing visited areas is needed as well.
+- A large source of materials gives one item, and each upgrade costs one. There are fewer sources than upgrades, so the
+  player has to choose. Now the source at the mine only sets a goal.
+- Three upgrades would be enough, each with several uses:
+
+  | Upgrade | Uses |
+  |---|---|
+  | Weapon | Attack the relay, collapse the chasm at DiCe, strike an Iridan site |
+  | Towing gear | Take the relay back in place |
+  | Engine | Shorter trips, or given to the relay to keep it in place |
+
+- Force has a price. Attacking the relay ends any chance of an accord with BTG and may damage the relay, and collapsing
+  the chasm ends any understanding with the Scipoi.
+- Manufacturing takes time too.
+
+### Stranger factions
+
+- The setting is quite unique but the planned factions are a bit boring: Scipoi are like Aliens or Zerg, Iridans a
+  standard artificial race, Scippe the good underdog humans, BTG the bad military humans, Nomads the superhumans. The
+  factions in lower DiCe are more interesting.
+- Go more bonkers. Iridans and Scippe stay as they are on the top level, but even they can be mixed up.
+- Nomads stay humanoid, as the equipment demands it, but the player should be something else than just a powerful human.
+  This is the place for transhumanism. The player lives very long, even if not always awake, and everyone they knew is
+  dead since they left for this trip.
+- Scippe and BTG could simply be changed. Protecting innocent humans has some value but is boring.
+
+Suggestions by AI:
+
+- **One theme for all.** There is no faster than light travel, so everyone who travels has to give something up to
+  outlast time and distance. Each faction is a different answer to that. One strange thing for each is enough, and it
+  should be met in play and not only in texts.
+
+  | Faction | Answer |
+  |---|---|
+  | Nomads | Skip time and leave everyone behind |
+  | BTG | Wait frozen until needed |
+  | Iridans | Never die, so they can wait for the right moment |
+  | Skyfarers | One will in many bodies |
+  | Exodus | Become whatever they meet |
+  | Siux | Stay in place and grow |
+  | Scippe | None, they live and die as humans always have |
+  | Scipoi | None, they never left. The place itself remembers |
+
+- **Nomads.** The equipment is not worn, it is the body. Envoy arms and legs are arms and legs, and changing to assault
+  legs is just that. The envoy took a human shape out of courtesy to the hosts. There is only ever one of each Nomad,
+  copying is not done, so dead is dead. Before the trip the envoy had memories of the people left behind removed, and
+  the ship keeps them. This explains why the player knows so little, and the ship can be asked for them.
+- **Scippe.** Unmodified humans, and that is the point: they are kept that way by treaty. A neutral zone needs hosts who
+  are no threat to anyone, so they are denied technology and lethal weapons. Their innocence was decided by others and
+  is now killing them. This fits what the game already says: ordinary people, low tech level, non-lethal weapons and
+  complaints about the equipment. *Feels right to the author, but not decided.*
+- **BTG.** Soldiers in stasis, thawed for each crisis over thousands of years. That is why nobody remembers the initials.
+  They come from different centuries, follow different orders and guard a treaty whose other parties may be gone. Now
+  only some of them woke up. Like the player they have outlived everyone they knew, which is a basis for an accord.
+- **Scipoi.** No hive and no queen. One animal alone is not intelligent. They think by chemistry, together, and their
+  memory is in the walls of the burrows. The mine was dug into someone's memory, and collapsing a chasm destroys a part
+  of a mind. The heat of the catastrophe has given them a fever, and the attack is a symptom of it.
+- **Siux.** The diplomat is not the Siux. The walls are, and the diplomat is something they grew for talking.
+- **Skyfarers.** Biojacks are passengers who paid for the trip by leasing their bodies.
+- **Exodus.** What they integrate still speaks. One of them may have the voice, and the access codes, of someone the
+  player was looking for.
+- **Iridans.** With the relay silent, these ones are cut off from the rest of their kind too. It is the first time that
+  nobody would know, not even other Iridans.
+- **What this does to the endings.** The survivors can live underground more easily if they are changed to suit it, and
+  the player has the technology. Sharing the underground with the Scipoi may then cost the Scippe their humanity, the
+  very thing the treaty was protecting.
+
+### Endings
+
+- No extremely difficult "real" ending like in ADOM. There are different endings and some are harder to reach than others,
+  but nothing drastic.
+- Extreme challenges are wanted too, but rather as slight variations of the endings than as something completely
+  different.
+
+Suggestions by AI:
+
+- No ending is called the true one, by the game or by its texts.
+- A challenge is the same ending done better or with less. For example, taking the relay without the ship's weapon,
+  or getting everyone out from the black hole.
+
+### The ship is a person
+
+- The ship should be a person, in the ending below especially but elsewhere too. In that ending it takes the worst of
+  it.
+
+Suggestions by AI:
+
+- The ship is not a computer but another Nomad, one who took a ship as a body. The envoy changes arms and legs, the ship
+  changes engines. It is the only one the player has not left behind.
+- The envoy sleeps through the journeys, the ship stays awake. It has been alone for lifetimes. In the beginning it wakes
+  the player because "I do not want to decide alone what to do about it", which then means more than it seems.
+- Upgrades are changes to someone's body, and the ship has opinions about them. A weapon is something it may not want to
+  become. Giving its engine to the relay leaves it crippled, and it should be asked.
+- It remembers what the player has done, as it already says about the warning. It may disagree but does not leave.
+- It talks seldom and briefly, only when something has changed.
+
+### Following the black hole
+
+- An extreme ending, more of a fever dream, inspired by the epic endings of ADOM. The game starts with the black hole and
+  this ending ends with it.
+- Some of the Scippe form a suicide cult which pursues the black hole. Maybe they take something or someone with them,
+  and the player pursues the pursuers.
+- The last levels are insane areas where ships struggle against the event horizon.
+- The initial journey of the player took lifetimes, but escaping from the very grasp of the event horizon could take
+  eons.
+- The player needs a reason to pursue the pursuers. It can't be just to save them or just to get some macguffin back.
+- The ending has significant prerequisites but is not the ultimate challenge, nor something to pick just because the ship
+  asks. It asks: did you listen, and are you ready to go and give up your goals? This needs groundwork.
+
+Suggestions by AI:
+
+- **Why.** Seen from outside, whoever falls into a black hole never crosses the horizon. The image slows down, fades and
+  stops there. To the cult that is eternity. It fits the theme of outlasting time: the people who had no answer of their
+  own found one, and it came to them from the sky.
+- **What they take.** Scippe have no ships, so they take the one of BTG, with the soldiers still frozen aboard. That
+  would also tell where BTG is.
+- **The player as a prophet.** If the player gave the warning, the cult knows that the envoy announced the black hole and
+  worships them. If the player stayed silent, the cult can find that out and call it the first act of faith. Either way
+  the first choice of the game comes back at the very end.
+- **Why the player follows.** The ship asks to. It has been alone for lifetimes, and the cult promises an eternity where
+  nobody is left behind. It is the first thing it has ever asked for itself. At first it says only that it wants to see
+  the black hole up close, and the player can sense that this is not all. The cult and its prophet are the pretext.
+- **Did you listen?** During the game there are a few moments where the ship can be treated as a person, none of them
+  required or pointed out: visiting it without needing anything, asking what it did during the journey, asking its
+  opinion before changing its body and respecting a no, asking about the removed memories. If enough of them have
+  happened, the ship asks. If not, it says nothing, and the player only hears that some people left after the black hole.
+- **Are you ready to give up?** The ship asks when the player is close to reaching some other ending, not when everything
+  is lost. Going means leaving that unfinished, with the people who trusted the player. It asks once and says what it
+  costs.
+- The player can refuse. The ship accepts that, stays, and never mentions it again.
+- The turning point is that the ship came to fall, but when it matters it tears itself apart to get the player out.
+- **The chase.** With the ship's current engine it takes about five years to catch the black hole and match its speed.
+  The player sleeps through it, and everything on Scippe is settled without them. It is a one-way decision and costs all
+  the time there is.
+- **The place.** Close to the horizon itself, 30 km from the center, everything is torn apart. At 10 000 km a person can
+  still stand it, and it is insane enough: the ship circles the black hole in five and a half seconds. The middle of a
+  ship is weightless, but at the ends of one 100 meters long everything is pulled outwards at about 13 g. The ship is
+  sinking, so the safe zone in the middle shrinks all the time.
+- **As a level.** Moving away from the middle hurts and slows down, more so with every turn or every level. This needs
+  something new in the engine, but it is one simple rule. Two or three areas are enough.
+- **The end.** Leave with those who can be saved, or let go and fall. The ending text of the existing scenario already
+  has the right words: "this is the end. Or beginning of eternity if you look it like that."
+- **Eons.** Time does slow down near the horizon, but at 10 000 km only by 0.2 %. Eons would need going so close that
+  nothing survives. There is another way: climbing out burns everything the ship has, and nothing is left for braking.
+  The ship drifts on at a tenth of the speed of light, fast enough to leave the whole galaxy. That takes hundreds of
+  thousands of years, and the distance to the next large galaxy 25 million. The player goes back to stasis.
+- **The ship takes the worst.** The ends which are torn off are its body. It gives up one part after another to keep the
+  middle safe for the player, and every lost area is something it could do or remember. Its lines get shorter and
+  simpler. Last it has to choose between its own memories and those of the player, which it has kept all the way.
+- **Alone for eons.** The player sleeps, the ship can't. It stays awake through all of it so that there is someone to
+  open the pod. It gets exactly what it wanted to escape from.
+- **The last choice.** Go to sleep and see the end of the journey, or stay awake and live one ordinary lifetime in the
+  company of the ship. Nomads always skip the time. Staying is the only time one does not.
+- **The last awakening.** The same stasis room and the same computer as in the beginning, where it said: "Good morning,
+  envoy. You are awake eleven weeks early." This time they are late. The cult looked for eternity by falling, the player
+  got it by escaping.
+- **Looking back.** The whole galaxy is visible from outside, and it shows what the player left behind. If the Iridans
+  were never stopped, there is a dark patch among the stars, and it is growing.
+- As it is separate from everything else, it can be made last or not at all.
+
 ### Time
 
 That time is a resource is decided (see [Design](#design)), these are only examples of how. Suggestions by AI:
