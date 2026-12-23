@@ -130,8 +130,8 @@ Suggestions by AI:
   | **No understanding** | Free for all | War for the underground |
 
 - If the Iridans hold back, they could be the ones who dig the shelters.
-- Who quarantined the Scipoi, and did they know about the intelligence? If DiCe was hiding it, that could be why the
-  envoy was sent there.
+- Who quarantined the Scipoi, and did they know about the intelligence? See [Two reservations](#two-reservations) for a
+  possible answer.
 
 ### Interstellar relay
 
@@ -262,6 +262,33 @@ Suggestions by AI:
 - **What this does to the endings.** The survivors can live underground more easily if they are changed to suit it, and
   the player has the technology. Sharing the underground with the Scipoi may then cost the Scippe their humanity, the
   very thing the treaty was protecting.
+
+### Two reservations
+
+- Scippe has an underground reservation for the Scipoi and an overground reservation for the Scippe.
+- Everyone knows that the Scipoi are intelligent, except the other animals not in the know, the Scippe.
+
+Suggestions by AI:
+
+- It is one treaty and the ground is the fence. Neither side knows that it is also inside one. The Scippe know of a
+  quarantine of dangerous animals, and think they are the ones outside it.
+- It is not even a secret. Visitors have been told not to discuss it with the locals, and most have never thought of it as
+  something worth mentioning.
+- The Siux diplomat is a natural one to let it slip, in passing and assuming that a Nomad knows. The truce with it has no
+  use yet.
+- The game calls the Scipoi weird looking animals, and the player sees them so. Either the knowledge was among the removed
+  memories or the ship has kept quiet about it. The descriptions could change once the player knows.
+- Telling the Scippe is a choice: they learn at the same time what the Scipoi are and what they are themselves. Telling the
+  gate officer could be the start of peace or break the last people holding the gate.
+- This could also be where the cult comes from: the black hole is the first thing that came to them without a treaty.
+- BTG guards the fence, in both directions. DiCe is built through it, with the gate on the surface and levels going down.
+- The mine is a breach of the fence, which would explain why it was never finished.
+- The black hole makes one of the reservations unlivable, so the fence can't hold any more. The treaty has no answer to
+  that, and those who made it are light years away.
+- "Never will be spacefaring" can be read in two ways: the Scipoi are not able to, or someone decided so.
+- The Nomads may have been among those who signed. The envoy could have come to inspect or renew the treaty, and that
+  could be among the removed memories.
+- The endings then also decide about the treaty: move the fence, let one side have everything, or take it down.
 
 ### Endings
 
