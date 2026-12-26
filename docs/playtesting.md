@@ -28,6 +28,10 @@ Raw data of the runs is not in git: logs and reports are in `user/play/runs` and
 Targeted balancing of single things is separate from this. The scenario is meant to be difficult: dying is the expected
 result, not a balance problem.
 
+**Now, decided by the author:** find out if agents get more successful from what they learn in the game, without the author
+telling them how to play. They play one after another and the briefing is updated after each. Compared with earlier runs
+only by results, as the tool and the briefing have changed.
+
 ## Difficulty levels
 
 What the author expects of people in the Iridan scenario:
@@ -56,8 +60,8 @@ that agents run into the same problems as people.
   an area. In round 3 both runs of seed 10 landed in different places and had different rooms below.
 - **The tool shows only what a person would see.** Making up for poor eyesight is fair, giving advice is not. Then the
   tool would be tested instead of the player.
-- **Change one thing at a time:** the game, the tool, the briefing or the model. Otherwise it is not known what made the
-  difference.
+- **Change one thing at a time** when comparing: the game, the tool, the briefing or the model. Otherwise it is not known
+  what made the difference. While playing in sequence the briefing changes every time, so keep the others the same.
 - **Few runs are only a hint.** At least three for each setup before trusting a comparison.
 - **Check reports against the log.** They have been honest but not exact. One said hacking works "well over half" of the
   time when it was 27 of 53.
@@ -70,8 +74,8 @@ that agents run into the same problems as people.
 
 ### Knowledge
 
-Knowledge accumulates by playing and is passed on in `playtests/briefing.md`. It is updated between rounds, never during
-one:
+Knowledge accumulates by playing and is passed on in `playtests/briefing.md`. A round is one run when playing in
+sequence. The briefing is updated between rounds, never during one:
 
 1. **Before a round:** commit the briefing. Make a folder for each run, `user/play/<run>/`, for its save, log, scripts and
    report. Mention the commit of the briefing with the results, as a better briefing makes a better player.
@@ -83,8 +87,8 @@ one:
    - Guesses, and claims which the logs do not support: left out.
    - Players disagree: count from the logs.
 4. **Only general knowledge.** No coordinates or anything else true for one seed only.
-5. **Nothing known only from the code or data.** The one who updates may know better than the players. Even then a wrong
-   claim is only left out, not corrected, until some player finds out.
+5. **Nothing known only from the code or data,** and no advice from the author. The one who updates may know better than
+   the players. Even then a wrong claim is only left out, not corrected, until some player finds out.
 6. **Replace, do not append.** What was proven wrong goes away, and similar things are merged. The briefing is read again on
    every call, so it should stay around its current length.
 7. **Results go to this document,** knowledge for players to the briefing. The author reviews both in the diff.
@@ -302,19 +306,19 @@ To do, in this order:
 2. **Commands which carry a plan.** For example: retreat to that corridor, shoot whenever the gap is 3 or more, heal
    below 60, stop if anything new appears. This also removes the need for blind loops.
 3. **Show only what changed** during fights.
-4. **Count the calls** and tell when the limit is full. Both late runs went over 450 and had only a
-   rough idea of it.
 
-Problems found:
+Fixed after round 3, from the reports of players:
 
-- `explore` walks onto traps which it has detected already.
-- `m 5` and `stance off` crash. There is no way to leave a stance other than changing to another.
-- `fight` waits under fire when the line is blocked, and hits adjacent enemies when shooting would be better.
-- `aim` and `missile` disagree in some cases of who is in the way.
-- `missile` could warn of friends near the path, not only of those in the blast.
-- `go` sometimes tries diagonal steps which are not possible, and does not always tell why it stopped.
-- Numbers of `do` change between calls. It should accept a name, such as `do hack tiger`.
-- `explore` steps into secure rooms, interrupts constantly with captured allies and leaves visible materials behind.
+- **Detected traps were never shown.** The tool left out everything hidden, but the engine sends hidden things only when the
+  player has found them and the UI shows them. The same with own mines and other hidden things found. So the players of
+  rounds 1-3 were partly blind, and what they say about traps and mines may be too harsh.
+- `explore` and `go` walk around detected traps. `explore` does not open secure doors, can go on without friends, and
+  lists what was seen when the area is finished.
+- `go` tells why it stopped. The impossible diagonal steps were orders to go to a wall.
+- `fight` stops when attacked while it can't do anything, and can be told to only shoot or only hit.
+- `aim` and `missile` agree on what is in the way. `missile` warns of friends close to the path.
+- `do` accepts words, such as `do hack tiger`. A stance can be turned off. Wrong parameters do not crash.
+- The number of calls is shown in the status.
 
 ## Token usage
 
@@ -371,7 +375,8 @@ Scripted players without any AI are nearly free and right for questions like "ho
 
 ## Next
 
-1. Improve the tool as above.
-2. Play the same seed and briefing with a small, a mid-size and the best model.
-3. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
+1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further.
+2. Improve the tool as above.
+3. Play the same seed and briefing with a small, a mid-size and the best model.
+4. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
    with. Full runs with [one agent per level](#token-usage).

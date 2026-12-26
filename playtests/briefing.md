@@ -30,7 +30,8 @@ start with `look`, `me` and `inv`.
 - No scripts or loops which play without you looking at the results.
 - With enemies near, look at each result before deciding the next move. One attack per call when it matters.
 - Never send several calls in parallel.
-- Stop when you die, win, reach the point given in your task, or have made about 450 tool calls. If you stop alive, say so.
+- Stop when you die, win, reach the point given in your task, or have made about 450 tool calls (shown in the
+  status). If you stop alive, say so.
 
 ## Before every risky decision
 
@@ -62,7 +63,7 @@ Equipment. The first good weapon or armor decided most of the long runs.
   no energy), Skyfarer plasma whip, Iridan boser.
 - Armor adds up. At 40-44 in total most hits did nothing. Hits "bypassing some of your armor" still hurt.
 - Items on the floor may lie on traps: lasers and plasma (up to 41 HP) or plates which build an enemy. Be healthy when
-  picking them up.
+  picking them up. Traps you have detected are on the map (^). Earlier players did not see them there.
 
 Fighting
 - Standing diagonally behind a door or in a corridor one tile wide, only one enemy reaches you at a time. The most reliable
@@ -115,12 +116,6 @@ Areas
   corridor at once.
 - Core: arriving with 300 materials was enough for both winners, with 86 it was not. Shut down the exits. The core itself
   did not attack visibly and can be destroyed from a distance without killing its guards. After "Victory!" you are done.
-
-The tool
-- `fight` may stand waiting under fire when the line is blocked. If HP drops without you shooting, move.
-- `explore` walks onto traps, also detected ones, and may step into rooms behind unlocked secure doors.
-- The numbers of `do` change all the time. List them before choosing.
-- A stance can only be changed to another one, not turned off.
 
 ## Report
 

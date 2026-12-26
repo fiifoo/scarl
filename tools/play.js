@@ -8,24 +8,28 @@
 //
 // Rest of the commands are skipped when something needs attention: a new enemy, damage taken, new area and so on.
 // Every command is written with its outcome to <file>.log (JSON lines).
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { distance, explosion, line, missileRoute } from '../scarl-ui/src/game/geometry.js'
-import { getStanceDescriptions } from '../scarl-ui/src/game/stance.js'
+import { getStanceDescriptions, isChangeStanceAllowed } from '../scarl-ui/src/game/stance.js'
 import { readData } from './texts.js'
 
 const HEAVY_DAMAGE = 20
 
 const HELP = `
-Moving      explore [anyway] (not with enemies in sight, unless told anyway) | go x,y | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
+Moving      explore [anyway] [alone] | go x,y [anyway] | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
+            explore stops when enemies are in sight, unless told anyway, and when friends are left behind, unless told alone.
+            It does not open secure doors. Both explore and go walk around traps you have detected. go x,y anyway does not.
             avoid <x,y> [radius]   Keeps explore and go away from a place. Without a place forgets them all.
-Fighting    fight [min hp]   Shoots or hits the nearest enemy until none is in sight or hp is below the limit (50).
-            shoot <id|x,y> [n] | hit <id> | stance (lists stances) | stance <aim|evasive>
+Fighting    fight [min hp] [shoot|hit]   Shoots or hits the nearest enemy until none is in sight or hp is below the limit (50).
+            Hits those next to you and shoots others. With shoot it shoots also those next to you, with hit it never shoots.
+            shoot <id|x,y> [n] | hit <id> | stance (lists stances) | stance <aim|evasive|off>
             Losing ${HEAVY_DAMAGE} HP or more during a shoot, hit or missile skips the rest of the commands.
-            missile <id|x,y> [anyway]   Refuses if you or a friend would be in the blast, unless told anyway.
+            missile <id|x,y> [near|anyway]   Refuses if something is in the way, you or a friend would be in the blast or a
+            friend is close to the path. near accepts friends close to the path, anyway accepts everything.
             aim <id|x,y>   Shows where a missile would explode and who is there now.
-Around      do (lists interactions) | do <n> | get (picks up everything here) | scrap (recycles everything here)
+Around      do (lists interactions) | do <n> | do <words of one, e.g. do hack tiger> | get (picks up everything here) | scrap (recycles everything here)
 Talking     say <n> | bye
 Items       inv | use <id|name> | heal (medkit) | equip <id> [slot] | unequip <id> | drop <id> | recycle <id...>
             craft (lists recipes) | craft <recipe id> [equip]
@@ -40,7 +44,7 @@ const ADJACENT = Object.values(DIRECTIONS)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const engine = await import(pathToFileURL(path.join(root, 'scarl-web/target/js/main.js')))
 
-const [file, ...args] = process.argv.slice(2)
+const [file, ...args] = process.argv.slice(2).flatMap((x, i) => i === 1 && x.startsWith('new ') ? x.split(/\s+/) : [x])
 if (! file || ! args.length || args[0] === 'help') {
     console.log(HELP)
     process.exit()
@@ -57,6 +61,7 @@ const stored = isNew ? {
     seed: args[1] === undefined ? Math.floor(Math.random() * 2 ** 31) : Number(args[1]),
     world: args[2] || 'main',
     actions: 0,
+    calls: 0,
     ended: false,
     choices: null,
 } : JSON.parse(readFileSync(file, 'utf8'))
@@ -65,6 +70,8 @@ if (stored.ended) {
     console.log('Game over already.')
     process.exit()
 }
+
+stored.calls = (stored.calls || 0) + 1
 
 let kinds, factions, recipes, area, dispositions
 let player = {}
@@ -75,6 +82,9 @@ let areaChanged = false
 
 const key = ({x, y}) => `${x},${y}`
 const parseLocation = value => {
+    if (! /^-?\d+,-?\d+$/.test(value)) {
+        throw new Stop(`not a location: ${value}, should be x,y`)
+    }
     const [x, y] = value.split(',').map(Number)
 
     return {x, y}
@@ -193,11 +203,16 @@ const getObstacle = (target, route = line) => route(me().location, target).slice
 
 const hasClearShot = target => getObstacle(target) === undefined
 
+const describeObstacle = location => {
+    const [creature] = cell(location).creatures
+
+    return `${creature ? kindOf('creatures', creature).name : 'obstacle'} at ${key(location)} is in the way`
+}
+
 const checkShot = (target, route = line) => {
     const obstacle = getObstacle(target, route)
     if (obstacle) {
-        const [creature] = cell(obstacle).creatures
-        throw new Stop(`${creature ? kindOf('creatures', creature).name : 'obstacle'} at ${key(obstacle)} is in the way`)
+        throw new Stop(describeObstacle(obstacle))
     }
 }
 
@@ -207,6 +222,8 @@ const getMissile = () => [
 ][0]
 
 const isSmart = missile => !! kinds.creatures.get(missile).traits.missile?.guidance
+
+const getMissileObstacle = (target, missile) => getObstacle(target, isSmart(missile) ? line : missileRoute)
 
 const getHardness = location => {
     const x = cell(location)
@@ -226,7 +243,9 @@ const getBlast = (target, missile) => {
     const straight = line(from, target).slice(0, range + 1)
     const route = isSmart(missile) ? straight : missileRoute(from, straight[straight.length - 1])
     const hit = route.findIndex((x, i) => i > 0 && isObstacle(x))
-    const center = route[hit === -1 ? route.length - 1 : hit - 1]
+    const last = hit === -1 ? route.length - 1 : hit - 1
+    const center = route[last]
+    const path = route.slice(1, last + 1)
     const own = kinds.creatures.get(missile).stats.explosive
     const locations = explosion(center, {
         radius: own.radius + total('explosive', 'radius'),
@@ -237,6 +256,10 @@ const getBlast = (target, missile) => {
         center,
         self: locations.includes(key(from)),
         creatures: creatures().filter(x => locations.includes(key(x.location))),
+        // Could step to the path and set the missile off early.
+        near: friends().filter(x => (
+            ! locations.includes(key(x.location)) && path.some(l => distance(l, x.location) <= 1)
+        )),
     }
 }
 
@@ -368,6 +391,26 @@ const isBlocked = x => (
     || x.creatures.some(creature => kindOf('creatures', creature).traits?.immobile)
 )
 
+// Engine sends hidden items only when the player has found them.
+const getTrap = x => x.items.map(item => kindOf('items', item)).find(kind => kind.trap && ! kind.door)
+
+// Behind these is often a guarded room.
+const isClosedSecureDoor = x => x.items.some(item => item.door && ! item.door.open && kindOf('items', item).locked)
+
+const describeBlock = x => {
+    const [creature] = x.creatures
+    const door = x.items.find(item => item.door && isLocked(item))
+    if (x.wall) {
+        return 'a wall'
+    } else if (door) {
+        return `locked: ${kindOf('items', door).name}`
+    } else if (creature) {
+        return `taken by ${kindOf('creatures', creature).name}`
+    }
+
+    return 'not possible to enter'
+}
+
 const isAvoided = location => (stored.avoid || []).some(x => (
     x.area === area.id && distance(x, location) <= x.radius && distance(x, me().location) > x.radius
 ))
@@ -376,7 +419,7 @@ const neighbours = ({x, y}) => ADJACENT.map(([dx, dy]) => ({x: x + dx, y: y + dy
 
 const isInside = ({x, y}) => x >= 0 && y >= 0 && x < area.width && y < area.height
 
-const findPath = isDestination => {
+const findPath = (isDestination, isPassable = () => true) => {
     const from = me().location
     const previous = new Map([[key(from), null]])
     const queue = [from]
@@ -393,7 +436,7 @@ const findPath = isDestination => {
         }
         neighbours(location).forEach(next => {
             const x = cell(next)
-            if (x && ! previous.has(key(next)) && (! isBlocked(x) || isDestination(next)) && ! isAvoided(next)) {
+            if (x && ! previous.has(key(next)) && ! isBlocked(x) && isPassable(x) && ! isAvoided(next)) {
                 previous.set(key(next), location)
                 queue.push(next)
             }
@@ -401,20 +444,25 @@ const findPath = isDestination => {
     }
 }
 
-const isUnexplored = location => ! isBlocked(cell(location))
-    && neighbours(location).some(x => isInside(x) && ! cell(x))
+const isUnexplored = location => neighbours(location).some(x => isInside(x) && ! cell(x))
 
-// Returns false when there is no way.
-const walk = (isDestination, onStep = () => {}) => {
+// Returns null after arriving, otherwise what prevented it.
+const walk = (isDestination, isPassable, onStep = () => {}) => {
     let waited = 0
     let arrived = false
+    let problem = 'far away, repeat to continue'
 
     repeat(200, before => {
-        const next = findPath(isDestination)?.[0]
-        if (! next || waited > 3) {
+        const next = findPath(isDestination, isPassable)?.[0]
+        if (! next) {
+            problem = 'no known way'
             return false
         }
         const {creatures, items} = cell(next)
+        if (waited > 3) {
+            problem = creatures.length ? describeObstacle(next) : `can not move to ${key(next)}`
+            return false
+        }
         const door = items.find(x => x.door && ! x.door.open)
 
         if (door) {
@@ -434,7 +482,7 @@ const walk = (isDestination, onStep = () => {}) => {
         }
     })
 
-    return arrived
+    return arrived ? null : problem
 }
 
 const findCreature = value => {
@@ -492,34 +540,64 @@ const getSlots = item => {
 const itemsHere = filter => cell(me().location).items.filter(filter)
 
 const commands = {
-    explore: anyway => {
-        if (anyway !== 'anyway' && enemies().length) {
+    explore: (...options) => {
+        if (! options.includes('anyway') && enemies().length) {
             throw new Stop('enemies in sight')
         }
-        let company = friends().length > 0
+        const isPassable = x => ! getTrap(x) && ! isClosedSecureDoor(x)
+        let company = ! options.includes('alone') && friends().length > 0
         // One place at a time for a while, so that not every corner needs a new command.
         for (let i = 0; i < 15; i++) {
-            const arrived = walk(isUnexplored, () => {
+            const problem = walk(isUnexplored, isPassable, () => {
                 if (company && ! friends().length) {
-                    throw new Stop('friends are out of sight')
+                    throw new Stop('friends are out of sight (explore alone goes on without them)')
                 }
-                company = friends().length > 0
             })
-            if (! arrived) {
-                print('Nothing more to explore.')
+            if (problem === 'no known way') {
+                print(findPath(isUnexplored)
+                    ? 'Nothing more to explore, except behind secure doors or traps.'
+                    : 'Nothing more to explore.')
+                print(`Seen in this area: ${renderItems(true)}`)
                 return
+            } else if (problem) {
+                throw new Stop(problem)
             }
         }
     },
-    go: value => {
-        if (key(me().location) !== value && ! walk(x => key(x) === value)) {
-            throw new Stop(`did not get to ${value}, at ${key(me().location)}`)
+    go: (value = '', anyway) => {
+        const target = key(parseLocation(value))
+        const x = cell(parseLocation(value))
+        const isDestination = location => key(location) === target
+        if (key(me().location) === target) {
+            return
+        }
+        if (! x) {
+            throw new Stop(`${target} has not been seen`)
+        }
+        if (isBlocked(x)) {
+            throw new Stop(`${target} is ${describeBlock(x)}`)
+        }
+        if (anyway !== 'anyway' && getTrap(x)) {
+            throw new Stop(`${getTrap(x).name} at ${target}`)
+        }
+        const problem = walk(isDestination, anyway === 'anyway' ? undefined : x => ! getTrap(x))
+        if (problem) {
+            const trapped = problem === 'no known way' && findPath(isDestination)
+            const avoiding = (stored.avoid || []).some(x => x.area === area.id)
+            throw new Stop([
+                `did not get to ${target}, at ${key(me().location)}: `,
+                trapped ? `the only way is over a trap at ${key(trapped.find(x => getTrap(cell(x))))}` : problem,
+                ! trapped && avoiding ? ' (some places are avoided)' : '',
+            ].join(''))
         }
     },
     avoid: (value, radius = 3) => {
         stored.avoid = value ? [...(stored.avoid || []), {...parseLocation(value), radius: Number(radius), area: area.id}] : []
     },
     m: (...directions) => directions.forEach(direction => {
+        if (! Object.hasOwn(DIRECTIONS, direction)) {
+            throw new Stop(`no such direction: ${direction}`)
+        }
         const [dx, dy] = DIRECTIONS[direction]
         const before = snapshot()
         const location = {x: me().location.x + dx, y: me().location.y + dy}
@@ -544,29 +622,48 @@ const commands = {
         }
         act('Pass')
     }),
-    fight: (limit = 50) => {
+    fight: (...options) => {
+        const limit = Number(options.find(x => /^\d+$/.test(x)) ?? 50)
+        const way = options.find(x => ['shoot', 'hit'].includes(x))
+        let waited = 0
         for (let i = 0; i < 100; i++) {
             const known = new Set(enemies().map(x => x.id))
             const [nearest] = enemies()
             if (! nearest) {
                 return
             }
+            const before = health()
+            const from = messages.length
             const range = total('ranged', 'range')
-            const target = enemies().find(x => distance(me().location, x.location) <= range && hasClearShot(x.location))
+            const target = way === 'hit' ? undefined : enemies().find(x => (
+                distance(me().location, x.location) <= range && hasClearShot(x.location)
+            ))
+            const canShoot = target && canAfford('ranged')
+            const canHit = distance(me().location, nearest.location) === 1 && canAfford('melee')
+            let waiting = null
 
-            if (distance(me().location, nearest.location) === 1 && canAfford('melee')) {
+            if (canHit && ! (way === 'shoot' && canShoot)) {
                 act('Attack', {target: nearest.id})
-            } else if (target && canAfford('ranged')) {
+            } else if (canShoot) {
                 shoot(target.location)
             } else {
+                const obstacle = getObstacle(nearest.location)
+                waiting = target ? 'not enough energy or materials to shoot'
+                    : way !== 'hit' && obstacle ? describeObstacle(obstacle)
+                    : 'no enemy in reach'
                 act('Pass')
             }
-            if (areaChanged || health() < Number(limit)) {
+            waited = waiting ? waited + 1 : 0
+            if (areaChanged || health() < limit) {
                 throw new Stop(areaChanged ? 'new area' : `hp below ${limit}`)
             }
             const added = enemies().filter(x => ! known.has(x.id))
             if (added.length) {
                 throw new Stop(`new enemy: ${added.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ')}`)
+            }
+            const attacked = health() < before || messages.slice(from).some(x => x.startsWith('You evade'))
+            if (waiting && (attacked || waited >= 5)) {
+                throw new Stop(`${attacked ? 'attacked while waiting' : 'waited'}: ${waiting}`)
             }
         }
     },
@@ -588,13 +685,18 @@ const commands = {
         if (! missile) {
             throw new Stop('no launcher')
         }
-        const {center, self, creatures} = getBlast(findTarget(target), missile)
+        const location = findTarget(target)
+        const obstacle = getMissileObstacle(location, missile)
+        const {center, self, creatures, near} = getBlast(location, missile)
+        const names = creatures => creatures.map(x => `${kindOf('creatures', x).name} ${x.id}`)
         print([
-            `Would explode at ${key(center)}. In the blast now: ${self ? 'YOU, ' : ''}`,
-            creatures.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ') || (self ? '' : 'nobody'),
+            obstacle ? `${describeObstacle(obstacle)}. ` : '',
+            `Would explode at ${key(center)}. In the blast now: `,
+            [...(self ? ['YOU'] : []), ...names(creatures)].join(', ') || 'nobody',
+            near.length ? `. Friends close to the path: ${names(near).join(', ')}` : '',
         ].join(''))
     },
-    missile: (target, anyway) => {
+    missile: (target, accept) => {
         const missile = getMissile()
         if (! missile) {
             throw new Stop('no launcher')
@@ -603,14 +705,21 @@ const commands = {
             throw new Stop('not enough energy or materials for a missile')
         }
         const location = findTarget(target)
-        checkShot(location, isSmart(missile) ? line : missileRoute)
+        const obstacle = getMissileObstacle(location, missile)
+        if (obstacle && accept !== 'anyway') {
+            throw new Stop(describeObstacle(obstacle))
+        }
         if (distance(me().location, location) > total('launcher', 'range')) {
             throw new Stop(`out of range, which is ${total('launcher', 'range')}`)
         }
         const blast = getBlast(location, missile)
         const friend = blast.creatures.find(x => ! isHostile(x))
-        if (anyway !== 'anyway' && (blast.self || friend)) {
+        const [near] = blast.near
+        if (accept !== 'anyway' && (blast.self || friend)) {
             throw new Stop(`${blast.self ? 'you' : kindOf('creatures', friend).name} would be in the blast`)
+        }
+        if (! ['near', 'anyway'].includes(accept) && near) {
+            throw new Stop(`${kindOf('creatures', near).name} at ${key(near.location)} is close to the path`)
         }
         const before = health()
         act('ShootMissile', {location, missile})
@@ -621,19 +730,38 @@ const commands = {
         act('Attack', {target: findCreature(target).id})
         checkHeavyDamage(before)
     },
-    stance: name => name === undefined ? print([...me().stats.stances, ...(player.equipmentStats.stances || [])].map(x => (
-        `${x.split('.')[1]}: ${getStanceDescriptions(x).join(', ')}`
-    )).join('\n')) : act('ChangeStance', {stance: `Stances.${name[0].toUpperCase()}${name.slice(1)}`}),
+    stance: name => {
+        const stances = [...me().stats.stances, ...(player.equipmentStats.stances || [])]
+        if (name === undefined) {
+            print([...stances.map(x => `${x.split('.')[1]}: ${getStanceDescriptions(x).join(', ')}`), 'Off'].join('\n'))
+            return
+        }
+        const stance = name === 'off' ? null : stances.find(x => x.split('.')[1].toLowerCase() === name.toLowerCase())
+        if (stance === undefined) {
+            throw new Stop(`no stance ${name}`)
+        }
+        if (! isChangeStanceAllowed(me())) {
+            throw new Stop('stance can not be changed yet')
+        }
+        act('ChangeStance', {stance})
+    },
 
-    do: number => {
+    do: (...words) => {
         const list = interactions()
-        if (number === undefined) {
+        if (! words.length) {
             print(list.map((x, i) => `${i + 1}. ${x.label}`).join('\n') || 'Nothing to interact with.')
             return
         }
-        const interaction = list[Number(number) - 1]
+        const isNumber = /^\d+$/.test(words.join(' '))
+        const matches = list.filter((x, i) => isNumber ? i + 1 === Number(words[0]) : (
+            words.every(word => x.label.toLowerCase().includes(word.toLowerCase()))
+        ))
+        const [interaction] = matches
         if (! interaction) {
             throw new Stop('no such interaction')
+        }
+        if (matches.length > 1) {
+            throw new Stop(`which one: ${matches.map(x => x.label).join('; ')}`)
         }
         const before = snapshot()
         act(interaction.action, interaction.data)
@@ -702,7 +830,7 @@ const commands = {
     info: (...words) => {
         const text = words.join(' ').toLowerCase()
         const found = new Map()
-        const add = (type, entities) => entities.filter(x => ! x.hidden).forEach(x => {
+        const add = (type, entities) => entities.forEach(x => {
             const kind = kindOf(type, x)
             if (kind && (x.id === Number(text) || kind.name.toLowerCase().includes(text))) {
                 found.set(kind.id, `${kind.name}: ${kind.description}`)
@@ -772,7 +900,8 @@ const renderCell = x => {
     if (creature) {
         return kindOf('creatures', creature).display
     }
-    const item = x.items.find(item => ! item.hidden)
+    // The last one is on top, same as in the UI.
+    const item = x.items[x.items.length - 1]
     if (item) {
         return kindOf('items', item).display
     }
@@ -835,7 +964,7 @@ const renderItems = whole => {
         if (! whole && (Math.abs(l.x - x) > VIEW.x || Math.abs(l.y - y) > VIEW.y)) {
             return
         }
-        content.items.filter(item => ! item.hidden).forEach(item => {
+        content.items.forEach(item => {
             const kind = kindOf('items', item)
             const name = `${kind.display} ${kind.name}${isLocked(item) ? ' LOCKED' : ''}`
             found.set(name, [...(found.get(name) || []), k])
@@ -858,6 +987,7 @@ const renderStatus = () => {
         `at ${key(me().location)}`,
         area.id,
         `actions ${stored.actions}`,
+        `calls ${stored.calls}`,
         ...conditions.concat(stances).map(x => x.key.split('.')[1]),
     ].join(' | ')
 }
@@ -882,6 +1012,10 @@ const renderMessages = () => {
 const log = data => appendFileSync(`${file}.log`, JSON.stringify(data) + '\n')
 
 let stopped = null
+
+if (isNew) {
+    mkdirSync(path.dirname(file), {recursive: true})
+}
 
 if (! isNew) {
     const list = args.join(' ').split(';').map(x => x.trim()).filter(x => x)
