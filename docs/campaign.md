@@ -290,6 +290,26 @@ Suggestions by AI:
   could be among the removed memories.
 - The endings then also decide about the treaty: move the fence, let one side have everything, or take it down.
 
+### How the Scippe see BTG
+
+- The Scippe really are innocent humans to protect. This is familiar and gives a new player a clear goal, but the bigger
+  picture is darker.
+- BTG looks benevolent, and maybe even is, but is not exactly human. It is not the military of a civilian government.
+  Whatever it really is, what the Scippe think it is has to be decided separately.
+
+Suggestions by AI:
+
+- To the Scippe BTG is like a fire brigade or a lighthouse: older than anyone's history, always there, and it comes when
+  things go bad. People are fond of it and don't think about it much.
+- The Scippe have a government of their own for everything on the surface. BTG takes care of the sky and of what is
+  below. Everyone considers this a practical division of work. It is the fence, seen from inside.
+- Odd things are known but considered normal. Nobody knows anyone who has joined. The same faces are in the photographs of
+  grandparents. Everyone is sure what the initials stand for, and everyone says something different.
+- BTG believes in its task and really has protected the Scippe for thousands of years. It would be hurt to be called a
+  guard. Both views are true.
+- The player learns in layers: there are people to protect, their protectors are strange, both peoples of the planet are
+  kept in reservations, and the envoy comes from those who keep them. A run can end well without getting past the first.
+
 ### Endings
 
 - No extremely difficult "real" ending like in ADOM. There are different endings and some are harder to reach than others,
