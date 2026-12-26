@@ -39,6 +39,28 @@ export const missileRoute = (from, to) => {
     return route
 }
 
+// Locations an explosion reaches, same as ExplosionRule in the engine. Hardness of a location is undefined if nothing
+// there stops the explosion and null if it can't be destroyed.
+export const explosion = (center, {radius, blast}, getHardness) => {
+    const size = Math.max(1, radius)
+    const step = Math.floor(Math.floor(blast / size) / 2)
+
+    return circle(center, size).filter(target => {
+        let left = blast
+
+        return line(center, target).slice(1).every(location => {
+            const hardness = getHardness(location)
+
+            if (hardness === null || hardness > left) {
+                return false
+            }
+            left = Math.max(left - (hardness || 0) - step, 0)
+
+            return true
+        })
+    })
+}
+
 export const octant = (a, b) => {
     const value = calculateOctant(a, b)
 

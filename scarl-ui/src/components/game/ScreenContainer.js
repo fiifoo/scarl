@@ -55,6 +55,7 @@ const ScreenContainer = connect(
         visible: validModes.contains(state.ui.game.mode),
 
         area: state.area,
+        blast: state.ui.game.blast,
         cursor: state.ui.game.cursor,
         debug: state.debug,
         debugMode: state.ui.debug.mode,

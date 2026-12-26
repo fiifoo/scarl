@@ -53,7 +53,7 @@ class Screen extends Component {
         } else if (nextProps.cursor !== this.props.cursor) {
             this.screen.updateCursor(nextProps.cursor)
         } else if (nextProps.reticule !== this.props.reticule) {
-            this.screen.updateReticule(nextProps.reticule, nextProps.trajectory)
+            this.screen.updateReticule(nextProps.reticule, nextProps.trajectory, nextProps.blast)
         } else if (nextProps.signals !== this.props.signals) {
             this.screen.updateSignals(nextProps.signals)
         } else {

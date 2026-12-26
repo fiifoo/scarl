@@ -11,19 +11,22 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { distance, line, missileRoute } from '../scarl-ui/src/game/geometry.js'
+import { distance, explosion, line, missileRoute } from '../scarl-ui/src/game/geometry.js'
+import { getStanceDescriptions } from '../scarl-ui/src/game/stance.js'
 import { readData } from './texts.js'
 
 const HELP = `
-Moving      explore | go x,y | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
+Moving      explore [anyway] (not with enemies in sight, unless told anyway) | go x,y | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
             avoid <x,y> [radius]   Keeps explore and go away from a place. Without a place forgets them all.
 Fighting    fight [min hp]   Shoots or hits the nearest enemy until none is in sight or hp is below the limit (50).
-            shoot <id|x,y> [n] | missile <id|x,y> | hit <id> | stance <aim|evasive>
+            shoot <id|x,y> [n] | hit <id> | stance (lists stances) | stance <aim|evasive>
+            missile <id|x,y> [anyway]   Refuses if you or a friend would be in the blast, unless told anyway.
+            aim <id|x,y>   Shows where a missile would explode and who is there now.
 Around      do (lists interactions) | do <n> | get (picks up everything here) | scrap (recycles everything here)
 Talking     say <n> | bye
 Items       inv | use <id|name> | heal (medkit) | equip <id> [slot] | unequip <id> | drop <id> | recycle <id...>
             craft (lists recipes) | craft <recipe id> [equip]
-Knowing     look (shows the map) | map (whole area) | info <id or kind> | me | scan (signals from the last scan)
+Knowing     look (shows the map) | map (whole area) | info <id or part of name> | me | scan (signals from the last scan)
 `.trim()
 
 const HOSTILE = 'Faction.Hostile'
@@ -177,11 +180,13 @@ const isLocked = entity => {
 }
 
 // What is in the way of a shot, as the aiming trajectory of the UI shows it.
-const getObstacle = (target, route = line) => route(me().location, target).slice(1, -1).find(location => {
+const isObstacle = location => {
     const x = cell(location)
 
     return x && (x.wall || x.creatures.length || x.items.some(item => item.door && ! item.door.open))
-})
+}
+
+const getObstacle = (target, route = line) => route(me().location, target).slice(1, -1).find(isObstacle)
 
 const hasClearShot = target => getObstacle(target) === undefined
 
@@ -190,6 +195,45 @@ const checkShot = (target, route = line) => {
     if (obstacle) {
         const [creature] = cell(obstacle).creatures
         throw new Stop(`${creature ? kindOf('creatures', creature).name : 'obstacle'} at ${key(obstacle)} is in the way`)
+    }
+}
+
+const getMissile = () => [
+    ...me().stats.launcher.missiles,
+    ...player.equipmentStats.launcher.missiles,
+][0]
+
+const isSmart = missile => !! kinds.creatures.get(missile).traits.missile?.guidance
+
+const getHardness = location => {
+    const x = cell(location)
+    const door = x?.items.find(item => item.door && ! item.door.open)
+
+    if (x?.wall) {
+        return kindOf('walls', x.wall).hardness ?? null
+    } else if (door) {
+        return door.door.hardness ?? null
+    }
+}
+
+// Same as the UI shows when aiming. A missile explodes just before what it hits.
+const getBlast = (target, missile) => {
+    const range = total('launcher', 'range')
+    const from = me().location
+    const straight = line(from, target).slice(0, range + 1)
+    const route = isSmart(missile) ? straight : missileRoute(from, straight[straight.length - 1])
+    const hit = route.findIndex((x, i) => i > 0 && isObstacle(x))
+    const center = route[hit === -1 ? route.length - 1 : hit - 1]
+    const own = kinds.creatures.get(missile).stats.explosive
+    const locations = explosion(center, {
+        radius: own.radius + total('explosive', 'radius'),
+        blast: own.blast + total('explosive', 'blast'),
+    }, getHardness).map(key)
+
+    return {
+        center,
+        self: locations.includes(key(from)),
+        creatures: creatures().filter(x => locations.includes(key(x.location))),
     }
 }
 
@@ -251,7 +295,14 @@ const interactions = () => {
 
 class Stop extends Error {}
 
-const snapshot = () => ({health: health(), enemies: new Set(enemies().map(x => x.id)), location: key(me().location)})
+const snapshot = () => ({
+    health: health(),
+    enemies: new Set(enemies().map(x => x.id)),
+    adjacent: new Set(enemies().filter(x => distance(x.location, me().location) === 1).map(x => x.id)),
+    location: key(me().location),
+})
+
+const friends = () => creatures().filter(x => ! isHostile(x) && ! x.missile)
 
 const send = (type, data = {}) => {
     areaChanged = false
@@ -271,6 +322,8 @@ const alarm = before => {
         return 'new area'
     } else if (added.length) {
         return `new enemy: ${added.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ')}`
+    } else if (enemies().some(x => distance(x.location, me().location) === 1 && ! before.adjacent.has(x.id))) {
+        return 'enemy next to you'
     } else if (health() < before.health) {
         return `damage taken: ${before.health} -> ${health()}`
     } else if (player.conversation) {
@@ -342,7 +395,7 @@ const isUnexplored = location => ! isBlocked(cell(location))
     && neighbours(location).some(x => isInside(x) && ! cell(x))
 
 // Returns false when there is no way.
-const walk = isDestination => {
+const walk = (isDestination, onStep = () => {}) => {
     let waited = 0
     let arrived = false
 
@@ -364,6 +417,7 @@ const walk = isDestination => {
         arrived = isDestination(next) && key(me().location) === key(next)
         waited = key(me().location) === before.location ? waited + 1 : 0
         check(before)
+        onStep()
 
         if (arrived) {
             return false
@@ -399,6 +453,9 @@ const shoot = location => {
     if (total('ranged', 'range') <= 0) {
         throw new Stop('no ranged weapon')
     }
+    if (distance(me().location, location) > total('ranged', 'range')) {
+        throw new Stop(`out of range, which is ${total('ranged', 'range')}`)
+    }
     if (! canAfford('ranged')) {
         throw new Stop('not enough energy or materials to shoot')
     }
@@ -425,10 +482,20 @@ const getSlots = item => {
 const itemsHere = filter => cell(me().location).items.filter(filter)
 
 const commands = {
-    explore: () => {
+    explore: anyway => {
+        if (anyway !== 'anyway' && enemies().length) {
+            throw new Stop('enemies in sight')
+        }
+        let company = friends().length > 0
         // One place at a time for a while, so that not every corner needs a new command.
         for (let i = 0; i < 15; i++) {
-            if (! walk(isUnexplored)) {
+            const arrived = walk(isUnexplored, () => {
+                if (company && ! friends().length) {
+                    throw new Stop('friends are out of sight')
+                }
+                company = friends().length > 0
+            })
+            if (! arrived) {
                 print('Nothing more to explore.')
                 return
             }
@@ -504,8 +571,19 @@ const commands = {
             shoot(location)
         }
     },
-    missile: target => {
-        const missile = [...me().stats.launcher.missiles, ...player.equipmentStats.launcher.missiles][0]
+    aim: target => {
+        const missile = getMissile()
+        if (! missile) {
+            throw new Stop('no launcher')
+        }
+        const {center, self, creatures} = getBlast(findTarget(target), missile)
+        print([
+            `Would explode at ${key(center)}. In the blast now: ${self ? 'YOU, ' : ''}`,
+            creatures.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ') || (self ? '' : 'nobody'),
+        ].join(''))
+    },
+    missile: (target, anyway) => {
+        const missile = getMissile()
         if (! missile) {
             throw new Stop('no launcher')
         }
@@ -513,12 +591,21 @@ const commands = {
             throw new Stop('not enough energy or materials for a missile')
         }
         const location = findTarget(target)
-        const smart = kinds.creatures.get(missile).traits.missile?.guidance
-        checkShot(location, smart ? line : missileRoute)
+        checkShot(location, isSmart(missile) ? line : missileRoute)
+        if (distance(me().location, location) > total('launcher', 'range')) {
+            throw new Stop(`out of range, which is ${total('launcher', 'range')}`)
+        }
+        const blast = getBlast(location, missile)
+        const friend = blast.creatures.find(x => ! isHostile(x))
+        if (anyway !== 'anyway' && (blast.self || friend)) {
+            throw new Stop(`${blast.self ? 'you' : kindOf('creatures', friend).name} would be in the blast`)
+        }
         act('ShootMissile', {location, missile})
     },
     hit: target => act('Attack', {target: findCreature(target).id}),
-    stance: name => act('ChangeStance', {stance: `Stances.${name[0].toUpperCase()}${name.slice(1)}`}),
+    stance: name => name === undefined ? print([...me().stats.stances, ...(player.equipmentStats.stances || [])].map(x => (
+        `${x.split('.')[1]}: ${getStanceDescriptions(x).join(', ')}`
+    )).join('\n')) : act('ChangeStance', {stance: `Stances.${name[0].toUpperCase()}${name.slice(1)}`}),
 
     do: number => {
         const list = interactions()
@@ -567,7 +654,13 @@ const commands = {
     },
     unequip: id => act('UnequipItem', {item: findItem(id).id}),
     drop: id => act('DropItem', {item: findItem(id).id}),
-    recycle: (...ids) => ids.forEach(id => act('RecycleItem', {target: findItem(id).id})),
+    recycle: (...ids) => ids.forEach(id => {
+        const item = findItem(id)
+        if (! item.recyclable) {
+            throw new Stop(`${kindOf('items', item).name} can not be recycled`)
+        }
+        act('RecycleItem', {target: item.id})
+    }),
     craft: (id, equip) => {
         if (id) {
             act('CraftItem', {recipe: id, equip: equip === 'equip'})
@@ -587,12 +680,22 @@ const commands = {
 
     look: () => {},
     map: () => print(`${renderMap(true)}\n${renderItems(true)}`),
-    info: value => {
-        const creature = creatures().find(x => x.id === Number(value))
-        const item = player.inventory.find(x => x.id === Number(value))
-        const id = creature?.kind || item?.kind || value
-        const kind = kinds.creatures.get(id) || kinds.items.get(id) || kinds.widgets.get(id) || kinds.walls.get(id)
-        print(kind ? `${kind.name}: ${kind.description}` : 'Unknown.')
+    // Only of what has been seen.
+    info: (...words) => {
+        const text = words.join(' ').toLowerCase()
+        const found = new Map()
+        const add = (type, entities) => entities.filter(x => ! x.hidden).forEach(x => {
+            const kind = kindOf(type, x)
+            if (kind && (x.id === Number(text) || kind.name.toLowerCase().includes(text))) {
+                found.set(kind.id, `${kind.name}: ${kind.description}`)
+            }
+        })
+        add('items', player.inventory)
+        cells.forEach(x => {
+            add('creatures', x.creatures)
+            add('items', x.items)
+        })
+        print([...found.values()].join('\n') || 'Nothing like that seen here.')
     },
     me: () => print(`Stats with equipment: ${formatStats(sumStats(me().stats, player.equipmentStats))}`),
     scan: () => print(signals ? signals.map(x => (

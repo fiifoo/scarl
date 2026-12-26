@@ -1,4 +1,4 @@
-import { HIGHLIGHT_COLOR } from '../const'
+import { EXPLOSION_COLOR, HIGHLIGHT_COLOR } from '../const'
 import { clearContext, createCanvas, createDraw } from '../utils'
 
 export default area => {
@@ -7,13 +7,16 @@ export default area => {
 
     const clear = () => clearContext(area, context)
 
-    const update = locations => {
+    const update = (trajectory, blast) => {
         clear()
 
-        locations.forEach(render)
+        blast.forEach(renderBlast)
+        trajectory.forEach(renderTrajectory)
     }
 
-    const render = createDraw(context).fill(HIGHLIGHT_COLOR)
+    const draw = createDraw(context)
+    const renderBlast = draw.fill(EXPLOSION_COLOR)
+    const renderTrajectory = draw.fill(HIGHLIGHT_COLOR)
 
     return {
         canvas,

@@ -1,6 +1,6 @@
 import { fromJS, Map } from 'immutable'
 import { getConditionLabel } from './condition'
-import { distance, line, missileRoute } from './geometry'
+import { distance, explosion, line, missileRoute } from './geometry'
 import { getStanceLabel, isChangeStanceAllowed } from './stance'
 import Stats from './Stats'
 
@@ -10,6 +10,29 @@ const Faction = {
     Friendly: 'Faction.Friendly',
     Neutral: 'Faction.Neutral',
     Hostile: 'Faction.Hostile',
+}
+
+// Where an explosion of a missile would reach. It explodes just before what it hits.
+export const calculateBlast = (player, location, fov, missile, kinds) => {
+    const kind = kinds.creatures.get(missile)
+    if (! kind) {
+        return []
+    }
+
+    const smart = isSmartMissile(missile, kinds)
+    const route = smart ? (
+        line(player.creature.location, location).slice(0, getMissileLauncherRange(player) + 1)
+    ) : (
+        calculateTrajectory(player, location, fov, true)
+    )
+    const last = route[route.length - 1]
+    const center = route.length > 1 && isObstacle(last, fov) ? route[route.length - 2] : last
+    const bonus = getPlayerStats(player).explosive
+
+    return explosion(center, {
+        radius: kind.stats.explosive.radius + bonus.radius,
+        blast: kind.stats.explosive.blast + bonus.blast,
+    }, getHardness(fov, kinds))
 }
 
 // Smart missiles find their own way, so their trajectory is only a direction.
@@ -29,13 +52,7 @@ export const calculateTrajectory = (player, location, fov, missile = false, smar
             return false
         }
 
-        const entities = getLocationEntities(location, fov)
-
-        if (entities && (
-            entities.creatures.length > 0
-            || entities.wall
-            || entities.items.find(item => item.door && !item.door.open)
-        )) {
+        if (isObstacle(location, fov)) {
             blocked = true
         }
 
@@ -296,6 +313,25 @@ export const seekTargets = (player, factions, area, fov, missile = false) => {
     return targets.sort((a, b) => (
         distance(location, a.location) < distance(location, b.location) ? -1 : 1
     ))
+}
+
+const getClosedDoor = entities => entities.items.find(item => item.door && ! item.door.open)
+
+const getHardness = (fov, kinds) => location => {
+    const entities = getLocationEntities(location, fov)
+    const door = entities && getClosedDoor(entities)
+
+    if (entities && entities.wall) {
+        return kinds.walls.get(entities.wall.kind).hardness ?? null
+    } else if (door) {
+        return door.door.hardness ?? null
+    }
+}
+
+const isObstacle = (location, fov) => {
+    const entities = getLocationEntities(location, fov)
+
+    return !! entities && !! (entities.creatures.length > 0 || entities.wall || getClosedDoor(entities))
 }
 
 const getLocationEntities = (l, fov) => fov[l.x] ? fov[l.x][l.y] : undefined

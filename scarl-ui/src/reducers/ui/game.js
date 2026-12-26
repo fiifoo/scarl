@@ -4,6 +4,7 @@ import * as modes from '../../game/modes'
 import { calculateScreenOffset, ScreenOffset } from '../../screen/utils'
 
 const initial = Record({
+    blast: [],
     cursor: null,
     interaction: null,
     interactions: List(),
@@ -62,7 +63,7 @@ export default (state = initial, action) => {
             return state.set('missile', action.missile)
         }
         case types.SET_RETICULE: {
-            return state.set('reticule', action.reticule).set('trajectory', action.trajectory)
+            return state.set('reticule', action.reticule).set('trajectory', action.trajectory).set('blast', action.blast)
         }
         case types.SET_TARGET: {
             return state.set('target', action.target)
@@ -82,7 +83,7 @@ export default (state = initial, action) => {
 }
 
 const changeMode = (state, mode) => {
-    state = state.set('cursor', null).set('reticule', null).set('trajectory', [])
+    state = state.set('cursor', null).set('reticule', null).set('trajectory', []).set('blast', [])
 
     return state.set('mode', mode)
 }

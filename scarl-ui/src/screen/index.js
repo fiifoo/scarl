@@ -50,9 +50,9 @@ export default (container, kinds, autoMove, look, focusKeyboard) => {
 
     const updateDebug = (mode, debug) => layers.debug.update(mode, debug)
 
-    const updateReticule = (reticule, trajectory) => {
+    const updateReticule = (reticule, trajectory, blast) => {
         layers.cursor.update(reticule)
-        layers.highlight.update(trajectory)
+        layers.highlight.update(trajectory, blast)
     }
 
     const updateSignals = signals => layers.signal.update(signals)

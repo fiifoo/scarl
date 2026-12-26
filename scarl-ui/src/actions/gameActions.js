@@ -1,6 +1,7 @@
 import * as modes from '../game/modes'
 import { seekInteractions } from '../game/interaction'
 import {
+    calculateBlast,
     calculateTrajectory,
     getMissile,
     getMissileLauncherRange,
@@ -188,13 +189,16 @@ export const useQuickItem = slot => (dispatch, getState) => {
 
 export const setReticule = (reticule, missile = false) => (dispatch, getState) => {
     const {player, fov, kinds} = getState()
-    const smart = missile && isSmartMissile(getMissile(getState()), kinds)
+    const kind = missile ? getMissile(getState()) : null
+    const smart = missile && isSmartMissile(kind, kinds)
     const trajectory = calculateTrajectory(player, reticule, fov.cumulative, missile, smart)
+    const blast = missile ? calculateBlast(player, reticule, fov.cumulative, kind, kinds) : []
 
     dispatch({
         type: types.SET_RETICULE,
         reticule,
         trajectory,
+        blast,
     })
 }
 
