@@ -2,8 +2,8 @@
 
 Play Scarl, a hard permadeath roguelike, through a text tool, and report how it went. The purpose is to calibrate how
 well an AI plays against how hard the game is for people. Play to win, as a careful and experienced roguelike player
-would. The goal is to destroy the Iridan AI core, deep underground. Eleven earlier players tried: two won, one got to
-the core, one ran out of calls at its stairs and seven died in the first or second area. Below is what they learned.
+would. The goal is to destroy the Iridan AI core, deep underground. Eleven games have been played: three were
+won, one got to the core and seven ended with death in the first or second area. Below is what they learned.
 
 ## How to play
 
@@ -48,8 +48,9 @@ Resources
 - Health does not regenerate. The medkit (`heal`) gives 30 HP for 30 energy and 30 materials. You start with 500
   materials, which do not regenerate. Missile 30, mine 15. Players have died both of running out and with 390 unspent.
 - "Rare materials" give 50, use them with `do` when next to or on them. Those who got to the
-  core or its stairs found 4-18 of them, mostly underground. Turrets often leave them too.
-- Energy regenerates about 5 a turn. A laser shot costs 20. `rest` fills it.
+  core found 4-20 of them, mostly underground. Turrets often leave them too. `explore` lists them but does not take them.
+  500 is the most you can carry.
+- Energy regenerates about 5 a turn. A laser shot costs 20. `rest` fills it. Keep 30 for a heal when enemies are near.
 - Stairs are a refuge. Enemies did not follow, and an area seems to stand still while you are away. Rest and heal on the
   other side and come back.
 
@@ -70,7 +71,8 @@ Fighting
   way to win a fight. Do not stand at the back or in the middle of a room.
 - Ranged enemies often walk next to you if you wait around a corner. They can sometimes hit you from where your own shot
   is refused: move instead of waiting there.
-- Evasive stance (+20% defence, -20% attack) makes many attacks miss. One of the longest runs used it nearly always. Aim
+- Evasive stance (+20% defence, -20% attack) makes many attacks miss. Two of the longest runs relied on it, one of them
+  only after getting down to 8 HP. Turn it on before a big fight. Aim
   stance (+20% ranged attack, -20% defence, -50% speed) is for shooting from a distance.
 - Missiles explode on the tile before what they hit, with a radius of 2, and have done 25-80 HP to the player. Three
   tiles away gets you hit, and an enemy may step closer before it lands: fire at 5 or more, preferably 6. Anyone stepping
@@ -100,12 +102,12 @@ Enemies
 - Wolves are fast, can't be outrun and hit for up to 40. Tigers hit for up to 54, ravens and sparrows for
   up to 43 from range. Tortoises are tough and keep up fairly well, the starting laser is weak against them. Owls and
   scouts are usually weak.
-- Bears, deep down, have hit for 56. Skyfarer clones in the core come in large groups, good for missiles. They also fight
-  the Iridans.
+- Bears, deep down, have hit for 56. Skyfarer clones in the core and the mine come in large groups and have hit for 53.
+  Missiles are good against them, and so is a corner where they come one at a time. They also fight the Iridans.
 - Turrets (T) see about 7 tiles and usually hit weakly. Often worth destroying.
 - An "Iridan factory exit" constructs enemies and can't be hacked. Do not linger near it. A "Communications node" in the
   communications area, behind energy fences which can be hacked, gives access codes. With them `do` next to an exit shuts
-  it down and secure doors open without hacking, also in later areas. All three who found it got to the core or its stairs.
+  it down and secure doors open without hacking, also in later areas. All three winners found it.
   Plates on the floor near it ("Click.") have closed fences and activated exits.
 
 Areas
@@ -117,11 +119,14 @@ Areas
 - Underground, enemies may be next to you on arrival, once three wolves in a closed room.
 - Do not use most of your calls in the second area. One player spent 280 of 448 there and did not have time for the core.
 - Order: communications or laboratories, nexus (connects them both), core approach, core. The mine is a side branch from
-  the core approach. One player found 8 rare materials there and doubts winning without them.
+  the core approach. Two winners went there before the core and found 8 and 10 rare materials. The third
+  won without it, having 311 materials already.
 - "Click. Walls open around you!" is an ambush from several sides, seen 5 times in different areas. Retreat into the
   corridor at once.
-- Core: arriving with 300 materials was enough for both winners, with 86 it was not. Shut down the exits. The core itself
-  did not attack visibly and can be destroyed from a distance without killing its guards. After "Victory!" you are done.
+- Core: the winners arrived with 300-500 materials, with 86 it was not enough. One used about 400 there. Shut down the
+  exits. Before opening a secure door make sure that nothing can come from behind. The core itself did not attack visibly
+  and can be destroyed from a distance without killing its guards. Then a "Ghostly apparition" appears: talk to it with
+  `do`. After "Victory!" you are done.
 
 ## Report
 
@@ -139,4 +144,5 @@ of the tool, guesses marked as guesses.
 8. What you would do differently with another try.
 
 If another player continues your game, also write notes.md to the same folder, at most 30 lines: what you learned beyond
-this briefing, what is unexplored, where the stairs are and what you were planning.
+this briefing, what is unexplored, where the stairs are, your stats and equipment, commands which were hard to find and what you were
+planning.

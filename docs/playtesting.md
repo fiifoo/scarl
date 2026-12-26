@@ -21,7 +21,7 @@ Raw data of the runs is not in git: logs and reports are in `user/play/runs` and
 ## Goal
 
 1. Agents can finish the Iridan scenario. Before that they can't tell a hard area from an impossible one. Reached
-   twice, on seeds 9 and 10. Needs to happen on more seeds.
+   three times, on seeds 9, 10 and 12. Needs to happen on more seeds.
 2. Calibrate how well agents play against how people play.
 3. Use them to make new areas and a longer game, with difficulty scaled to its length.
 
@@ -114,16 +114,23 @@ the start count as finishing.
 | 11 | Opus alone, round 3 | Relay | 142 | Surface | Died, wolf, 165 materials left | 0 |
 | 10 | Opus & Sonnet, round 3 | Relay | 492 | Relay underground | Died, wolves, 390 materials left | 0 |
 | 11 | Opus & Sonnet, round 3 | Relay | 954 | Relay underground | Died, scout, out of materials | 0 |
-| 12 | Opus alone, round 4 | Relay | 2039 | Stairs to AI core | Stopped alive at the limit of calls, 82 HP and 118 materials | 2 |
+| 12 | Two agents in turn, round 4 | Relay | 3660 | AI core | **Won**, 100 HP and 110 materials | 2 |
 
 Rounds 1 and 2 were played by Opus 5.6. Round 3 had the same game, tool and briefing as round 2. Between rounds 1 and 2
 three things changed at once: a better briefing, the tool refusing missiles which would hit the player, and shooting out
 of range no longer wasting energy. It is not known how much each of them helped.
 
-From round 4 on players play one after another, each with a briefing updated from the previous one. Round 4 used the
-briefing and tool of commit `255a7ec`. It arrived to the stairs of the core with fewer actions than seeds 8 and 9 needed
-for the core, but seed 10 was there with 311 materials and this one with 118. It used 17 missiles and 8 heals and found 8
-rare materials. The limit of calls ended the run, not the game: 280 of 448 calls went to the relay underground.
+From round 4 on players play one after another, each with a briefing updated from the previous one.
+
+Seed 12 was played by two agents, one life. The first (briefing of commit `255a7ec`) used its 448 calls to get to the
+stairs of the core with 82 HP and 118 materials, 280 of them in the relay underground. The second (`32f6c0d`) continued
+from the save and the notes and won with 327 calls:
+
+- It went to the mine before the core, by a hint in the notes: 10 pickups, from 113 to 500 materials, which is the most one
+  can have. It used about 400 of them in the core.
+- Closest call: from 61 to 8 HP by one hit of a clone, bypassing armor. It healed with its last energy.
+- It turned evasive stance on only after that, though the briefing recommends it.
+- It says that the hint of the mine decided the game. Missing from the notes were its stats and the names of some commands.
 
 ### One strong player or a strategist with a cheaper player
 
@@ -222,6 +229,7 @@ Opinions. Few runs are behind them.
 | | It depends on how rich the player arrives: seed 8 got stuck where seed 9 mopped up | Claude |
 | Mine | Meant for replenishing, not required. The idea of a checkpoint for those who explore is good, but from near 0 to 300 is probably too much | Author |
 | | 8 pickups (400) with about 120 spent there. 4 would leave too little to be worth the danger, 5 or 6 would leave 130-180 | Claude |
+| | Seed 12: 10 pickups, from 113 to 500. Supports the author's view that it is too much, but also that the core uses most of it | Claude |
 | Mines (the weapon) | Situational and need planning, which is rewarding. Not too strong | Author |
 | | Agreed. Worth watching if "retreat, mine, step back" solves every fight | Claude |
 | Hacking | Maybe overpowered, maybe not. Takes turns and gets harder. Captured ones can't be moved | Author |
@@ -343,7 +351,8 @@ Reported in round 4, not fixed, as the tool is kept the same while playing in se
 | 11, alone | 97 | 159 000 | 12 min |
 | 10, pair | 23 + 79 | 96 000 + 128 000 | 11 min |
 | 11, pair | 42 + 302 | 130 000 + 310 000 | 31 min |
-| 12 | 436 | 360 000 | 27 min |
+| 12, first agent | 436 | 360 000 | 27 min |
+| 12, second agent | 332 | 265 000 | 26 min |
 
 Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
@@ -352,7 +361,9 @@ Pairs are strategist + player. Tokens are the size of the conversation at the en
   of seed 3 were single shots, steps, waits and hits. That is why commands with a plan come before a smaller output.
 - **Reading the old conversation again on every call is most of the cost:** $24 of the $28 of seed 10. It grows with the
   square of the length, so short runs are cheap and only long ones are a problem.
-- **Long games: one agent per level.** Decided by the author, first full run will be seed 13. Usually a shorter run is enough. When not,
+- **Long games: one agent per level.** Decided by the author, first full run will be seed 13. Seed 12 changed
+  agents once: the second read 50 million tokens during its calls. Had the first one gone on, the same number of calls
+  would have read roughly 160 million (estimate from how its conversation grew). Usually a shorter run is enough. When not,
   an agent plays one level, the game is saved and the next agent continues from there with a fresh context. The save has
   the state of the game but not what the player knows, so each agent also leaves a short note to the next one: what it
   learned, what is unexplored and what it was planning. It is still one life.
@@ -388,7 +399,6 @@ Scripted players without any AI are nearly free and right for questions like "ho
 ## Next
 
 1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further.
-   - Seed 12: a new agent continues from the stairs of the core with the save and notes of the first one.
    - **Seed 13: one level per agent from the start.** Each agent plays until it arrives to an area which is new in that
      run, writes its report and notes, and stops. The game is saved there and a copy of the save is kept in
      `user/play/practice`. The next agent continues with its own limit of calls.
