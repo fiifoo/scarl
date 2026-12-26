@@ -114,10 +114,16 @@ the start count as finishing.
 | 11 | Opus alone, round 3 | Relay | 142 | Surface | Died, wolf, 165 materials left | 0 |
 | 10 | Opus & Sonnet, round 3 | Relay | 492 | Relay underground | Died, wolves, 390 materials left | 0 |
 | 11 | Opus & Sonnet, round 3 | Relay | 954 | Relay underground | Died, scout, out of materials | 0 |
+| 12 | Opus alone, round 4 | Relay | 2039 | Stairs to AI core | Stopped alive at the limit of calls, 82 HP and 118 materials | 2 |
 
 Rounds 1 and 2 were played by Opus 5.6. Round 3 had the same game, tool and briefing as round 2. Between rounds 1 and 2
 three things changed at once: a better briefing, the tool refusing missiles which would hit the player, and shooting out
 of range no longer wasting energy. It is not known how much each of them helped.
+
+From round 4 on players play one after another, each with a briefing updated from the previous one. Round 4 used the
+briefing and tool of commit `255a7ec`. It arrived to the stairs of the core with fewer actions than seeds 8 and 9 needed
+for the core, but seed 10 was there with 311 materials and this one with 118. It used 17 missiles and 8 heals and found 8
+rare materials. The limit of calls ended the run, not the game: 280 of 448 calls went to the relay underground.
 
 ### One strong player or a strategist with a cheaper player
 
@@ -320,6 +326,11 @@ Fixed after round 3, from the reports of players:
 - `do` accepts words, such as `do hack tiger`. A stance can be turned off. Wrong parameters do not crash.
 - The number of calls is shown in the status.
 
+Reported in round 4, not fixed, as the tool is kept the same while playing in sequence:
+
+- `explore` and `go` stop for every enemy coming to sight, also for those walking away. This takes many calls.
+- `fight` waits when the target can be seen but not shot, and others get closer meanwhile.
+
 ## Token usage
 
 | Seed | Tool calls | Tokens | Time |
@@ -332,6 +343,7 @@ Fixed after round 3, from the reports of players:
 | 11, alone | 97 | 159 000 | 12 min |
 | 10, pair | 23 + 79 | 96 000 + 128 000 | 11 min |
 | 11, pair | 42 + 302 | 130 000 + 310 000 | 31 min |
+| 12 | 436 | 360 000 | 27 min |
 
 Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
@@ -340,7 +352,7 @@ Pairs are strategist + player. Tokens are the size of the conversation at the en
   of seed 3 were single shots, steps, waits and hits. That is why commands with a plan come before a smaller output.
 - **Reading the old conversation again on every call is most of the cost:** $24 of the $28 of seed 10. It grows with the
   square of the length, so short runs are cheap and only long ones are a problem.
-- **Long games: one agent per level.** Decided by the author, not tested yet. Usually a shorter run is enough. When not,
+- **Long games: one agent per level.** Decided by the author, first full run will be seed 13. Usually a shorter run is enough. When not,
   an agent plays one level, the game is saved and the next agent continues from there with a fresh context. The save has
   the state of the game but not what the player knows, so each agent also leaves a short note to the next one: what it
   learned, what is unexplored and what it was planning. It is still one life.
@@ -376,6 +388,10 @@ Scripted players without any AI are nearly free and right for questions like "ho
 ## Next
 
 1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further.
+   - Seed 12: a new agent continues from the stairs of the core with the save and notes of the first one.
+   - **Seed 13: one level per agent from the start.** Each agent plays until it arrives to an area which is new in that
+     run, writes its report and notes, and stops. The game is saved there and a copy of the save is kept in
+     `user/play/practice`. The next agent continues with its own limit of calls.
 2. Improve the tool as above.
 3. Play the same seed and briefing with a small, a mid-size and the best model.
 4. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared

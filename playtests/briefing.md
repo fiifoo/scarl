@@ -2,8 +2,8 @@
 
 Play Scarl, a hard permadeath roguelike, through a text tool, and report how it went. The purpose is to calibrate how
 well an AI plays against how hard the game is for people. Play to win, as a careful and experienced roguelike player
-would. The goal is to destroy the Iridan AI core, deep underground. Ten earlier players tried: two won, one got to the
-core and seven died in the first or second area. Below is what they learned.
+would. The goal is to destroy the Iridan AI core, deep underground. Eleven earlier players tried: two won, one got to
+the core, one ran out of calls at its stairs and seven died in the first or second area. Below is what they learned.
 
 ## How to play
 
@@ -30,8 +30,8 @@ start with `look`, `me` and `inv`.
 - No scripts or loops which play without you looking at the results.
 - With enemies near, look at each result before deciding the next move. One attack per call when it matters.
 - Never send several calls in parallel.
-- Stop when you die, win, reach the point given in your task, or have made about 450 tool calls (shown in the
-  status). If you stop alive, say so.
+- Stop when you die, win, reach the point given in your task, or have made about 450 tool calls, unless your
+  task has another limit. The status shows the count. If you stop alive, say so.
 
 ## Before every risky decision
 
@@ -47,8 +47,8 @@ in sight, ask:
 Resources
 - Health does not regenerate. The medkit (`heal`) gives 30 HP for 30 energy and 30 materials. You start with 500
   materials, which do not regenerate. Missile 30, mine 15. Players have died both of running out and with 390 unspent.
-- "Rare materials" give 50, use them with `do` when next to or on them. `explore` may leave visible ones behind. Those who
-  got to the core found 4-18 of them, mostly underground. Some turrets leave them too.
+- "Rare materials" give 50, use them with `do` when next to or on them. Those who got to the
+  core or its stairs found 4-18 of them, mostly underground. Turrets often leave them too.
 - Energy regenerates about 5 a turn. A laser shot costs 20. `rest` fills it.
 - Stairs are a refuge. Enemies did not follow, and an area seems to stand still while you are away. Rest and heal on the
   other side and come back.
@@ -60,17 +60,19 @@ Equipment. The first good weapon or armor decided most of the long runs.
   the replaced item pays for it. Other recipes cost 3 components.
 - Proven good: Skyfarer heavy armor (merged, 20 more max HP), Skyfarer power gloves (merged, strong melee), Nomad heavy
   laser, Nomad infiltration body armor (50 more energy, double regeneration), Skyfarer smart gun (half a material a shot,
-  no energy), Skyfarer plasma whip, Iridan boser.
+  no energy), Skyfarer plasma whip, Scippe shard blast (strong melee), Iridan boser.
 - Armor adds up. At 40-44 in total most hits did nothing. Hits "bypassing some of your armor" still hurt.
 - Items on the floor may lie on traps: lasers and plasma (up to 41 HP) or plates which build an enemy. Be healthy when
   picking them up. Traps you have detected are on the map (^). Earlier players did not see them there.
 
 Fighting
 - Standing diagonally behind a door or in a corridor one tile wide, only one enemy reaches you at a time. The most reliable
-  way to win a fight. Do not stand at the back of a room.
+  way to win a fight. Do not stand at the back or in the middle of a room.
+- Ranged enemies often walk next to you if you wait around a corner. They can sometimes hit you from where your own shot
+  is refused: move instead of waiting there.
 - Evasive stance (+20% defence, -20% attack) makes many attacks miss. One of the longest runs used it nearly always. Aim
   stance (+20% ranged attack, -20% defence, -50% speed) is for shooting from a distance.
-- Missiles explode on the tile before what they hit, with a radius of 2, and have done 40-80 HP to the player. Three
+- Missiles explode on the tile before what they hit, with a radius of 2, and have done 25-80 HP to the player. Three
   tiles away gets you hit, and an enemy may step closer before it lands: fire at 5 or more, preferably 6. Anyone stepping
   into the path sets it off early. Do not fire with someone close to the path or with friends beside you.
 - Missiles are great against groups in doorways and corridors. They fly to where the target was, so a chosen tile
@@ -90,18 +92,21 @@ Hacking
 
 Allies
 - Skyfarer drones, found in many areas, become strong allies which repair themselves when used. They do not follow through
-  stairs but can be carried: shut down with `do`, stand on it, `get`, take the stairs, `use` it.
+  stairs but can be carried: shut down with `do`, stand on it, `get`, take the stairs, `use` it. Shutting a badly
+  wounded one down and starting it again made it healthy (seen by one player).
 - Scippe shooters on the surface die quickly and do not follow underground. `explore` leaves them behind.
 
 Enemies
-- Wolves are fast, can't be outrun and hit for up to 40. Tigers hit for up to 54, ravens hard from range. Tortoises are
-  tough and keep up fairly well, the starting laser is weak against them. Owls and scouts are usually weak.
+- Wolves are fast, can't be outrun and hit for up to 40. Tigers hit for up to 54, ravens and sparrows for
+  up to 43 from range. Tortoises are tough and keep up fairly well, the starting laser is weak against them. Owls and
+  scouts are usually weak.
 - Bears, deep down, have hit for 56. Skyfarer clones in the core come in large groups, good for missiles. They also fight
   the Iridans.
 - Turrets (T) see about 7 tiles and usually hit weakly. Often worth destroying.
 - An "Iridan factory exit" constructs enemies and can't be hacked. Do not linger near it. A "Communications node" in the
   communications area, behind energy fences which can be hacked, gives access codes. With them `do` next to an exit shuts
-  it down, also in later areas. Both winners did this.
+  it down and secure doors open without hacking, also in later areas. All three who found it got to the core or its stairs.
+  Plates on the floor near it ("Click.") have closed fences and activated exits.
 
 Areas
 - Start: step on one of the assault pods (>) and use it with `do`. They lead to the communications relay or to the tech
@@ -110,6 +115,7 @@ Areas
   been found, but long searches have also found nothing. The way down is a "Deep fissure" (>). Leave with full HP and
   energy.
 - Underground, enemies may be next to you on arrival, once three wolves in a closed room.
+- Do not use most of your calls in the second area. One player spent 280 of 448 there and did not have time for the core.
 - Order: communications or laboratories, nexus (connects them both), core approach, core. The mine is a side branch from
   the core approach. One player found 8 rare materials there and doubts winning without them.
 - "Click. Walls open around you!" is an ambush from several sides, seen 5 times in different areas. Retreat into the
