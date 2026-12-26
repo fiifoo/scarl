@@ -48,6 +48,20 @@ class PathSpec extends AnyFlatSpec with Matchers {
     )))
   }
 
+  it should "find path with a long detour only if search is not limited" in {
+    // Wall between the locations, way around it is far away.
+    def blocked(location: Location): Boolean = {
+      location.x < 0 || location.x > 2 || location.y < 0 || location.y > 20 || (location.x == 1 && location.y < 20)
+    }
+
+    Path.calc(blocked)(Location(0, 0), Location(2, 0)) should ===(None)
+
+    val path = Path.calc(blocked, limited = false)(Location(0, 0), Location(2, 0)).get
+    path should have size 40
+    path should contain(Location(1, 20))
+    path.last should ===(Location(2, 0))
+  }
+
   it should "not find path if there isn't one" in {
     val New = NewEntityMutation
 

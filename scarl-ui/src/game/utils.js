@@ -1,6 +1,6 @@
 import { fromJS, Map } from 'immutable'
 import { getConditionLabel } from './condition'
-import { distance, line } from './geometry'
+import { distance, line, missileRoute } from './geometry'
 import { getStanceLabel, isChangeStanceAllowed } from './stance'
 import Stats from './Stats'
 
@@ -12,16 +12,20 @@ const Faction = {
     Hostile: 'Faction.Hostile',
 }
 
-export const calculateTrajectory = (player, location, fov, missile = false) => {
+// Smart missiles find their own way, so their trajectory is only a direction.
+export const calculateTrajectory = (player, location, fov, missile = false, smart = false) => {
     const from = player.creature.location
     const range = missile ? getMissileLauncherRange(player) : getRangedAttackRange(player)
     let blocked = false
 
-    return line(from, location).filter((location, index) => {
+    const straight = line(from, location).slice(0, range + 1)
+    const trajectory = missile && ! smart ? missileRoute(from, straight[straight.length - 1]) : straight
+
+    return trajectory.filter((location, index) => {
         if (index === 0) {
             return true
         }
-        if (blocked || index > range) {
+        if (blocked) {
             return false
         }
 
@@ -260,6 +264,12 @@ export const isEnemyChecker = (player, factions, area) => {
     const enemyFactions = dispositions.filter(x => x === Faction.Hostile).keySeq().toSet()
 
     return creature => enemyFactions.contains(creature.faction)
+}
+
+export const isSmartMissile = (missile, kinds) => {
+    const kind = kinds.creatures.get(missile)
+
+    return !! (kind && kind.traits.missile && kind.traits.missile.guidance)
 }
 
 // keys: Set

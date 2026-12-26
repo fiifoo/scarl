@@ -26,6 +26,7 @@ export default (command, dispatch, getState) => {
             const nextMissile = getNextMissile(getMissiles(state.player), missile)
 
             gameActions.setMissile(nextMissile)(dispatch)
+            gameActions.setReticule(reticule, nextMissile)(dispatch, getState)
             break
         }
         case commands.SHOOT: {

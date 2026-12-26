@@ -21,12 +21,18 @@ object Path {
     calc(Obstacle.has(Obstacle.movement(s, flight)))(from, to)
   }
 
-  def calc(blocked: Location => Boolean)(from: Location, to: Location): Option[Vector[Location]] = {
+  /**
+    * Limited search gives up on paths which go much further from the target than where they start. It keeps searches of
+    * creatures short. An unlimited search ends only when everything reachable is searched, so it needs to be bounded by
+    * what is blocked.
+    */
+  def calc(blocked: Location => Boolean, limited: Boolean = true)
+          (from: Location, to: Location): Option[Vector[Location]] = {
     if (from == to) {
       return None
     }
 
-    val p = new Process(from, to, Distance.chebyshev, blocked)
+    val p = new Process(from, to, Distance.chebyshev, blocked, limited)
     process(p)
 
     p.result
@@ -39,11 +45,12 @@ object Path {
   class Process(val from: Location,
                 val to: Location,
                 val distance: (Location, Location) => Int,
-                val blocked: (Location) => Boolean
+                val blocked: (Location) => Boolean,
+                val limited: Boolean
                ) {
 
     val h: Int = distance(from, to)
-    val constraint: Constraint = Constraint((h + 1) * 2)
+    val constraint: Constraint = Constraint(if (limited) (h + 1) * 2 else Int.MaxValue)
     val start: Node = Node(
       location = from,
       parent = None,

@@ -1,7 +1,5 @@
-import { Range } from 'immutable'
-
 export const circle = (location, radius) => {
-    const dimension = Range(0, radius * 2 + 1)
+    const dimension = Array.from({length: radius * 2 + 1}, (_, i) => i)
     const result = []
 
     dimension.forEach(x => {
@@ -26,6 +24,19 @@ export const line = (a, b) => {
     const line = calculateLine(oct.normalize(a), oct.normalize(b))
 
     return line.map(oct.denormalize)
+}
+
+// Missiles do not fly along a line. They head to their destination again from every location they get to.
+export const missileRoute = (from, to) => {
+    const route = [from]
+    let at = from
+
+    while (at.x !== to.x || at.y !== to.y) {
+        at = line(at, to)[1]
+        route.push(at)
+    }
+
+    return route
 }
 
 export const octant = (a, b) => {

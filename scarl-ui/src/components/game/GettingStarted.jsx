@@ -44,8 +44,8 @@ const GettingStarted = () => (
             </li>
             <li>
                 <b>Put your medkit in a quick slot right away and use it whenever you are hurt.</b> It is not used
-                up: each use heals 30 for 30 energy and 30 materials. Energy regenerates, materials come from
-                recycling. You will not survive without it.
+                up: each use heals 30 for 30 energy and 30 materials. Energy regenerates, materials do
+                not: collect more when you find them. You will not survive without it.
             </li>
         </ul>
 
@@ -64,8 +64,8 @@ const GettingStarted = () => (
                 cavern, and the AI core lies below.
             </li>
             <li>
-                Recycle loot you don&apos;t need into materials (<Key>.</Key> or from the inventory) and craft better gear
-                (<Key>C</Key>).
+                Recycle weapons and armor you don&apos;t need into components (<Key>.</Key> or from the inventory) and
+                craft better gear (<Key>C</Key>).
             </li>
         </ol>
 

@@ -107,11 +107,12 @@ object PlayerAutomation {
     }
 
     val from = state.game.player(state.instance).location
-    val path = Path.calc(isTravelBlocked(state))(from, destination)
+    // Unknown locations are blocked, which bounds the search.
+    val path = Path.calc(isTravelBlocked(state), limited = false)(from, destination)
 
     val to = path map (_.head) flatMap (to => {
       if (hasCreature(state)(to)) {
-        Path.calc(isMovementBlocked(state))(from, destination) map (_.head)
+        Path.calc(isMovementBlocked(state), limited = false)(from, destination) map (_.head)
       } else if (hasClosedDoor(state)(to)) {
         None
       } else {
