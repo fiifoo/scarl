@@ -13,7 +13,7 @@ Scala.js and runs in a Web Worker. Saves are kept in the browser (IndexedDB). No
 | `scarl-ui/` | Game UI (React). |
 | `scarl-admin/` | Data editor (React). |
 | `ui-kit/` | Base styles and widgets (buttons, navs, tabs, dialog) shared by both frontends. |
-| `tools/` | Vite helpers shared by both frontends, handling of game texts. |
+| `tools/` | Vite helpers shared by both frontends, handling of game texts, playing as text. |
 | `data/` | Game data: `data.json`, its texts in `texts.json`, `simulations.json`. |
 
 ## Requirements
@@ -45,6 +45,19 @@ node tools/texts.js human    # or ai
 ```
 
 Without an author the command only checks the texts. The build fails if any text is not flagged.
+
+### Playing as text
+
+`tools/play.js` plays the game in a terminal without a browser. It is made for AI to playtest the balance, but works
+for anyone. It shows only what the UI would show. Build the engine first.
+
+```
+node tools/play.js user/play/test.json new 1                 # new game with seed 1, saved in the file
+node tools/play.js user/play/test.json "explore; fight 50"   # runs commands and shows the result
+node tools/play.js user/play/test.json help                  # lists commands
+```
+
+Commands and their outcomes are logged to `user/play/test.json.log`. The same seed and commands give the same game.
 
 ## Deployment
 

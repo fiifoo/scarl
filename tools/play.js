@@ -1,0 +1,822 @@
+// Plays the game in a terminal as text, without a browser. Made for AI to playtest with few tokens, but works for
+// anyone. Shows only what the UI would show to the player.
+//
+// Usage (build the engine first: sbt web/fastLinkJS):
+//   node tools/play.js <file> new [seed] [world]     Starts a new game, saved in the file.
+//   node tools/play.js <file> "<command>; <command>"  Runs commands and shows the result.
+//   node tools/play.js <file> help                    Lists commands.
+//
+// Rest of the commands are skipped when something needs attention: a new enemy, damage taken, new area and so on.
+// Every command is written with its outcome to <file>.log (JSON lines).
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { distance, line, missileRoute } from '../scarl-ui/src/game/geometry.js'
+import { readData } from './texts.js'
+
+const HELP = `
+Moving      explore | go x,y | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
+            avoid <x,y> [radius]   Keeps explore and go away from a place. Without a place forgets them all.
+Fighting    fight [min hp]   Shoots or hits the nearest enemy until none is in sight or hp is below the limit (50).
+            shoot <id|x,y> [n] | missile <id|x,y> | hit <id> | stance <aim|evasive>
+Around      do (lists interactions) | do <n> | get (picks up everything here) | scrap (recycles everything here)
+Talking     say <n> | bye
+Items       inv | use <id|name> | heal (medkit) | equip <id> [slot] | unequip <id> | drop <id> | recycle <id...>
+            craft (lists recipes) | craft <recipe id> [equip]
+Knowing     look (shows the map) | map (whole area) | info <id or kind> | me | scan (signals from the last scan)
+`.trim()
+
+const HOSTILE = 'Faction.Hostile'
+const VIEW = {x: 24, y: 12}
+const DIRECTIONS = {1: [-1, 1], 2: [0, 1], 3: [1, 1], 4: [-1, 0], 6: [1, 0], 7: [-1, -1], 8: [0, -1], 9: [1, -1]}
+const ADJACENT = Object.values(DIRECTIONS)
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const engine = await import(pathToFileURL(path.join(root, 'scarl-web/target/js/main.js')))
+
+const [file, ...args] = process.argv.slice(2)
+if (! file || ! args.length || args[0] === 'help') {
+    console.log(HELP)
+    process.exit()
+}
+
+// --- State ---------------------------------------------------------------------------------------------------------
+
+const isNew = args[0] === 'new'
+if (isNew && existsSync(file)) {
+    throw Error(`${file} exists already.`)
+}
+
+const stored = isNew ? {
+    seed: args[1] === undefined ? Math.floor(Math.random() * 2 ** 31) : Number(args[1]),
+    world: args[2] || 'main',
+    actions: 0,
+    ended: false,
+    choices: null,
+} : JSON.parse(readFileSync(file, 'utf8'))
+
+if (stored.ended) {
+    console.log('Game over already.')
+    process.exit()
+}
+
+let kinds, factions, recipes, area, dispositions
+let player = {}
+let signals = null
+let cells = new Map() // 'x,y' => entities seen there
+let messages = []
+let areaChanged = false
+
+const key = ({x, y}) => `${x},${y}`
+const parseLocation = value => {
+    const [x, y] = value.split(',').map(Number)
+
+    return {x, y}
+}
+const cell = location => cells.get(key(location))
+
+const setArea = data => {
+    area = data
+    // Remembered locations have only ids of kinds. Entities are added when seen.
+    cells = new Map(data.map.map(([location, x]) => [key(location), {
+        remembered: true,
+        creatures: [],
+        items: (x.items || []).map(kind => ({kind})),
+        terrain: x.terrain && {kind: x.terrain},
+        wall: x.wall && {kind: x.wall},
+    }]))
+}
+
+const receive = json => JSON.parse(json).forEach(({type, data}) => {
+    if (type === 'GameStart') {
+        kinds = Object.fromEntries(Object.entries(data.kinds).map(([k, x]) => [k, new Map(x)]))
+        factions = new Map(data.factions.map(x => [x.id, new Map(x.dispositions)]))
+        recipes = new Map(data.recipes.map(x => [x.id, x]))
+        setArea(data.area)
+    }
+    if (type === 'AreaChange') {
+        setArea(data.area)
+        areaChanged = true
+        messages.push(`Arrived to ${area.id}.`)
+    }
+    if (type === 'GameUpdate') {
+        data.fov.delta.forEach(([location, x]) => cells.set(key(location), x))
+        data.fov.shouldHide.forEach(location => {
+            const x = cell(location)
+            if (x) {
+                x.creatures = []
+            }
+        })
+        player = {...player, conversation: undefined, ...data.player}
+        if (data.factionInfo) {
+            dispositions = new Map(data.factionInfo.dispositions.map(([id, x]) => [id, new Map(x)]))
+        }
+    }
+    if (type === 'SignalMap') {
+        signals = data.signals
+    }
+    if (type === 'GameOver') {
+        messages.push(`GAME OVER. Deaths: ${data.statistics.deaths.map(x => x.join(' ')).join(', ')}`)
+    }
+    (data.events || []).forEach(event => {
+        const {message, choices, source} = event.data
+        if (message) {
+            messages.push(message)
+        }
+        if (event.type === 'CommunicationEvent' && choices.length) {
+            stored.choices = {source, choices}
+        }
+    })
+})
+
+const assets = engine.buildAssets(
+    JSON.stringify(readData()),
+    readFileSync(path.join(root, 'data/simulations.json'), 'utf8')
+)
+const session = engine.startGame(assets, stored.save, stored.world, receive, stored.seed)
+
+if (stored.area === area.id) {
+    const visible = cells
+    cells = new Map(stored.cells)
+    visible.forEach((x, k) => {
+        if (! x.remembered || ! cells.has(k)) {
+            cells.set(k, x)
+        }
+    })
+}
+if (! isNew) {
+    messages = []
+}
+
+// --- Rules (same as in scarl-ui/src/game) ----------------------------------------------------------------------------
+
+const me = () => player.creature
+const total = (...keys) => keys.reduce((x, k) => x?.[k], me().stats) + (keys.reduce((x, k) => x?.[k], player.equipmentStats) || 0)
+const maxHealth = () => total('health', 'max')
+const health = () => Math.round((maxHealth() - me().damage) * 10) / 10
+
+const isHostile = creature => {
+    const own = me().faction
+
+    return (dispositions?.get(own)?.get(creature.faction) ?? factions.get(own)?.get(creature.faction)) === HOSTILE
+}
+
+const creatures = () => [...cells.values()].flatMap(x => x.creatures)
+    .filter(x => x.id !== me().id)
+    .sort((a, b) => distance(me().location, a.location) - distance(me().location, b.location))
+
+const enemies = () => creatures().filter(x => isHostile(x) && ! x.missile)
+
+const kindOf = (type, entity) => kinds[type].get(entity.kind)
+
+const isLocked = entity => {
+    const keys = (player.keys || []).map(x => JSON.stringify(x))
+    const check = lock => ! lock.key || ! keys.includes(JSON.stringify(lock.key)) || (lock.sub && check(lock.sub))
+
+    return entity.locked && check(entity.locked)
+}
+
+// What is in the way of a shot, as the aiming trajectory of the UI shows it.
+const getObstacle = (target, route = line) => route(me().location, target).slice(1, -1).find(location => {
+    const x = cell(location)
+
+    return x && (x.wall || x.creatures.length || x.items.some(item => item.door && ! item.door.open))
+})
+
+const hasClearShot = target => getObstacle(target) === undefined
+
+const checkShot = (target, route = line) => {
+    const obstacle = getObstacle(target, route)
+    if (obstacle) {
+        const [creature] = cell(obstacle).creatures
+        throw new Stop(`${creature ? kindOf('creatures', creature).name : 'obstacle'} at ${key(obstacle)} is in the way`)
+    }
+}
+
+const canAfford = type => ['energy', 'materials'].every(x => total(type, 'consumption', x) <= me().resources[x])
+
+const interactions = () => {
+    const from = me().location
+    const here = cell(from)
+    const result = []
+    const add = (label, action, data) => result.push({label, action, data})
+
+    if (here.conduit !== undefined && here.conduit !== null) {
+        add('Use stairs', 'EnterConduit', {conduit: here.conduit})
+    }
+    [[0, 0], ...ADJACENT].forEach(([dx, dy], index) => {
+        const location = {x: from.x + dx, y: from.y + dy}
+        const x = cell(location)
+        if (! x || x.remembered) {
+            return
+        }
+        const at = `(${key(location)})`
+
+        x.items.forEach(item => {
+            const name = `${kindOf('items', item).name} ${at}`
+            if (item.usable && ! isLocked(item)) {
+                add(`Use ${name}`, 'UseItem', {target: item.id})
+            }
+            if (isLocked(item)) {
+                add(`Hack ${name}, security ${item.locked.security}`, 'HackItem', {target: item.id})
+            }
+            if (item.door && ! isLocked(item)) {
+                add(`${item.door.open ? 'Close' : 'Open'} ${name}`, 'UseDoor', {target: item.id})
+            }
+            if (index === 0 && item.pickable) {
+                add(`Pick up ${name}`, 'PickItem', {item: item.id})
+            }
+            if (index === 0 && item.recyclable) {
+                add(`Recycle ${name}`, 'RecycleItem', {target: item.id})
+            }
+        })
+        if (index > 0) {
+            x.creatures.forEach(creature => {
+                const name = `${kindOf('creatures', creature).name} ${at}`
+                if (creature.usable && ! isLocked(creature)) {
+                    add(`Use ${name}`, 'UseCreature', {target: creature.id})
+                }
+                if (isLocked(creature)) {
+                    add(`Hack ${name}, security ${creature.locked.security}`, 'HackCreature', {target: creature.id})
+                }
+                add(`Talk to ${name}`, 'Communicate', {target: creature.id})
+            })
+        }
+    })
+
+    return result
+}
+
+// --- Actions ---------------------------------------------------------------------------------------------------------
+
+class Stop extends Error {}
+
+const snapshot = () => ({health: health(), enemies: new Set(enemies().map(x => x.id)), location: key(me().location)})
+
+const send = (type, data = {}) => {
+    areaChanged = false
+    session.receive(JSON.stringify({type, data}))
+    stored.actions++
+    if (session.ended) {
+        throw new Stop('dead')
+    }
+}
+const act = (type, data = {}) => send('GameAction', {action: {type, data}})
+
+// Something the player would react to.
+const alarm = before => {
+    const added = enemies().filter(x => ! before.enemies.has(x.id))
+
+    if (areaChanged) {
+        return 'new area'
+    } else if (added.length) {
+        return `new enemy: ${added.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ')}`
+    } else if (health() < before.health) {
+        return `damage taken: ${before.health} -> ${health()}`
+    } else if (player.conversation) {
+        return 'conversation'
+    }
+}
+const check = before => {
+    const reason = alarm(before)
+    if (reason) {
+        throw new Stop(reason)
+    }
+}
+
+const repeat = (count, action) => {
+    for (let i = 0; i < count; i++) {
+        const before = snapshot()
+        if (action(before) === false) {
+            return
+        }
+        check(before)
+    }
+}
+
+// Own path finding instead of the AutoMove of the engine: opens doors, waits for friends and avoids places.
+const isBlocked = x => (
+    x.wall
+    || (x.terrain && ! x.terrain.kind)
+    || x.terrain?.impassable
+    || kinds.terrains.get(x.terrain?.kind)?.impassable
+    || x.items.some(item => item.door && isLocked(item))
+    || x.widgets?.length
+    || x.creatures.some(creature => kindOf('creatures', creature).traits?.immobile)
+)
+
+const isAvoided = location => (stored.avoid || []).some(x => (
+    x.area === area.id && distance(x, location) <= x.radius && distance(x, me().location) > x.radius
+))
+
+const neighbours = ({x, y}) => ADJACENT.map(([dx, dy]) => ({x: x + dx, y: y + dy}))
+
+const isInside = ({x, y}) => x >= 0 && y >= 0 && x < area.width && y < area.height
+
+const findPath = isDestination => {
+    const from = me().location
+    const previous = new Map([[key(from), null]])
+    const queue = [from]
+
+    while (queue.length) {
+        const location = queue.shift()
+        if (location !== from && isDestination(location)) {
+            const result = []
+            for (let l = location; previous.get(key(l)); l = previous.get(key(l))) {
+                result.unshift(l)
+            }
+
+            return result
+        }
+        neighbours(location).forEach(next => {
+            const x = cell(next)
+            if (x && ! previous.has(key(next)) && (! isBlocked(x) || isDestination(next)) && ! isAvoided(next)) {
+                previous.set(key(next), location)
+                queue.push(next)
+            }
+        })
+    }
+}
+
+const isUnexplored = location => ! isBlocked(cell(location))
+    && neighbours(location).some(x => isInside(x) && ! cell(x))
+
+// Returns false when there is no way.
+const walk = isDestination => {
+    let waited = 0
+    let arrived = false
+
+    repeat(200, before => {
+        const next = findPath(isDestination)?.[0]
+        if (! next || waited > 3) {
+            return false
+        }
+        const {creatures, items} = cell(next)
+        const door = items.find(x => x.door && ! x.door.open)
+
+        if (door) {
+            act('UseDoor', {target: door.id})
+        } else if (creatures.length) {
+            act('Displace', {target: creatures[0].id})
+        } else {
+            act('Move', {location: next})
+        }
+        arrived = isDestination(next) && key(me().location) === key(next)
+        waited = key(me().location) === before.location ? waited + 1 : 0
+        check(before)
+
+        if (arrived) {
+            return false
+        }
+    })
+
+    return arrived
+}
+
+const findCreature = value => {
+    const creature = creatures().find(x => x.id === Number(value))
+    if (! creature) {
+        throw new Stop(`no creature ${value} in sight`)
+    }
+
+    return creature
+}
+const findTarget = value => value.includes(',') ? parseLocation(value) : findCreature(value).location
+
+const findItem = value => {
+    const text = value.toLowerCase()
+    const item = player.inventory.find(x => x.id === Number(value)) || player.inventory.find(x => (
+        kindOf('items', x).name.toLowerCase().includes(text) || x.kind.includes(text)
+    ))
+    if (! item) {
+        throw new Stop(`no item ${value}`)
+    }
+
+    return item
+}
+
+const shoot = location => {
+    if (total('ranged', 'range') <= 0) {
+        throw new Stop('no ranged weapon')
+    }
+    if (! canAfford('ranged')) {
+        throw new Stop('not enough energy or materials to shoot')
+    }
+    checkShot(location)
+    act('Shoot', {location})
+}
+
+const getSlots = item => {
+    if (item.armor) {
+        return [item.armor.slot]
+    } else if (item.weapon) {
+        return ['Equipment.MainHand', 'Equipment.OffHand']
+    } else if (item.shield) {
+        return ['Equipment.OffHand']
+    } else if (item.rangedWeapon) {
+        return ['Equipment.RangedSlot']
+    } else if (item.launcher) {
+        return ['Equipment.LauncherSlot']
+    }
+
+    throw new Stop('item can not be equipped')
+}
+
+const itemsHere = filter => cell(me().location).items.filter(filter)
+
+const commands = {
+    explore: () => {
+        // One place at a time for a while, so that not every corner needs a new command.
+        for (let i = 0; i < 15; i++) {
+            if (! walk(isUnexplored)) {
+                print('Nothing more to explore.')
+                return
+            }
+        }
+    },
+    go: value => {
+        if (key(me().location) !== value && ! walk(x => key(x) === value)) {
+            throw new Stop(`did not get to ${value}, at ${key(me().location)}`)
+        }
+    },
+    avoid: (value, radius = 3) => {
+        stored.avoid = value ? [...(stored.avoid || []), {...parseLocation(value), radius: Number(radius), area: area.id}] : []
+    },
+    m: (...directions) => directions.forEach(direction => {
+        const [dx, dy] = DIRECTIONS[direction]
+        const before = snapshot()
+        const location = {x: me().location.x + dx, y: me().location.y + dy}
+        const target = cell(location)
+        const blocker = target?.creatures[0]
+        if (target?.wall || target?.items.some(x => x.door && ! x.door.open)) {
+            throw new Stop(`${key(location)} is blocked`)
+        }
+        if (blocker && ! isHostile(blocker)) {
+            act('Displace', {target: blocker.id})
+        } else if (blocker) {
+            act('Attack', {target: blocker.id})
+        } else {
+            act('Move', {location})
+        }
+        check(before)
+    }),
+    wait: (count = 1) => repeat(Number(count), () => act('Pass')),
+    rest: () => repeat(100, () => {
+        if (enemies().length || me().resources.energy >= total('energy', 'max')) {
+            return false
+        }
+        act('Pass')
+    }),
+    fight: (limit = 50) => {
+        for (let i = 0; i < 100; i++) {
+            const known = new Set(enemies().map(x => x.id))
+            const [nearest] = enemies()
+            if (! nearest) {
+                return
+            }
+            const range = total('ranged', 'range')
+            const target = enemies().find(x => distance(me().location, x.location) <= range && hasClearShot(x.location))
+
+            if (distance(me().location, nearest.location) === 1 && canAfford('melee')) {
+                act('Attack', {target: nearest.id})
+            } else if (target && canAfford('ranged')) {
+                shoot(target.location)
+            } else {
+                act('Pass')
+            }
+            if (areaChanged || health() < Number(limit)) {
+                throw new Stop(areaChanged ? 'new area' : `hp below ${limit}`)
+            }
+            const added = enemies().filter(x => ! known.has(x.id))
+            if (added.length) {
+                throw new Stop(`new enemy: ${added.map(x => `${kindOf('creatures', x).name} ${x.id}`).join(', ')}`)
+            }
+        }
+    },
+    shoot: (target, count = 1) => {
+        for (let i = 0; i < Number(count); i++) {
+            const location = target.includes(',') ? parseLocation(target) : (
+                creatures().find(x => x.id === Number(target))?.location
+            )
+            if (! location) {
+                return
+            }
+            shoot(location)
+        }
+    },
+    missile: target => {
+        const missile = [...me().stats.launcher.missiles, ...player.equipmentStats.launcher.missiles][0]
+        if (! missile) {
+            throw new Stop('no launcher')
+        }
+        if (! canAfford('launcher')) {
+            throw new Stop('not enough energy or materials for a missile')
+        }
+        const location = findTarget(target)
+        const smart = kinds.creatures.get(missile).traits.missile?.guidance
+        checkShot(location, smart ? line : missileRoute)
+        act('ShootMissile', {location, missile})
+    },
+    hit: target => act('Attack', {target: findCreature(target).id}),
+    stance: name => act('ChangeStance', {stance: `Stances.${name[0].toUpperCase()}${name.slice(1)}`}),
+
+    do: number => {
+        const list = interactions()
+        if (number === undefined) {
+            print(list.map((x, i) => `${i + 1}. ${x.label}`).join('\n') || 'Nothing to interact with.')
+            return
+        }
+        const interaction = list[Number(number) - 1]
+        if (! interaction) {
+            throw new Stop('no such interaction')
+        }
+        const before = snapshot()
+        act(interaction.action, interaction.data)
+        check(before)
+    },
+    get: () => itemsHere(x => x.pickable).forEach(x => act('PickItem', {item: x.id})),
+    scrap: () => itemsHere(x => x.recyclable).forEach(x => act('RecycleItem', {target: x.id})),
+
+    say: number => {
+        const {source, choices} = stored.choices || {}
+        const choice = choices?.[Number(number) - 1]
+        if (! choice) {
+            throw new Stop('no such choice')
+        }
+        stored.choices = null
+        act('Converse', {target: source, subject: choice.communication})
+    },
+    bye: () => {
+        stored.choices = null
+        act('EndConversation')
+    },
+
+    inv: () => {
+        const equipped = new Map((player.equipments || []).map(([slot, id]) => [id, slot.split('.')[1]]))
+        print(player.inventory.map(x => [
+            `${x.id} ${kindOf('items', x).name}`,
+            equipped.has(x.id) ? `[${equipped.get(x.id)}]` : '',
+            itemStats(x),
+        ].filter(x => x).join(' ')).join('\n'))
+    },
+    use: (...name) => act('UseItem', {target: findItem(name.join(' ')).id}),
+    heal: () => act('UseItem', {target: findItem('medkit').id}),
+    equip: (id, slot) => {
+        const item = findItem(id)
+        act('EquipItem', {item: item.id, slot: slot ? `Equipment.${slot}` : getSlots(item)[0]})
+    },
+    unequip: id => act('UnequipItem', {item: findItem(id).id}),
+    drop: id => act('DropItem', {item: findItem(id).id}),
+    recycle: (...ids) => ids.forEach(id => act('RecycleItem', {target: findItem(id).id})),
+    craft: (id, equip) => {
+        if (id) {
+            act('CraftItem', {recipe: id, equip: equip === 'equip'})
+            return
+        }
+        print((player.playerRecipes || []).map(x => recipes.get(x)).map(({id, item, cost}) => {
+            const missing = cost.items.filter(kind => ! player.inventory.some(x => x.kind === kind))
+
+            return [
+                `${id}: ${cost.components} components`,
+                cost.items.length ? ` + ${cost.items.join(', ')}` : '',
+                missing.length ? ' (items missing)' : '',
+                ` = ${itemStats(kinds.items.get(item))}`,
+            ].join('')
+        }).join('\n'))
+    },
+
+    look: () => {},
+    map: () => print(`${renderMap(true)}\n${renderItems(true)}`),
+    info: value => {
+        const creature = creatures().find(x => x.id === Number(value))
+        const item = player.inventory.find(x => x.id === Number(value))
+        const id = creature?.kind || item?.kind || value
+        const kind = kinds.creatures.get(id) || kinds.items.get(id) || kinds.widgets.get(id) || kinds.walls.get(id)
+        print(kind ? `${kind.name}: ${kind.description}` : 'Unknown.')
+    },
+    me: () => print(`Stats with equipment: ${formatStats(sumStats(me().stats, player.equipmentStats))}`),
+    scan: () => print(signals ? signals.map(x => (
+        `${x.kind} (${key(x.location)}) strength ${x.strength} radius ${x.radius}`
+    )).join('\n') || 'No signals.' : 'Use a scanner first.'),
+}
+
+// --- Output ----------------------------------------------------------------------------------------------------------
+
+const output = []
+const print = text => output.push(text)
+
+const sumStats = (a, b) => {
+    if (typeof a === 'number' || typeof b === 'number') {
+        return (a || 0) + (b || 0)
+    } else if (Array.isArray(a) || Array.isArray(b)) {
+        return [...(a || []), ...(b || [])]
+    } else if ((a && typeof a === 'object') || (b && typeof b === 'object')) {
+        return Object.fromEntries([...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])].map(k => (
+            [k, sumStats(a?.[k], b?.[k])]
+        )))
+    }
+
+    return a ?? b
+}
+
+// Only values which are not zero or empty.
+const formatStats = (stats, prefix = '') => Object.entries(stats || {}).flatMap(([k, x]) => {
+    const name = prefix ? `${prefix}.${k}` : k
+    if (! x || (Array.isArray(x) && ! x.length)) {
+        return []
+    } else if (Array.isArray(x)) {
+        return [`${name} ${x.map(y => typeof y === 'object' ? JSON.stringify(y) : y).join('/')}`]
+    } else if (typeof x === 'object') {
+        return [formatStats(x, name)].filter(x => x)
+    }
+
+    return [`${name} ${x}`]
+}).join(', ')
+
+const itemStats = item => {
+    const equipment = item.weapon || item.rangedWeapon || item.launcher || item.shield || item.armor
+
+    return [
+        equipment ? formatStats(equipment.stats) : '',
+        item.weapon?.twoHanded ? 'two-handed' : '',
+        item.usable ? 'usable' : '',
+    ].filter(x => x).join(', ')
+}
+
+const renderCell = x => {
+    if (! x) {
+        return ' '
+    }
+    const [creature] = x.creatures
+    if (creature) {
+        return kindOf('creatures', creature).display
+    }
+    const item = x.items.find(item => ! item.hidden)
+    if (item) {
+        return kindOf('items', item).display
+    }
+    if (x.widgets?.length) {
+        return kindOf('widgets', x.widgets[0])?.display || '?'
+    }
+    if (x.wall) {
+        return '#'
+    }
+
+    return x.terrain ? '.' : ' '
+}
+
+const renderMap = whole => {
+    const {x, y} = me().location
+    const known = [...cells.keys()].map(parseLocation).filter(l => (
+        whole || (Math.abs(l.x - x) <= VIEW.x && Math.abs(l.y - y) <= VIEW.y)
+    ))
+    const left = Math.min(...known.map(l => l.x))
+    const right = Math.max(...known.map(l => l.x))
+    const top = Math.min(...known.map(l => l.y))
+    const bottom = Math.max(...known.map(l => l.y))
+
+    // Tens and ones of x.
+    const columns = Array.from({length: right - left + 1}, (_, i) => left + i)
+    const rows = [
+        `    ${columns.map(x => x % 10 === 0 ? Math.floor(x / 10) % 10 : ' ').join('').trimEnd()}`,
+        `    ${columns.map(x => x % 10).join('')}`,
+    ]
+    for (let row = top; row <= bottom; row++) {
+        let line = ''
+        for (let column = left; column <= right; column++) {
+            line += renderCell(cell({x: column, y: row}))
+        }
+        rows.push(`${String(row).padStart(3)} ${line.trimEnd()}`)
+    }
+
+    return rows.join('\n')
+}
+
+const describeCreature = creature => {
+    const damage = creature.damage / creature.stats.health.max
+    const wounds = damage === 0 ? '' : damage < 0.25 ? 'slightly wounded' : damage < 0.75 ? 'wounded' : 'badly wounded'
+
+    return [
+        `${creature.id} ${kindOf('creatures', creature).display} ${kindOf('creatures', creature).name}`,
+        `(${key(creature.location)}) dist ${distance(me().location, creature.location)}`,
+        isHostile(creature) ? 'HOSTILE' : 'friendly',
+        wounds,
+        ...creature.conditions.concat(creature.stances).map(x => x.key.split('.')[1]),
+    ].filter(x => x).join(' ')
+}
+
+const renderItems = whole => {
+    const {x, y} = me().location
+    const found = new Map()
+
+    cells.forEach((content, k) => {
+        const l = parseLocation(k)
+        if (! whole && (Math.abs(l.x - x) > VIEW.x || Math.abs(l.y - y) > VIEW.y)) {
+            return
+        }
+        content.items.filter(item => ! item.hidden).forEach(item => {
+            const kind = kindOf('items', item)
+            const name = `${kind.display} ${kind.name}${isLocked(item) ? ' LOCKED' : ''}`
+            found.set(name, [...(found.get(name) || []), k])
+        })
+    })
+
+    return [...found].map(([name, places]) => (
+        `${name} ${places.slice(0, 6).join(' ')}${places.length > 6 ? ` +${places.length - 6}` : ''}`
+    )).join('; ')
+}
+
+const renderStatus = () => {
+    const {resources, conditions, stances} = me()
+
+    return [
+        `HP ${health()}/${maxHealth()}`,
+        `energy ${Math.round(resources.energy)}/${total('energy', 'max')}`,
+        `materials ${Math.round(resources.materials)}`,
+        `components ${Math.round(resources.components)}`,
+        `at ${key(me().location)}`,
+        area.id,
+        `actions ${stored.actions}`,
+        ...conditions.concat(stances).map(x => x.key.split('.')[1]),
+    ].join(' | ')
+}
+
+const renderMessages = () => {
+    const grouped = messages.reduce((result, message) => {
+        const last = result[result.length - 1]
+        if (last?.message === message) {
+            last.count++
+        } else {
+            result.push({message, count: 1})
+        }
+
+        return result
+    }, [])
+
+    return grouped.map(({message, count}) => count > 1 ? `${message} x${count}` : message).join('\n')
+}
+
+// --- Run -------------------------------------------------------------------------------------------------------------
+
+const log = data => appendFileSync(`${file}.log`, JSON.stringify(data) + '\n')
+
+let stopped = null
+
+if (! isNew) {
+    const list = args.join(' ').split(';').map(x => x.trim()).filter(x => x)
+
+    for (const line of list) {
+        const [name, ...parameters] = line.split(/\s+/)
+        const from = messages.length
+        try {
+            if (! Object.hasOwn(commands, name)) {
+                throw new Stop(`unknown command ${name}`)
+            }
+            commands[name](...parameters)
+        } catch (error) {
+            if (! (error instanceof Stop)) {
+                throw error
+            }
+            stopped = error.message
+        }
+        log({
+            command: line,
+            area: area.id,
+            health: session.ended ? 0 : health(),
+            resources: me().resources,
+            actions: stored.actions,
+            stopped,
+            messages: messages.slice(from),
+        })
+        if (stopped) {
+            break
+        }
+    }
+}
+
+if (messages.length) {
+    console.log(renderMessages())
+}
+if (stopped) {
+    console.log(`STOPPED: ${stopped}`)
+}
+if (output.length) {
+    console.log(output.join('\n'))
+}
+if (! session.ended) {
+    console.log(renderStatus())
+    console.log(renderMap(false))
+    console.log(creatures().map(describeCreature).join('\n') || 'No creatures in sight.')
+    console.log(renderItems())
+    if (player.conversation && stored.choices) {
+        console.log(stored.choices.choices.map((x, i) => `say ${i + 1}: ${x.description}`).join('\n'))
+    }
+}
+
+writeFileSync(file, JSON.stringify({
+    ...stored,
+    ended: session.ended,
+    area: area.id,
+    cells: [...cells],
+    save: session.ended ? undefined : session.save(),
+}))

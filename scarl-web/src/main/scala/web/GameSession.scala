@@ -15,10 +15,15 @@ import scala.scalajs.js.annotation.JSExport
   * One running game. Replaces the old server side GameInstance: same message loop, but out messages go to the
   * emit callback (a JSON array string per batch, as the WebSocket used to send them).
   */
-class GameSession(assets: WorldAssets, save: Option[JsValue], world: WorldId, emit: js.Function1[String, Unit]) {
+class GameSession(assets: WorldAssets,
+                  save: Option[JsValue],
+                  world: WorldId,
+                  emit: js.Function1[String, Unit],
+                  seed: Option[Int] = None
+                 ) {
 
   private val saveGame = new SaveGame
-  private var state: RunState = CreateGame(assets, save, world)
+  private var state: RunState = CreateGame(assets, save, world, seed)
   state = this.sendMessages(state)
 
   @JSExport

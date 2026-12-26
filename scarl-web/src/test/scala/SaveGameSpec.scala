@@ -48,6 +48,13 @@ class SaveGameSpec extends AnyWordSpec with Matchers {
       LoadGame(assets)(Json.parse(json)).hashCode shouldBe EndGame(state).hashCode
     }
 
+    "write same save for new games with the same seed" in {
+      def create(seed: Int): String = (new SaveGame)(CreateGame(assets, None, seed = Some(seed)))
+
+      (create(1) == create(1)) shouldBe true
+      (create(1) == create(2)) shouldBe false
+    }
+
     "load save made with different game data" in {
       val json = (new SaveGame)(CreateGame(assets.copy(goals = Map(), transports = Map()), None))
 

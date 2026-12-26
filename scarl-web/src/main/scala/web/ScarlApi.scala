@@ -20,12 +20,18 @@ object ScarlApi {
 
   /**
     * Starts a new game in the given world (save null or undefined) or loads one. Throws if the save can't be read.
+    * New games with the same seed are identical. Without a seed they are random.
     */
   @JSExportTopLevel("startGame")
-  def startGame(assets: WorldAssets, save: js.UndefOr[String], world: String, emit: js.Function1[String, Unit]): GameSession = {
+  def startGame(assets: WorldAssets,
+                save: js.UndefOr[String],
+                world: String,
+                emit: js.Function1[String, Unit],
+                seed: js.UndefOr[Int] = js.undefined
+               ): GameSession = {
     val json = save.toOption filter (_ != null) map Json.parse
 
-    new GameSession(assets, json, WorldId(world), emit)
+    new GameSession(assets, json, WorldId(world), emit, seed.toOption)
   }
 
   @JSExportTopLevel("summary")
