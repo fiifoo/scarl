@@ -129,6 +129,17 @@ From the code and data. **Not for players**, unless they have found it out by pl
 - **Creatures' path search** gives up on long detours. This is on purpose, to keep it cheap. Auto-move of the player has
   no such limit any more.
 
+### Damage
+
+- Damage varies by 50 % both ways and armor is subtracted from it. A bypass ignores 30-100 % of the armor.
+- All four single hits of a creature or turret which took more than 33 were bypasses: scout 34 and 39, turret 39, bear 56.
+  Many other big losses were several hits during one command.
+- **The better the armor, the bigger the difference.** Against armor 44 an ordinary hit of a scout does at most 1, one
+  with bypass up to 45. That is why "weak" enemies surprise late in the game.
+- A bypass is rare for a weak attacker: about 5 % of the hits of a scout against defence 60.
+- If this needs tweaking, a bypass of at most 70 % would lower the worst hit of a scout from 45 to 32 and of a bear from
+  75 to 62, against armor 44. A smaller variance helps less with a scout (39) and about the same with a bear (65).
+
 ## Balance
 
 Opinions. Few runs are behind them.
@@ -149,8 +160,12 @@ Opinions. Few runs are behind them.
 | Armor | At 44 most enemies can't hurt: ten turns under fire without damage | Seed 9 |
 | Factories | Tedious if the player does not find the access codes | Players |
 | Long empty corridors of the labs, walking back through cleared areas | Tedious | Players |
+| | Auto-move is for cleared corridors, and clicking the stairs walks through a cleared area. Whether players know it is another matter. Shortcuts are fine, but the game should not announce that a dungeon is now finished and to exit here | Author |
+| | The guide does not mention clicking. Clicking also did nothing before when the way was long, see [Changes](#changes-made-from-the-results) | Claude |
 | Doorway fights, missiles into a corridor, choosing between loot and going deeper | Fun | Players |
 | Big single hits (56 by a bear, about 39 by a turret and a scout) | Swingy, feels unfair | Players |
+| | There are no critical hits, exactly to avoid big hits. Only armor bypass. If there is still too much swing, it is about tweaking numbers | Author |
+| | They were bypasses, see [Damage](#damage). Rare enough to leave for now | Claude |
 
 The intended tools of a level can be found by playing: seed 9 found the access codes at action 1183 without hints.
 
@@ -205,7 +220,7 @@ By Claude:
 ## Changes made from the results
 
 - Aiming a missile shows its real route and the area of the blast.
-- Auto-move finds paths with long detours. Auto-explore gave up in 1 of 8 test games before, now in none.
+- Auto-move, also by clicking, finds paths with long detours. Auto-explore gave up in 1 of 8 test games before, now in none.
 - Getting started guide: materials do not regenerate, recycling gives components.
 - New games can be started with a seed.
 
