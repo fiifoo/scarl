@@ -15,11 +15,14 @@ import { distance, explosion, line, missileRoute } from '../scarl-ui/src/game/ge
 import { getStanceDescriptions } from '../scarl-ui/src/game/stance.js'
 import { readData } from './texts.js'
 
+const HEAVY_DAMAGE = 20
+
 const HELP = `
 Moving      explore [anyway] (not with enemies in sight, unless told anyway) | go x,y | m <numpad directions, e.g. m 8 8 9> | wait [n] | rest (until energy is full)
             avoid <x,y> [radius]   Keeps explore and go away from a place. Without a place forgets them all.
 Fighting    fight [min hp]   Shoots or hits the nearest enemy until none is in sight or hp is below the limit (50).
             shoot <id|x,y> [n] | hit <id> | stance (lists stances) | stance <aim|evasive>
+            Losing ${HEAVY_DAMAGE} HP or more during a shoot, hit or missile skips the rest of the commands.
             missile <id|x,y> [anyway]   Refuses if you or a friend would be in the blast, unless told anyway.
             aim <id|x,y>   Shows where a missile would explode and who is there now.
 Around      do (lists interactions) | do <n> | get (picks up everything here) | scrap (recycles everything here)
@@ -337,6 +340,13 @@ const check = before => {
     }
 }
 
+// For attacks, which would stop all the time if any damage was enough.
+const checkHeavyDamage = before => {
+    if (before - health() >= HEAVY_DAMAGE) {
+        throw new Stop(`heavy damage taken: ${before} -> ${health()}`)
+    }
+}
+
 const repeat = (count, action) => {
     for (let i = 0; i < count; i++) {
         const before = snapshot()
@@ -561,6 +571,7 @@ const commands = {
         }
     },
     shoot: (target, count = 1) => {
+        const before = health()
         for (let i = 0; i < Number(count); i++) {
             const location = target.includes(',') ? parseLocation(target) : (
                 creatures().find(x => x.id === Number(target))?.location
@@ -569,6 +580,7 @@ const commands = {
                 return
             }
             shoot(location)
+            checkHeavyDamage(before)
         }
     },
     aim: target => {
@@ -600,9 +612,15 @@ const commands = {
         if (anyway !== 'anyway' && (blast.self || friend)) {
             throw new Stop(`${blast.self ? 'you' : kindOf('creatures', friend).name} would be in the blast`)
         }
+        const before = health()
         act('ShootMissile', {location, missile})
+        checkHeavyDamage(before)
     },
-    hit: target => act('Attack', {target: findCreature(target).id}),
+    hit: target => {
+        const before = health()
+        act('Attack', {target: findCreature(target).id})
+        checkHeavyDamage(before)
+    },
     stance: name => name === undefined ? print([...me().stats.stances, ...(player.equipmentStats.stances || [])].map(x => (
         `${x.split('.')[1]}: ${getStanceDescriptions(x).join(', ')}`
     )).join('\n')) : act('ChangeStance', {stance: `Stances.${name[0].toUpperCase()}${name.slice(1)}`}),

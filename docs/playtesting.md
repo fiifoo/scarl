@@ -20,8 +20,8 @@ Raw data of the runs is not in git: logs are in `user/play/runs` and saves for p
 
 ## Goal
 
-1. Agents can finish the Iridan scenario. Before that they can't tell a hard area from an impossible one. Reached once,
-   needs to happen on several different seeds.
+1. Agents can finish the Iridan scenario. Before that they can't tell a hard area from an impossible one. Reached
+   twice, on seeds 9 and 10. Needs to happen on more seeds.
 2. Calibrate how well agents play against how people play.
 3. Use them to make new areas and a longer game, with difficulty scaled to its length.
 
@@ -40,7 +40,8 @@ What the author expects of people in the Iridan scenario:
 | Really familiar with roguelikes, or gifted | Wins after a few attempts, may call it easy enough |
 
 The first win by an agent came on the sixth attempt, with each player building on what the earlier ones had learned.
-That is somewhere between the third and the fourth level. It is one win and had some luck.
+That is somewhere between the third and the fourth level. A second one came in round 3, with the same briefing. Both had
+some luck.
 
 A human player has reported killing themselves with missiles again and again, same as the agents. It is the first sign
 that agents run into the same problems as people.
@@ -51,7 +52,8 @@ that agents run into the same problems as people.
   documents or logs of others. This simulates a new player and is what gives the results a meaning.
 - **One life.** No copying or restoring saves, no new game after dying.
 - **New seed for each round**, so that knowledge is general and not a map. The same seed only when comparing players or
-  versions of something.
+  versions of something, and even then the dungeon is not the same: it changes with what the player does before entering
+  an area. In round 3 both runs of seed 10 landed in different places and had different rooms below.
 - **The tool shows only what a person would see.** Making up for poor eyesight is fair, giving advice is not. Then the
   tool would be tested instead of the player.
 - **Change one thing at a time:** the game, the tool, the briefing or the model. Otherwise it is not known what made the
@@ -59,6 +61,10 @@ that agents run into the same problems as people.
 - **Few runs are only a hint.** At least three for each setup before trusting a comparison.
 - **Check reports against the log.** They have been honest but not exact. One said hacking works "well over half" of the
   time when it was 27 of 53.
+- **Own folder for each player's scripts.** In round 3 two players wrote a script with the same name and three commands
+  went to the wrong game. They were refused and did no harm, which was luck.
+- **Say nothing about the game while players are playing.** What is written in the main session may be copied to agents as
+  background.
 - **No playing in blind loops.** Both late runs used small scripts which explored and fought without looking at each
   result. It makes a run less comparable with a person.
 
@@ -81,10 +87,43 @@ the start count as finishing.
 | 4 | Agent, round 1 | Relay | 147 | Surface | Died, own missile | 1 |
 | 8 | Agent, round 2 | Labs | 3177 | AI core area | Stopped alive, 39 HP and 6 materials | 1 |
 | 9 | Agent, round 2 | Relay | 4742 | AI core | **Won**, 114 HP and 1 material | 2 |
+| 10 | Opus alone, round 3 | Relay | 3527 | AI core | **Won**, 71 HP and 83 materials | 0 |
+| 11 | Opus alone, round 3 | Relay | 142 | Surface | Died, wolf, 165 materials left | 0 |
+| 10 | Opus & Sonnet, round 3 | Relay | 492 | Relay underground | Died, wolves, 390 materials left | 0 |
+| 11 | Opus & Sonnet, round 3 | Relay | 954 | Relay underground | Died, scout, out of materials | 0 |
 
-All were played by Opus 5.6. Between rounds 1 and 2 three things changed at once: a better briefing, the tool refusing
-missiles which would hit the player, and shooting out of range no longer wasting energy. It is not known how much each
-of them helped.
+Rounds 1 and 2 were played by Opus 5.6. Round 3 had the same game, tool and briefing as round 2. Between rounds 1 and 2
+three things changed at once: a better briefing, the tool refusing missiles which would hit the player, and shooting out
+of range no longer wasting energy. It is not known how much each of them helped.
+
+### One strong player or a strategist with a cheaper player
+
+Round 3. Opus 5.6 played alone, or gave orders to Sonnet 5.6 which gave all the commands. Sonnet reported back at fixed
+points: new area, HP below 60, three enemies, new equipment, or 25 calls.
+
+| | Alone, 10 | Alone, 11 | Pair, 10 | Pair, 11 |
+|---|---|---|---|---|
+| Result | Won | Died on surface | Died in 2nd area | Died in 2nd area |
+| Actions | 3527 | 142 | 492 | 954 |
+| Calls of the tool | 475 | 95 | 69 | 283 |
+| Orders | | | 9 | 18 |
+| Heals, missiles | 15, 19 | 5, 5 | 5, 2 | 12, 4 |
+| Materials picked up | 730 | 0 | 100 | 0 |
+| Cost at API prices | $28.2 | $3.5 | $2.4 | $8.7 |
+
+- **No winner can be named.** Two runs each is only a hint. Alone had both the best and the worst result.
+- **The pair is not much cheaper for the same amount of play.** At 283 calls the pair of seed 11 had cost $8.7 and Opus
+  alone $11.9. At 69 calls the pair was more expensive, $2.4 against $2.0.
+- **Sonnet followed orders well** according to both strategists. The strategist of seed 11 blames mostly its own orders,
+  such as hacking a door at 69 HP which cost 45. That of seed 10 blames both.
+- **Rules made for calm times killed in a crisis.** The heal limit of 60 was too low against three wolves, which took 66 HP
+  during one command. The limit should depend on how many enemies are adjacent.
+- **A strategist sees only what is reported.** That of seed 11 noticed late that the west was unexplored and that materials
+  drained away. Send the whole map when changing areas and give a budget of materials for each.
+- **Starting points differed.** The winner arrived underground next to power gloves, the pair of seed 10 in a closed room
+  with three wolves.
+- The strategist of seed 11 was shown a remark of the author about dying by too many commands at once, at about action
+  730 of 954. It had ordered single commands against ravens already before.
 
 ### Two different ways to get far
 
@@ -109,7 +148,11 @@ merged Skyfarer heavy armor and a merged Skyfarer smart gun as a spare. Total: h
 - **Own explosions.** The most consistent danger of all. With seeds 2-4, 6 of the 10 times when somebody lost 25 HP or
   more during one command it was their own missile or mine.
 - **Position.** Corridors and doorways, where only one enemy reaches the player.
-- **Early upgrades.** The first good weapon or armor starts a snowball.
+- **Early upgrades.** The first good weapon or armor starts a snowball. So also with seed 10: power gloves at action 552.
+- **Several attacks without looking.** Two of the three deaths in round 3. Seed 11 alone sent four hits at once: a wolf took
+  40 and then the remaining 31. The pair of seed 10 shot twice in one command at 66 HP. Same as people do.
+
+Nobody was hit by their own missile in round 3, in 30 missiles. The tool refusing them seems to work.
 
 ## How the game works
 
@@ -223,6 +266,9 @@ By Claude:
 - Auto-move, also by clicking, finds paths with long detours. Auto-explore gave up in 1 of 8 test games before, now in none.
 - Getting started guide: materials do not regenerate, recycling gives components.
 - New games can be started with a seed.
+- After round 3: losing 20 HP or more during `shoot`, `hit` or `missile` skips the rest of the commands. Repeating the last
+  commands of the two deaths by several attacks now stops at 28 and 31 HP. It does not help when they are sent as separate
+  calls without looking, as seed 11 did.
 
 ## Tool
 
@@ -242,6 +288,7 @@ To do, in this order:
 
 Problems found:
 
+- `explore` walks onto traps which it has detected already.
 - `m 5` and `stance off` crash. There is no way to leave a stance other than changing to another.
 - `fight` waits under fire when the line is blocked, and hits adjacent enemies when shooting would be better.
 - `aim` and `missile` disagree in some cases of who is in the way.
@@ -258,10 +305,20 @@ Problems found:
 | 4 | 19 | 71 000 | 2 min |
 | 8 | 455 | 365 000 | 50 min |
 | 9 | 505 | 415 000 | 63 min |
+| 10, alone | 480 | 465 000 | 54 min |
+| 11, alone | 97 | 159 000 | 12 min |
+| 10, pair | 23 + 79 | 96 000 + 128 000 | 11 min |
+| 11, pair | 42 + 302 | 130 000 + 310 000 | 31 min |
+
+Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
 - The engine costs nothing in practice, a turn takes some milliseconds. Thinking costs.
 - The view is small already, about 700 characters. **The number of decisions is what costs.** Over half of the commands
   of seed 3 were single shots, steps, waits and hits. That is why commands with a plan come before a smaller output.
+- **Reading the old conversation again on every call is most of the cost:** $24 of the $28 of seed 10. It grows with the
+  square of the length. Starting over with a short summary, for example in each new area, probably saves more than a
+  cheaper model. Not tested.
+- Round 3 took the 5-hour limit from 1 % to 56 % and the weekly one from 12 % to 19 %, including the main session.
 - Two agents at the same time used a large part of a 5-hour limit on a Pro plan, but only a few percent of the weekly
   one. Games are saved after every call, so nothing is lost if the limit comes in the middle.
 
@@ -273,8 +330,8 @@ Cheaper models:
 - **Models as skill levels.** A small, a mid-size and the best model with the same briefing and seed might correspond to
   the [difficulty levels](#difficulty-levels). An area which demolishes all is probably brutal, one which only the best
   survives is hard but fair. Not known yet, but easy to test, about three runs each.
-- **Cheap one plays, good one plans.** The tool would hand over by fixed rules when it gets dangerous. Only if good
-  players turn out too expensive.
+- **Cheap one plays, good one plans.** Tried in [round 3](#one-strong-player-or-a-strategist-with-a-cheaper-player), with
+  the player handing over by fixed rules. Saves little so far.
 
 Scripted players without any AI are nearly free and right for questions like "how does this change affect the labs over
 500 runs". The simulations which existed before could not answer such, they are one-on-one duels in an empty arena.
