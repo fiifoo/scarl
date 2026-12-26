@@ -16,7 +16,7 @@ in December 2026: how to do it, what it says about the game and what to do next.
 > **Players: do not read this, for your own good.** It has things a player does not know and spoils the playtest. Read
 > only your briefing, `playtests/briefing.md`.
 
-Raw data of the runs is not in git: logs are in `user/play/runs` and saves for practising in `user/play/practice`.
+Raw data of the runs is not in git: logs and reports are in `user/play/runs` and saves for practising in `user/play/practice`.
 
 ## Goal
 
@@ -70,8 +70,27 @@ that agents run into the same problems as people.
 
 ### Knowledge
 
-Knowledge accumulates by playing: every player reports what they learned, a good model checks it and adds it to the
-briefing of the next round. Things known only from the code or data are not added.
+Knowledge accumulates by playing and is passed on in `playtests/briefing.md`. It is updated between rounds, never during
+one:
+
+1. **Before a round:** commit the briefing. Make a folder for each run, `user/play/<run>/`, for its save, log, scripts and
+   report. Mention the commit of the briefing with the results, as a better briefing makes a better player.
+2. **Each player writes its report** to its folder, as the briefing says. Those of rounds 1-3 are next to their logs in
+   `user/play/runs`.
+3. **After all runs of the round,** a good model reads every report and checks the claims against the logs.
+   - Seen by several players or clearly in a log: goes in as a fact.
+   - Seen once: goes in, marked so.
+   - Guesses, and claims which the logs do not support: left out.
+   - Players disagree: count from the logs.
+4. **Only general knowledge.** No coordinates or anything else true for one seed only.
+5. **Nothing known only from the code or data.** The one who updates may know better than the players. Even then a wrong
+   claim is only left out, not corrected, until some player finds out.
+6. **Replace, do not append.** What was proven wrong goes away, and similar things are merged. The briefing is read again on
+   every call, so it should stay around its current length.
+7. **Results go to this document,** knowledge for players to the briefing. The author reviews both in the diff.
+
+With one agent per level, the notes from an agent to the next one belong to that run only. They are used for updating the
+briefing after the round like the reports.
 
 Practice is separate from testing. Late areas are reached rarely, so learning them from full runs is slow. Copies of
 saves from such moments are in `user/play/practice` and players may practise from them. Only full runs from
@@ -312,12 +331,15 @@ Problems found:
 
 Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
-- The engine costs nothing in practice, a turn takes some milliseconds. Thinking costs.
+- The engine costs nothing in practice, a turn takes some milliseconds. The calls of the model cost.
 - The view is small already, about 700 characters. **The number of decisions is what costs.** Over half of the commands
   of seed 3 were single shots, steps, waits and hits. That is why commands with a plan come before a smaller output.
 - **Reading the old conversation again on every call is most of the cost:** $24 of the $28 of seed 10. It grows with the
-  square of the length. Starting over with a short summary, for example in each new area, probably saves more than a
-  cheaper model. Not tested.
+  square of the length, so short runs are cheap and only long ones are a problem.
+- **Long games: one agent per level.** Decided by the author, not tested yet. Usually a shorter run is enough. When not,
+  an agent plays one level, the game is saved and the next agent continues from there with a fresh context. The save has
+  the state of the game but not what the player knows, so each agent also leaves a short note to the next one: what it
+  learned, what is unexplored and what it was planning. It is still one life.
 - Round 3 took the 5-hour limit from 1 % to 56 % and the weekly one from 12 % to 19 %, including the main session.
 - Two agents at the same time used a large part of a 5-hour limit on a Pro plan, but only a few percent of the weekly
   one. Games are saved after every call, so nothing is lost if the limit comes in the middle.
@@ -350,7 +372,6 @@ Scripted players without any AI are nearly free and right for questions like "ho
 ## Next
 
 1. Improve the tool as above.
-2. Update the briefing with what seeds 8 and 9 learned by playing.
-3. Play the same seed and briefing with a small, a mid-size and the best model.
-4. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
-   with.
+2. Play the same seed and briefing with a small, a mid-size and the best model.
+3. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
+   with. Full runs with [one agent per level](#token-usage).

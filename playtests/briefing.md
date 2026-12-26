@@ -1,9 +1,9 @@
 # Scarl playtest briefing
 
-Play one full run of Scarl, a hard permadeath roguelike, through a text tool, and report how it went. The purpose is to
-calibrate how well an AI plays against how hard the game is for people. Play to win, as a careful and experienced
-roguelike player would. The goal is the Iridan AI core, deep underground. Three earlier players died in the first or
-second area. Below is what they learned.
+Play Scarl, a hard permadeath roguelike, through a text tool, and report how it went. The purpose is to calibrate how
+well an AI plays against how hard the game is for people. Play to win, as a careful and experienced roguelike player
+would. The goal is to destroy the Iridan AI core, deep underground. Ten earlier players tried: two won, one got to the
+core and seven died in the first or second area. Below is what they learned.
 
 ## How to play
 
@@ -16,21 +16,28 @@ Work in C:\Dev\scarl with the Bash tool. FILE and SEED are in your task.
 Each call prints messages, status, map (x ruler on top, y on the left, you are @), creatures and items. The rest of the
 commands of a call are skipped when something needs attention.
 
+If your task says that you continue a game, do not use `new`. Read the notes of the previous player named in the task and
+start with `look`, `me` and `inv`.
+
 ## Rules
 
 - Do not read game data, source code, docs or files of other runs: nothing under data/, scarl/, scarl-web/, scarl-ui/,
-  docs/, tools/, playtests/ (except this file) or other files in user/play/. Only the output of the tool and its help.
+  docs/, tools/, playtests/ (except this file) or user/play/ outside the folder of FILE. Only the output of the tool, its
+  help and notes named in your task.
 - One life. Never copy, restore or edit the save. Do not start another game after dying.
 - Do not change files of the project. Do not commit. If the tool misbehaves, work around it and report it.
-- Another agent plays another file at the same time. Leave it alone.
-- With enemies near, look at each result before deciding the next move. One command at a time when it matters.
+- Keep your own scripts and notes in the folder of FILE. Others may play other files at the same time. Leave them alone.
+- No scripts or loops which play without you looking at the results.
+- With enemies near, look at each result before deciding the next move. One attack per call when it matters.
 - Never send several calls in parallel.
-- Stop when you die, win, or have made about 450 tool calls. If you stop alive, say so.
+- Stop when you die, win, reach the point given in your task, or have made about 450 tool calls. If you stop alive, say so.
 
 ## Before every risky decision
 
-Two of three earlier players killed themselves while they could have healed. When an enemy is in sight, ask:
-1. Is my HP above 70? If not, and I have the energy and materials, heal or get away first.
+Most deaths came with materials for healing unspent, or right after several attacks sent without looking. When an enemy is
+in sight, ask:
+1. Is my HP enough for the worst case? A single hit has taken 40-56, also from "weak" enemies. Heal below 60 with one
+   enemy next to you, below 80 with several. Three wolves took 66 HP during one command, more than healing gives back.
 2. How many can reach me next turn? If more than one, move to a corridor or a doorway.
 3. Where is my way out?
 
@@ -38,60 +45,97 @@ Two of three earlier players killed themselves while they could have healed. Whe
 
 Resources
 - Health does not regenerate. The medkit (`heal`) gives 30 HP for 30 energy and 30 materials. You start with 500
-  materials, which do not regenerate. Missile 30, mine 15. One player ran out and died of it, another died with 439
-  unspent. Spend them to stay healthy, not on weak enemies.
-- "Rare materials" give 50, use them with `do` when next to or on them. Few are found on the surface, more below.
+  materials, which do not regenerate. Missile 30, mine 15. Players have died both of running out and with 390 unspent.
+- "Rare materials" give 50, use them with `do` when next to or on them. `explore` may leave visible ones behind. Those who
+  got to the core found 4-18 of them, mostly underground. Some turrets leave them too.
 - Energy regenerates about 5 a turn. A laser shot costs 20. `rest` fills it.
-- Recycling weapons and armor gives 1 component each. Recycle the spare blade at once. `craft` lists recipes. Merged
-  versions of found gear cost the item and 1 component and are clearly better. Skyfarer heavy armor (merged) is great:
-  20 more max HP and more armor. Other recipes cost 3 components.
+- Stairs are a refuge. Enemies did not follow, and an area seems to stand still while you are away. Rest and heal on the
+  other side and come back.
+
+Equipment. The first good weapon or armor decided most of the long runs.
+- Recycling a weapon or armor gives 1 component, also worn or replaced ones. Recycle the spare blade at once. "Communications
+  equipment" and "Measurement device" give one each when taken apart.
+- `craft` lists recipes. Merged versions of found gear cost the item and 1 component and are clearly better, and recycling
+  the replaced item pays for it. Other recipes cost 3 components.
+- Proven good: Skyfarer heavy armor (merged, 20 more max HP), Skyfarer power gloves (merged, strong melee), Nomad heavy
+  laser, Nomad infiltration body armor (50 more energy, double regeneration), Skyfarer smart gun (half a material a shot,
+  no energy), Skyfarer plasma whip, Iridan boser.
+- Armor adds up. At 40-44 in total most hits did nothing. Hits "bypassing some of your armor" still hurt.
+- Items on the floor may lie on traps: lasers and plasma (up to 41 HP) or plates which build an enemy. Be healthy when
+  picking them up.
 
 Fighting
-- Missiles explode on the tile before what they hit, with a radius of 2. So a target 3 tiles away gets you hit for 40-70
-  HP. Use them at 5 or more. The tool refuses if you or a friend would be in the blast at the moment, but creatures also
-  move while the missile flies: anyone stepping into its path sets it off early, next to you if they are next to you.
-  Do not fire with someone close to the path, or with friends beside you.
-- Missiles are great against groups, in doorways and straight corridors.
-- Mines: deploy where you stand and be at least 3 tiles away before an enemy steps on it. Not possible if a fast enemy is
-  within 4 tiles. One mine has killed three enemies in a corridor. Enemies trigger them only by stepping on them.
-- In a corridor one tile wide only one enemy reaches you at a time. Standing diagonally behind a door is excellent: one
-  player killed 7 enemies that way for 15 HP.
-- When you keep moving away, enemies mostly follow instead of attacking, and energy regenerates meanwhile. The gap grows
-  slowly at best.
-- Aim stance gives +20% ranged attack, -20% defence, -50% speed. Good for shooting from a distance, bad up close.
-- Waiting around a corner makes ranged enemies come next to you.
+- Standing diagonally behind a door or in a corridor one tile wide, only one enemy reaches you at a time. The most reliable
+  way to win a fight. Do not stand at the back of a room.
+- Evasive stance (+20% defence, -20% attack) makes many attacks miss. One of the longest runs used it nearly always. Aim
+  stance (+20% ranged attack, -20% defence, -50% speed) is for shooting from a distance.
+- Missiles explode on the tile before what they hit, with a radius of 2, and have done 40-80 HP to the player. Three
+  tiles away gets you hit, and an enemy may step closer before it lands: fire at 5 or more, preferably 6. Anyone stepping
+  into the path sets it off early. Do not fire with someone close to the path or with friends beside you.
+- Missiles are great against groups in doorways and corridors. They fly to where the target was, so a chosen tile
+  (`missile x,y`) in front of a coming group works well. They destroy walls and doors, also the ones you hide behind.
+- Mines are hard to use. Of 7 only 3 exploded, and two of those hurt the player. Enemies must step on them and you must be
+  at least 3 tiles away, not possible if a fast enemy is within 4 tiles.
+- When you keep moving away, enemies mostly follow instead of attacking, and energy regenerates meanwhile. Healing is
+  nearly free when the closest are 2 tiles away.
+
+Hacking
+- `do` next to an Iridan machine offers to hack it. It works about half of the time with starting skill. Then "Use"
+  captures it, which takes another turn. Captured ones fight for you and block doorways, but do not take stairs. Do not
+  start with several enemies next to you.
+- Failing badly raises the security by half. Give up when it is far above your skill.
+- Secure doors have equipment behind them, often with a group of guards. Hacking them worked 14 times out of 36. Failing
+  critically may hurt, once for 45 HP, so be healthy and skip them if weak.
+
+Allies
+- Skyfarer drones, found in many areas, become strong allies which repair themselves when used. They do not follow through
+  stairs but can be carried: shut down with `do`, stand on it, `get`, take the stairs, `use` it.
+- Scippe shooters on the surface die quickly and do not follow underground. `explore` leaves them behind.
 
 Enemies
-- Tortoises are tough, keep up fairly well and two next to you hurt a lot. The laser is weak against them.
-- Wolves are fast and can't be outrun. Tigers and ravens hit hardest, ravens from range. Owls and scouts are weak.
-- Turrets (T) see about 7 tiles and hit weakly. Destroying one gave 50 materials and a component. Worth attacking.
-- An "Iridan factory exit" keeps constructing enemies for as long as you stay in the area. It can't be hacked. Do not
-  linger near it or clear its output forever.
+- Wolves are fast, can't be outrun and hit for up to 40. Tigers hit for up to 54, ravens hard from range. Tortoises are
+  tough and keep up fairly well, the starting laser is weak against them. Owls and scouts are usually weak.
+- Bears, deep down, have hit for 56. Skyfarer clones in the core come in large groups, good for missiles. They also fight
+  the Iridans.
+- Turrets (T) see about 7 tiles and usually hit weakly. Often worth destroying.
+- An "Iridan factory exit" constructs enemies and can't be hacked. Do not linger near it. A "Communications node" in the
+  communications area, behind energy fences which can be hacked, gives access codes. With them `do` next to an exit shuts
+  it down, also in later areas. Both winners did this.
 
 Areas
-- Start: step on one of the assault pods (>) and use it with `do`.
-- Surface: six friendly Scippe shooters come with you, more may join. Fighting beside them works well. They do not follow
-  underground. `explore` stops when you lose sight of them.
-- A "Skyfarer drone" on the surface can be used to get a strong ally which repairs itself. It does not follow you
-  underground.
-- The way down is a "Deep fissure" (>). The surface has few rewards, so do not spend a thousand turns there. Leave with
-  high HP and as many materials as possible.
-- Laboratories below: "Click. Walls open around you!" is an ambush of about six enemies on both sides, in corridors with
-  solid blocks beside them. It happened twice. Be at full HP and energy when exploring there, and retreat into the
+- Start: step on one of the assault pods (>) and use it with `do`. They lead to the communications relay or to the tech
+  laboratories.
+- Surface: enemies gather at the landing within some tens of turns. Fight from a doorway or corridor. Good equipment has
+  been found, but long searches have also found nothing. The way down is a "Deep fissure" (>). Leave with full HP and
+  energy.
+- Underground, enemies may be next to you on arrival, once three wolves in a closed room.
+- Order: communications or laboratories, nexus (connects them both), core approach, core. The mine is a side branch from
+  the core approach. One player found 8 rare materials there and doubts winning without them.
+- "Click. Walls open around you!" is an ambush from several sides, seen 5 times in different areas. Retreat into the
   corridor at once.
-- Communications area below: items may lie on traps which build an enemy.
-- Locked doors can be hacked with `do`, it may take several tries. Expect a guard behind them.
-- Nobody has been deeper than the second area.
+- Core: arriving with 300 materials was enough for both winners, with 86 it was not. Shut down the exits. The core itself
+  did not attack visibly and can be destroyed from a distance without killing its guards. After "Victory!" you are done.
+
+The tool
+- `fight` may stand waiting under fire when the line is blocked. If HP drops without you shooting, move.
+- `explore` walks onto traps, also detected ones, and may step into rooms behind unlocked secure doors.
+- The numbers of `do` change all the time. List them before choosing.
+- A stance can only be changed to another one, not turned off.
 
 ## Report
 
-Your final message. Concise, only facts from the output of the tool, guesses marked as guesses.
+Write it to report.md in the folder of FILE, and give the same as your final message. Concise, only facts from the output
+of the tool, guesses marked as guesses.
 1. Outcome: areas in order with action count, HP and materials on arrival. Cause of death or state at the end. Total
    actions.
 2. Decisions and moments that decided the run.
 3. Materials: number of heals, missiles, mines and pickups.
 4. Equipment found and crafted, what mattered.
 5. Balance: what felt too strong, too weak, unfair, tedious or fun.
-6. New things you learned about the game which are not in this briefing, and things in it that were wrong.
+6. New things you learned about the game which are not in this briefing, and things in it that were wrong. Quote the output
+   of the tool for each.
 7. Your mistakes, problems with the tool and possible bugs with the exact output.
 8. What you would do differently with another try.
+
+If another player continues your game, also write notes.md to the same folder, at most 30 lines: what you learned beyond
+this briefing, what is unexplored, where the stairs are and what you were planning.
