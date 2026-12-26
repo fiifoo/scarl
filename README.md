@@ -14,6 +14,7 @@ Scala.js and runs in a Web Worker. Saves are kept in the browser (IndexedDB). No
 | `scarl-admin/` | Data editor (React). |
 | `ui-kit/` | Base styles and widgets (buttons, navs, tabs, dialog) shared by both frontends. |
 | `tools/` | Vite helpers shared by both frontends, handling of game texts, playing as text. |
+| `playtests/` | Briefing of AI players. |
 | `data/` | Game data: `data.json`, its texts in `texts.json`, `simulations.json`. |
 
 ## Requirements
@@ -58,6 +59,8 @@ node tools/play.js user/play/test.json help                  # lists commands
 ```
 
 Commands and their outcomes are logged to `user/play/test.json.log`. The same seed and commands give the same game.
+
+Results of AI players are in `docs/playtesting.md`, which spoils the game. Their briefing is `playtests/briefing.md`.
 
 ## Deployment
 
