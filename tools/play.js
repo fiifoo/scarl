@@ -912,6 +912,12 @@ const renderCell = x => {
         return '#'
     }
 
+    // Impassable terrain as the UI shows it, the rest is floor.
+    const terrain = x.terrain && kinds.terrains.get(x.terrain.kind)
+    if (terrain?.impassable) {
+        return terrain.display
+    }
+
     return x.terrain ? '.' : ' '
 }
 

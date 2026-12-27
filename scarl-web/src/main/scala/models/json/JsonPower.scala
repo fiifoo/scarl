@@ -11,6 +11,7 @@ object JsonPower {
   lazy private implicit val communicationIdFormat = JsonCommunication.communicationIdFormat
   lazy private implicit val conditionFormat = JsonCondition.conditionFormat
   lazy private implicit val dispositionFormat = JsonFaction.dispositionFormat
+  lazy private implicit val factionIdFormat = JsonFaction.factionIdFormat
   lazy private implicit val goalIdFormat = JsonGoal.goalIdFormat
   lazy private implicit val sharedKeyFormat = JsonItemKey.sharedKeyFormat
   lazy private implicit val kindIdFormat = JsonKind.kindIdFormat
@@ -26,6 +27,7 @@ object JsonPower {
   lazy private implicit val deathFormat = Json.format[DeathPower]
   lazy private implicit val explodeFormat = Json.format[ExplodePower]
   lazy private implicit val factionDispositionFormat = Json.format[FactionDispositionPower]
+  lazy private implicit val factionsDispositionFormat = Json.format[FactionsDispositionPower]
   lazy private implicit val factionStrategyFormat = Json.format[FactionStrategyPower]
   lazy private implicit val maybeCreatureFormat = Json.format[MaybeCreaturePower]
   lazy private implicit val maybeItemFormat = Json.format[MaybeItemPower]
@@ -50,6 +52,7 @@ object JsonPower {
       case "DeathPower" => data.as[DeathPower]
       case "ExplodePower" => data.as[ExplodePower]
       case "FactionDispositionPower" => data.as[FactionDispositionPower]
+      case "FactionsDispositionPower" => data.as[FactionsDispositionPower]
       case "FactionStrategyPower" => data.as[FactionStrategyPower]
       case "MaybeCreaturePower" => data.as[MaybeCreaturePower]
       case "PartyPower" => data.as[PartyPower]
@@ -67,6 +70,7 @@ object JsonPower {
       case power: DeathPower => deathFormat.writes(power)
       case power: ExplodePower => explodeFormat.writes(power)
       case power: FactionDispositionPower => factionDispositionFormat.writes(power)
+      case power: FactionsDispositionPower => factionsDispositionFormat.writes(power)
       case power: FactionStrategyPower => factionStrategyFormat.writes(power)
       case power: MaybeCreaturePower => maybeCreatureFormat.writes(power)
       case power: PartyPower => partyFormat.writes(power)

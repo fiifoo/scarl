@@ -11,7 +11,8 @@
 - [Building](#building) and [Playtesting](#playtesting): how to get there.
 - [Risks](#risks): what may turn out wrong.
 
-Status: planned, nothing built. Numbers are starting values for the first playtest.
+Status: built, not playtested. Numbers are starting values for the first playtest. What was settled while building is in
+[As built](#as-built).
 
 How the claims were checked: *code* is read from the engine, *exact* is calculated from its rules, *logs* are the 19 logs
 of seeds 2-15, *model* is a Monte Carlo of melee exchanges with the same rules, and *prototype* was run in the real engine
@@ -84,7 +85,7 @@ As with the Iridan scenario, this is separate from the campaign and decides noth
 2. **Wealth is capped.** Materials are at most 300 and start there. Pickups are 25 instead of 50, more of them, and their number
    in an area is guaranteed. Nobody arrives at the end with 500, and nobody is ruined by bad luck.
 3. **No free upgrades.** Starting equipment can't be recycled and nothing is merged. Everything crafted costs 3 components.
-   There are enough for about four upgrades out of eleven.
+   There are enough for about four upgrades out of twelve.
 4. **Equipment is a trade.** Every piece gives up something the starting one has. See [Equipment](#equipment).
 5. **Armor and defence are not enough alone.** Ushers disorient, polyps immobilize, spitters burn, and bailiffs attack above
    the defence of the player, so they bypass armor often. Those which do damage are weak, strength 10, for the reason above.
@@ -295,7 +296,7 @@ What to change if it is off, in this order, one at a time:
 
 ### Changes to code
 
-1. **A power which sets the disposition between two named factions.** The existing one uses the factions of the one using it and the
+1. **A power which sets the disposition between two named factions**, `FactionsDispositionPower`. The existing one uses the factions of the one using it and the
    target, which are the same when a creature dies. Needed for ending the fight when the Keeper dies. The effect behind it exists. A
    new class and its JSON format, nothing existing changes.
 2. **`tools/play.js` draws impassable terrain with its own character.** Now everything is `.`, and players of the tool would not see
@@ -312,9 +313,25 @@ What to change if it is off, in this order, one at a time:
   are in required templates.
 - A script for making the data is fine, but only the data is committed.
 
+### As built
+
+- **Composition is fixed, layout is not.** Each area has a fixed set of rooms and lakes with fixed contents, and the seed decides
+  where they are, how they are turned and where in them things lie. The kinds of equipment are random.
+- **Storage doors** in the pump halls, the stacks and the cold store are locked bulkheads with security 30, and nothing happens on a
+  failed hack. There is no key for them.
+- **The trap of the pump halls** is in the room of the pump control. A plate behind its door brings a bulkhead down. It is
+  opened by a button in the same room, by using the control or by hacking, so nobody is stuck there.
+- **Ambush of the stacks:** two porters, an usher and a bailiff when drained, and a lamplighter instead of one porter when flooded.
+- **Cradle:** a chamber with a ring of six rooms around it, inside the area. None of its doors is locked. Sea life attacks from the start too, so that what comes from the vent finds the player.
+- **The second form** also attacks from 4 tiles away with the same numbers.
+- **The greeting** in the last airlock comes from a hidden speaker in the floor in front of the door, as nobody can be there.
+- **Decoys work** when placed before anyone has seen the player: a porter went for one first and destroyed it in a few turns.
+- **Allies after the end:** everybody becomes neutral, also the two factions to each other. The tool calls them friendly.
+- **One way** means that nothing at the arrival can be used to go back.
+
 ### Tests
 
-A spec like `CampaignSpec`:
+`ArchiveSpec`, takes about 75 seconds. The last point is checked with a script against git, not in the spec.
 
 - Every area is generated with 50 seeds without failing.
 - Everything is reachable from the arrival, counting locked doors as open and water as blocked. Water may cut an area in two, which

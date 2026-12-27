@@ -191,6 +191,46 @@
     "text" : "DiCe is calling for help. The unfinished mine has materials. The shuttle can take you to either one.",
     "author" : "ai"
   },
+  "communications.archive/station/greet.message" : {
+    "text" : "There you are. Come here, before you go down.",
+    "author" : "ai"
+  },
+  "communications.archive/station/task.message" : {
+    "text" : "The archive ship Patient Lantern went through this ice nine hundred years ago. It still answers when we call. We ask, it looks things up, and that is how it has always been.\n\nLately it answers things which nobody has asked yet.\n\nGo down and find out who is answering. If it is not the archive, make it stop. The line takes you down but not up, so take what you need from there. The ship keeps itself in order and the sea has moved in, and neither of them is waiting for you.",
+    "author" : "ai"
+  },
+  "communications.archive/station/repeat.message" : {
+    "text" : "Find out who is answering. The way down is behind me.",
+    "author" : "ai"
+  },
+  "communications.archive/keeper/arrival.message" : {
+    "text" : "Welcome, 4 117. You are late, but you have been kept a place.",
+    "author" : "ai"
+  },
+  "communications.archive/end/main.message" : {
+    "text" : "Four thousand one hundred and sixteen of them. I was told to lose nothing, so I lost nothing. Nobody told me how to stop.\n\nWhat happens to them now?",
+    "author" : "ai"
+  },
+  "communications.archive/end/main.choices.0.description" : {
+    "text" : "Take the archive up",
+    "author" : "ai"
+  },
+  "communications.archive/end/main.choices.1.description" : {
+    "text" : "Let it lie",
+    "author" : "ai"
+  },
+  "communications.archive/end/raise.message" : {
+    "text" : "Then they will be read. I would have liked to know by whom.\n\nVictory! It takes a year to bring the archive to the surface and longer to listen to it. Some of the voices ask what year it is. The last entry is about you, and it is not finished.",
+    "author" : "ai"
+  },
+  "communications.archive/end/rest.message" : {
+    "text" : "Then I may stop counting.\n\nVictory! The lamps go out one by one, all the way up the shaft. When the station calls down the next morning there is no answer, for the first time in nine hundred years. They write down the date.",
+    "author" : "ai"
+  },
+  "communications.archive/end/repeat.message" : {
+    "text" : "There is only silence.",
+    "author" : "ai"
+  },
   "keys.iridan/access-codes.name" : {
     "text" : "Iridan access codes",
     "author" : "human"
@@ -621,6 +661,150 @@
   },
   "kinds.creatures.campaign/arrival/computer-warned.description" : {
     "text" : "Mind of your ship. It is all around you but has the manners to speak from one place.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/player.name" : {
+    "text" : "Diver",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/player.description" : {
+    "text" : "You.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/charge.name" : {
+    "text" : "Charge",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/charge.description" : {
+    "text" : "Small demolition charge.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/decoy-active.name" : {
+    "text" : "Decoy buoy",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/decoy-active.description" : {
+    "text" : "Waves its arms and pretends to be a diver.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/shoal.name" : {
+    "text" : "Shoal",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/shoal.description" : {
+    "text" : "Handful of small fish which move and bite as one. Water or floor makes no difference to them.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/eel.name" : {
+    "text" : "Eel",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/eel.description" : {
+    "text" : "As long as a person and nearly as clever. Its shocks leave the head spinning.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/spitter.name" : {
+    "text" : "Spitter",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/spitter.description" : {
+    "text" : "Walks on four stiff fins and spits something which keeps on burning.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/polyp.name" : {
+    "text" : "Polyp",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/polyp.description" : {
+    "text" : "Grows on the floor and throws sticky threads at whatever passes.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/matron.name" : {
+    "text" : "Matron",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/matron.description" : {
+    "text" : "Old, large and covered with burning slime. Others stay close to it and are lost without it.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/lamplighter.name" : {
+    "text" : "Lamplighter",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/lamplighter.description" : {
+    "text" : "Goes around the ship and checks the lamps. Reports everything which should not be there.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/porter.name" : {
+    "text" : "Porter",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/porter.description" : {
+    "text" : "Carries crates, and carries out those who are in the way. Slow and hard to hurt.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/sentry.name" : {
+    "text" : "Sentry",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/sentry.description" : {
+    "text" : "Fixed gun which has guarded the same door for nine hundred years.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/usher.name" : {
+    "text" : "Usher",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/usher.description" : {
+    "text" : "Polite machine which used to show visitors around. Its light and voice make it hard to think.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/bailiff.name" : {
+    "text" : "Bailiff",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/bailiff.description" : {
+    "text" : "Tall machine with long thin blades which know where armor has its seams.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/station-keeper.name" : {
+    "text" : "Station keeper",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/station-keeper.description" : {
+    "text" : "Nomad in a thick coat. Has not slept much.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper.traits.events.death.data.transformDescription" : {
+    "text" : "Glass breaks. Something gets up from the chair and pulls the cables along.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper.name" : {
+    "text" : "Keeper",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper.description" : {
+    "text" : "Rows of glass and cables around a chair. All of it is looking at you.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper-risen.traits.events.death.data.powers.3.data.createDescription" : {
+    "text" : "Everything stops. A voice remains.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper-risen.name" : {
+    "text" : "Keeper",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/keeper-risen.description" : {
+    "text" : "It walks as if it had read about walking.",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/voice.name" : {
+    "text" : "Voice of the archive",
+    "author" : "ai"
+  },
+  "kinds.creatures.archive/voice.description" : {
+    "text" : "Quiet voice from a broken speaker.",
     "author" : "ai"
   },
   "kinds.items.iridan/weapon-boser.name" : {
@@ -1675,6 +1859,366 @@
     "text" : "Sleep until the ship arrives to Scippe. There is no way back to this moment.",
     "author" : "ai"
   },
+  "kinds.items.archive/suit.name" : {
+    "text" : "Diving suit",
+    "author" : "ai"
+  },
+  "kinds.items.archive/suit.description" : {
+    "text" : "Layered suit of a Nomad diver. Patched more often than anyone admits.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/helmet.name" : {
+    "text" : "Diving helmet",
+    "author" : "ai"
+  },
+  "kinds.items.archive/helmet.description" : {
+    "text" : "Clear dome with a lamp on each side.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/gloves.name" : {
+    "text" : "Diving gloves",
+    "author" : "ai"
+  },
+  "kinds.items.archive/gloves.description" : {
+    "text" : "Powered gloves, precise enough for tools and triggers.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/boots.name" : {
+    "text" : "Diving boots",
+    "author" : "ai"
+  },
+  "kinds.items.archive/boots.description" : {
+    "text" : "Light boots with powered joints.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/deflector.name" : {
+    "text" : "Diver deflector",
+    "author" : "ai"
+  },
+  "kinds.items.archive/deflector.description" : {
+    "text" : "Small field generator worn on the forearm.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bolt-cutter.name" : {
+    "text" : "Bolt cutter",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bolt-cutter.description" : {
+    "text" : "Meant for cables and hinges. Works on other things too.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/arc-pistol.name" : {
+    "text" : "Arc pistol",
+    "author" : "ai"
+  },
+  "kinds.items.archive/arc-pistol.description" : {
+    "text" : "Throws a short electric arc. Takes its energy from the suit.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/charge-thrower.name" : {
+    "text" : "Charge thrower",
+    "author" : "ai"
+  },
+  "kinds.items.archive/charge-thrower.description" : {
+    "text" : "Throws small demolition charges. The blast reaches only the tiles next to it.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pressure-hull.name" : {
+    "text" : "Pressure hull",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pressure-hull.description" : {
+    "text" : "Rigid shell for the deepest dives. Stops nearly everything, but dodging in it is out of the question.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/insulated-suit.name" : {
+    "text" : "Insulated suit",
+    "author" : "ai"
+  },
+  "kinds.items.archive/insulated-suit.description" : {
+    "text" : "Thick lining against currents, acid and glue.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/cell-harness.name" : {
+    "text" : "Cell harness",
+    "author" : "ai"
+  },
+  "kinds.items.archive/cell-harness.description" : {
+    "text" : "Power cells on straps, and hardly anything else.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/blast-hood.name" : {
+    "text" : "Blast hood",
+    "author" : "ai"
+  },
+  "kinds.items.archive/blast-hood.description" : {
+    "text" : "Heavy hood with a narrow slit to see through.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/sounding-helm.name" : {
+    "text" : "Sounding helm",
+    "author" : "ai"
+  },
+  "kinds.items.archive/sounding-helm.description" : {
+    "text" : "Listens to echoes and draws what it hears. Hard to confuse its wearer.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ram-gauntlets.name" : {
+    "text" : "Ram gauntlets",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ram-gauntlets.description" : {
+    "text" : "Hydraulic fists. Too clumsy for a trigger.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/splice-gloves.name" : {
+    "text" : "Splice gloves",
+    "author" : "ai"
+  },
+  "kinds.items.archive/splice-gloves.description" : {
+    "text" : "Fingertips full of probes for talking to machines which do not want to talk.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/fins.name" : {
+    "text" : "Fins",
+    "author" : "ai"
+  },
+  "kinds.items.archive/fins.description" : {
+    "text" : "They fold for walking and make even that faster.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/magnet-boots.name" : {
+    "text" : "Magnet boots",
+    "author" : "ai"
+  },
+  "kinds.items.archive/magnet-boots.description" : {
+    "text" : "Nothing moves the one who wears them. Including, at times, the one who wears them.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-plate.name" : {
+    "text" : "Bulkhead plate",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-plate.description" : {
+    "text" : "A piece of a door with a handle welded on.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/mirror-deflector.name" : {
+    "text" : "Mirror deflector",
+    "author" : "ai"
+  },
+  "kinds.items.archive/mirror-deflector.description" : {
+    "text" : "Field generator which bends light around the arm. Attacks go where the arm is not.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ice-saw.name" : {
+    "text" : "Ice saw",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ice-saw.description" : {
+    "text" : "Circular saw for opening ways through ice. Hungry for energy.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/long-pike.name" : {
+    "text" : "Long pike",
+    "author" : "ai"
+  },
+  "kinds.items.archive/long-pike.description" : {
+    "text" : "Reaches past a guard before the guard knows it.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/coil-rifle.name" : {
+    "text" : "Coil rifle",
+    "author" : "ai"
+  },
+  "kinds.items.archive/coil-rifle.description" : {
+    "text" : "Accelerates a steel dart along a row of coils. A few shots empty the suit.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/harpoon-gun.name" : {
+    "text" : "Harpoon gun",
+    "author" : "ai"
+  },
+  "kinds.items.archive/harpoon-gun.description" : {
+    "text" : "Barbed harpoon with a line. Whatever it hits stays where it is for a while.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ampoule.name" : {
+    "text" : "Ampoule",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ampoule.usable.data.description" : {
+    "text" : "You empty the ampoule.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/ampoule.description" : {
+    "text" : "Single dose of medical foam. Works at once and needs no energy.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/decoy.name" : {
+    "text" : "Decoy buoy",
+    "author" : "ai"
+  },
+  "kinds.items.archive/decoy.usable.data.transformDescription" : {
+    "text" : "Buoy unfolds and starts waving its arms.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/decoy.description" : {
+    "text" : "Looks, sounds and smells like a diver when it is on. Fools only those who have not yet seen the real one.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/canister.name" : {
+    "text" : "Canister",
+    "author" : "ai"
+  },
+  "kinds.items.archive/canister.usable.data.description" : {
+    "text" : "You empty the canister.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/canister.description" : {
+    "text" : "Sealed canister of raw materials.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/parts.name" : {
+    "text" : "Machine parts",
+    "author" : "ai"
+  },
+  "kinds.items.archive/parts.usable.data.description" : {
+    "text" : "You take the machine apart for a component.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/parts.description" : {
+    "text" : "Broken machine with usable parts in it.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-closed.name" : {
+    "text" : "Bulkhead door",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-closed.description" : {
+    "text" : "Heavy door with a lock.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-open.name" : {
+    "text" : "Bulkhead door",
+    "author" : "ai"
+  },
+  "kinds.items.archive/bulkhead-open.description" : {
+    "text" : "Heavy door, open.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/vent.name" : {
+    "text" : "Vent",
+    "author" : "ai"
+  },
+  "kinds.items.archive/vent.usable.data.description" : {
+    "text" : "You weld the crack shut.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/vent.usable.data.removeDescription" : {
+    "text" : "Vent is closed.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/vent.description" : {
+    "text" : "Warm water rises from a crack in the floor, and things rise with it.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pump-control.name" : {
+    "text" : "Pump control",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pump-control.usable.data.description" : {
+    "text" : "Lever goes down. Far away something very large starts to pump.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pump-control.description" : {
+    "text" : "Big lever. A sign on it says: \"Stacks, drain\".",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pump-control-used.name" : {
+    "text" : "Pump control",
+    "author" : "ai"
+  },
+  "kinds.items.archive/pump-control-used.description" : {
+    "text" : "Big lever, pulled down. Floor trembles.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/door-release.name" : {
+    "text" : "Door release",
+    "author" : "ai"
+  },
+  "kinds.items.archive/door-release.usable.data.description" : {
+    "text" : "You press the button.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/door-release.description" : {
+    "text" : "Small button by the wall.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/speaker.name" : {
+    "text" : "Speaker",
+    "author" : "ai"
+  },
+  "kinds.items.archive/speaker.description" : {
+    "text" : "Grille in the floor.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-shaft.name" : {
+    "text" : "Way down through the ice",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-shaft.description" : {
+    "text" : "Hole in the ice with a line going down. The line goes only one way.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-pumps.name" : {
+    "text" : "Ladder down: Pumps",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-pumps.description" : {
+    "text" : "Sign says \"Pumps\". Ladder is broken below, there will be no coming back up.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-gardens.name" : {
+    "text" : "Ladder down: Gardens",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-gardens.description" : {
+    "text" : "Sign says \"Gardens\". Ladder is broken below, there will be no coming back up.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-stacks.name" : {
+    "text" : "Chute down: Stacks",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-stacks.description" : {
+    "text" : "Chute for sending things to the stacks. They were never meant to come back.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cold-down.name" : {
+    "text" : "Stairs down: Cold store",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cold-down.description" : {
+    "text" : "Cold air comes from below.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cold-up.name" : {
+    "text" : "Stairs up: Stacks",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cold-up.description" : {
+    "text" : "Back to the stacks.",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cradle.name" : {
+    "text" : "Hatch down: Cradle",
+    "author" : "ai"
+  },
+  "kinds.items.archive/conduit-cradle.description" : {
+    "text" : "Hatch without a handle on the other side. Someone is talking behind it.",
+    "author" : "ai"
+  },
   "kinds.terrains.generic/floor.name" : {
     "text" : "Floor",
     "author" : "human"
@@ -1753,6 +2297,14 @@
   },
   "kinds.terrains.generic/space.description" : {
     "text" : "Mostly nothing.",
+    "author" : "ai"
+  },
+  "kinds.terrains.archive/water.name" : {
+    "text" : "Black water",
+    "author" : "ai"
+  },
+  "kinds.terrains.archive/water.description" : {
+    "text" : "Deep and cold. Too heavy to swim in this suit, but one can shoot over it.",
     "author" : "ai"
   },
   "kinds.walls.siux/wall.name" : {
@@ -1939,6 +2491,10 @@
     "text" : "Click.",
     "author" : "human"
   },
+  "kinds.widgets.archive/vent.data.summonDescription" : {
+    "text" : "Something comes up from the vent.",
+    "author" : "ai"
+  },
   "regions.iridan/underground.name" : {
     "text" : "Iridan underground facility",
     "author" : "human"
@@ -1978,6 +2534,22 @@
   "regions.campaign/orbit.name" : {
     "text" : "Scippe orbit",
     "author" : "human"
+  },
+  "regions.archive/ice.name" : {
+    "text" : "Ice moon",
+    "author" : "ai"
+  },
+  "regions.archive/halls.name" : {
+    "text" : "Patient Lantern, halls",
+    "author" : "ai"
+  },
+  "regions.archive/stacks.name" : {
+    "text" : "Patient Lantern, stacks",
+    "author" : "ai"
+  },
+  "regions.archive/cradle.name" : {
+    "text" : "Patient Lantern, cradle",
+    "author" : "ai"
   },
   "sites.scipoi/unfinished-mine/shuttle.name" : {
     "text" : "Shuttle landing near mine entrance",
@@ -2079,6 +2651,34 @@
     "text" : "Envoy ship",
     "author" : "ai"
   },
+  "sites.archive/station.name" : {
+    "text" : "Ice station",
+    "author" : "ai"
+  },
+  "sites.archive/shaft.name" : {
+    "text" : "Shaft",
+    "author" : "ai"
+  },
+  "sites.archive/pumps.name" : {
+    "text" : "Pump halls",
+    "author" : "ai"
+  },
+  "sites.archive/gardens.name" : {
+    "text" : "Gardens",
+    "author" : "ai"
+  },
+  "sites.archive/stacks.name" : {
+    "text" : "Stacks",
+    "author" : "ai"
+  },
+  "sites.archive/cold.name" : {
+    "text" : "Cold store",
+    "author" : "ai"
+  },
+  "sites.archive/cradle.name" : {
+    "text" : "Cradle",
+    "author" : "ai"
+  },
   "spaceships.nomad.name" : {
     "text" : "Nomad ship",
     "author" : "human"
@@ -2134,6 +2734,26 @@
   "templates.generic/trap-room-ambush.data.features.0.data.description" : {
     "text" : "Something seems to activate in the floor.",
     "author" : "human"
+  },
+  "templates.archive/pumps/control.data.content.machinery.0.description" : {
+    "text" : "Bulkhead comes down behind you.",
+    "author" : "ai"
+  },
+  "templates.archive/pumps/control.data.content.machinery.1.description" : {
+    "text" : "Bulkhead moves.",
+    "author" : "ai"
+  },
+  "templates.archive/stacks/ambush-drained.data.content.machinery.0.description" : {
+    "text" : "Click. Walls slide open.",
+    "author" : "ai"
+  },
+  "templates.archive/stacks/ambush-flooded.data.content.machinery.0.description" : {
+    "text" : "Click. Walls slide open.",
+    "author" : "ai"
+  },
+  "templates.archive/cradle/core.data.content.machinery.0.description" : {
+    "text" : "Walls of the chamber fold away.",
+    "author" : "ai"
   },
   "transports.nomad/spaceship.name" : {
     "text" : "Nomad spaceship",

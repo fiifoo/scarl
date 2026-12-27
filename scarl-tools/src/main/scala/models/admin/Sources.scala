@@ -158,6 +158,7 @@ object Sources {
       typeOf[CreateEntityPower],
       typeOf[DeathPower],
       typeOf[FactionDispositionPower],
+      typeOf[FactionsDispositionPower],
       typeOf[FactionStrategyPower],
       typeOf[MaybeCreaturePower],
       typeOf[PartyPower],
