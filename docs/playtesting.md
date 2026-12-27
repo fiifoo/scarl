@@ -17,6 +17,7 @@ in December 2026: how to do it, what it says about the game and what to do next.
 > only your briefing, `playtests/briefing.md`.
 
 Raw data of the runs is not in git: logs and reports are in `user/play/runs` and saves for practising in `user/play/practice`.
+Games of people on the dev server are logged to `user/play/browser` in nearly the same format, which helps with goal 2.
 
 ## Goal
 

@@ -1,4 +1,5 @@
-// Saved games in IndexedDB. One record per game: {id, player, save, createdAt, lastPlayedAt}.
+// Saved games in IndexedDB. One record per game: {id, player, scenario, seed, save, createdAt,
+// lastPlayedAt}. Older games do not have a scenario or a seed. Those played on the dev server have also actions.
 
 const DB_NAME = 'scarl'
 const STORE = 'games'

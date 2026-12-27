@@ -4,19 +4,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import prettyJson from '../tools/prettyJson.js'
 import { writeData } from '../tools/texts.js'
-import { gameData, root, sharedConfig } from '../tools/viteScarl.js'
+import { gameData, readBody, root, sharedConfig } from '../tools/viteScarl.js'
 
 const files = {
     simulations: path.join(root, 'data', 'simulations.json'),
     ui: path.join(root, 'user', 'admin', 'ui.json'),
 }
-
-const readBody = req => new Promise((resolve, reject) => {
-    const chunks = []
-    req.on('data', chunk => chunks.push(chunk))
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
-    req.on('error', reject)
-})
 
 const write = (file, content) => {
     mkdirSync(path.dirname(file), {recursive: true})

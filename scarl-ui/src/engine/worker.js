@@ -8,6 +8,7 @@
 import { buildAssets, startGame } from 'scarl-engine'
 import { DEFAULT_SCENARIO } from '../game/scenarios'
 import { deleteGame, getGame, listGames, putGame } from './gameStore'
+import createPlayLog from './playLog'
 
 const LOCK_PREFIX = 'scarl-game-'
 
@@ -19,6 +20,7 @@ let assets = null
 let session = null
 let game = null
 let releaseLock = null
+let playLog = null // only on the dev server
 
 let unsavedSince = null
 let saveTimer = null
@@ -29,6 +31,9 @@ const post = message => self.postMessage(message)
 const emit = json => {
     if (json.includes('"type":"AreaChange"')) {
         areaChanged = true
+    }
+    if (playLog) {
+        playLog.receive(json)
     }
 
     post({type: 'messages', json})
@@ -67,6 +72,7 @@ const fail = async () => {
     }
     game = null
     session = null
+    playLog = null
 
     emitMessage('CreateGameFailed', {games: await gameList()})
 }
@@ -78,6 +84,7 @@ const createGame = async ({type, data}) => {
             id: Date.now(),
             player: data.player,
             scenario: data.scenario,
+            seed: crypto.getRandomValues(new Int32Array(1))[0],
             save: null,
             createdAt: timestamp,
             lastPlayedAt: timestamp,
@@ -93,12 +100,20 @@ const createGame = async ({type, data}) => {
         return fail()
     }
 
+    if (import.meta.env.DEV) {
+        playLog = createPlayLog(game)
+    }
+
     try {
-        session = startGame(assets, game.save, game.scenario || DEFAULT_SCENARIO, emit)
+        session = startGame(assets, game.save, game.scenario || DEFAULT_SCENARIO, emit, game.seed)
     } catch (error) {
         console.error(error)
 
         return fail()
+    }
+
+    if (playLog) {
+        playLog.start()
     }
 
     await persist()
@@ -114,6 +129,9 @@ const persist = async () => {
         await deleteGame(game.id)
     } else {
         game = {...game, save: session.save(), lastPlayedAt: now()}
+        if (playLog) {
+            game.actions = playLog.actions
+        }
         await putGame(game)
     }
 }
@@ -137,6 +155,21 @@ const persistLater = async () => {
     }
 }
 
+const play = message => {
+    try {
+        session.receive(JSON.stringify(message))
+    } catch (error) {
+        if (playLog) {
+            playLog.command(message, error)
+        }
+        throw error
+    }
+
+    if (playLog) {
+        playLog.command(message)
+    }
+}
+
 const handle = async message => {
     switch (message.type) {
         case 'init': {
@@ -154,7 +187,7 @@ const handle = async message => {
             if (session === null) {
                 await createGame(message.message)
             } else {
-                session.receive(JSON.stringify(message.message))
+                play(message.message)
                 await persistLater()
             }
             break
@@ -165,6 +198,9 @@ const handle = async message => {
         }
         case 'close': {
             await persistUnsaved()
+            if (playLog) {
+                await playLog.flush()
+            }
             if (releaseLock) {
                 releaseLock()
             }

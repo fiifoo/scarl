@@ -14,6 +14,13 @@ const DATA_FILES = {
     'simulations.json': () => readFileSync(path.join(root, 'data', 'simulations.json')),
 }
 
+export const readBody = req => new Promise((resolve, reject) => {
+    const chunks = []
+    req.on('data', chunk => chunks.push(chunk))
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
+    req.on('error', reject)
+})
+
 // Serves the game data files at <base>data/* in dev (read fresh on every request) and copies them into the build.
 export const gameData = () => ({
     name: 'scarl-game-data',

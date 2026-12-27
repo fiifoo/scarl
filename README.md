@@ -63,6 +63,11 @@ With other commands the areas are still the same, but fights go differently.
 
 Results of AI players are in `docs/playtesting.md`, which spoils the game. Their briefing is `playtests/briefing.md`.
 
+### Logs of played games
+
+Games played on the dev server are logged to `user/play/browser`, one file for each game: every action with its time and
+outcome, and the seed. Nothing is logged from the built game, so not from the published one either.
+
 ## Deployment
 
 Development happens in `dev`. `master` is the published game.
