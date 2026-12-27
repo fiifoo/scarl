@@ -2,8 +2,8 @@
 
 Play Scarl, a hard permadeath roguelike, through a text tool, and report how it went. The purpose is to calibrate how
 well an AI plays against how hard the game is for people. Play to win, as a careful and experienced roguelike player
-would. The goal is to destroy the Iridan AI core, deep underground. Fourteen games have been played: five were
-won, one got to the core and eight ended with death in the first or second area. Below is what they learned.
+would. The goal is to destroy the Iridan AI core, deep underground. Seventeen games have been played: seven
+were won, one got to the core and nine ended with death in the first or second area. Below is what they learned.
 
 ## How to play
 
@@ -29,7 +29,7 @@ start with `look`, `me` and `inv`.
 - Keep your own scripts and notes in the folder of FILE. Others may play other files at the same time. Leave them alone.
 - No scripts or loops which play without you looking at the results.
 - With enemies near, look at each result before deciding the next move. One attack per call when it matters.
-- One call of the game at a time: never several in parallel, nor several in the same shell command.
+- One call of the game at a time: never several in the same message, nor several in the same shell command.
 - Stop when you die, win, reach the point given in your task, or have made about 450 tool calls, unless your
   task has another limit. The status shows the count, including earlier players of the same game. Do not give up before
   that because the situation looks bad: one game was won from 50 HP and 4 materials. If you stop alive, say so.
@@ -50,8 +50,8 @@ Resources
   materials, which do not regenerate. Missile 30, mine 15. Players have died both of running out and with 390 unspent.
 - "Rare materials" give 50, use them with `do` when next to or on them. Those who got to the
   core found 4-20 of them, mostly underground. `explore` lists them but does not take them. 500 is the most you can carry.
-- Turrets often leave them too: in one game all six destroyed did. When out of materials, going back to an unexplored area
-  and destroying two turrets by melee saved that game.
+- Turrets often leave them too: in one game all six destroyed did, in two others 9 of 14. When out of materials, going
+  back to an unexplored area and destroying two turrets by melee saved one game.
 - Energy regenerates about 5 a turn. A laser shot costs 20. `rest` fills it. Keep 30 for a heal when enemies are near.
 - Stairs are a refuge. Enemies did not follow, and an area seems to stand still while you are away. Rest and heal on the
   other side and come back. But there are none where you land from the surface to the communications area: check with `do`.
@@ -74,11 +74,14 @@ Equipment. The first good weapon or armor decided most of the long runs.
 
 Fighting
 - Standing diagonally behind a door or in a corridor one tile wide, only one enemy reaches you at a time. The most reliable
-  way to win a fight. Do not stand at the back or in the middle of a room.
+  way to win a fight. Do not stand at the back or in the middle of a room, nor stay in the open when more keep coming: one
+  player did so underground and died with five around.
+- The number of `fight` is a limit of HP, not of attacks. `fight 1` went on from 100 to 42 HP. One attack is `hit <id>` or
+  `shoot <id>`. `fight` also shoots when nobody is next to you, which can use the energy needed for healing.
 - Ranged enemies often walk next to you if you wait around a corner. They can sometimes hit you from where your own shot
   is refused: move instead of waiting there.
-- Evasive stance (+20% defence, -20% attack) makes many attacks miss. Four of the longest runs relied on it, one of them
-  only after getting down to 8 HP. In two games about 80% of all attacks were evaded. Turn it on before a big fight. Aim
+- Evasive stance (+20% defence, -20% attack) makes many attacks miss. Six of the longest runs relied on it, one of them
+  only after getting down to 8 HP. In four games about 80% of all attacks were evaded. Turn it on before a big fight. Aim
   stance (+20% ranged attack, -20% defence, -50% speed) is for shooting from a distance.
 - Missiles explode on the tile before what they hit, with a radius of 2, and have done 25-80 HP to the player. Three
   tiles away gets you hit, and an enemy may step closer before it lands: fire at 5 or more, preferably 6. Anyone stepping
@@ -86,7 +89,9 @@ Fighting
 - Missiles are great against groups in doorways and corridors, and against groups coming over open ground: fired at 9-10
   tiles, one killed four clones and three killed twelve. Fire the next one only after the previous has landed. They
   fly to where the target was, so a chosen tile (`missile x,y`) in front of a coming group works well. They destroy
-  walls and doors, also the ones you hide behind.
+  walls and doors, also the ones you hide behind, but not a secure door (seen once).
+- Skyfarer antimatter explosive: `use` drops it where you stand and it explodes after 10 turns, breaking walls. One winner
+  left two of them at a breached door of the core with a crowd coming, walked 8 tiles away around a corner, and few came out.
 - Mines are hard to use. Of 7 only 3 exploded, and two of those hurt the player. Enemies must step on them and you must be
   at least 3 tiles away, not possible if a fast enemy is within 4 tiles.
 - When you keep moving away, enemies mostly follow instead of attacking, and energy regenerates meanwhile. Healing is
@@ -94,11 +99,12 @@ Fighting
 
 Hacking
 - `do` next to an Iridan machine offers to hack it. It works a bit less than half of the time with starting skill 30, and
-  worked 45 times out of 57 with 50. Then "Use" captures it, which takes another turn, and until then it goes on
+  worked 97 times out of 132 with 50. Then "Use" captures it, which takes another turn, and until then it goes on
   attacking. Captured ones fight for you and block doorways, but do not take stairs. Risky
   with several enemies next to you.
-- Security has been 30 for all kinds, also bears and tigers deep down. One winner captured 52 machines, in evasive stance
-  and in doorways or corridors. Another won without hacking any machine.
+- Security has been 30 for all kinds, also bears and tigers deep down. Two winners captured 52 machines each, in evasive
+  stance and in doorways or corridors. Another won without hacking any machine. Hacking at once also saved landings among
+  three enemies: captured tigers killed the rest.
 - Walking into a friend swaps places with it. A way out of a doorway, and to heal behind it.
 - Failing badly raises the security by half. Give up when it is far above your skill.
 - Secure doors have equipment behind them, often with a group of guards. Hacking them worked 14 times out of 36. Failing
@@ -107,7 +113,7 @@ Hacking
 Allies
 - Skyfarer drones, found in many areas, become strong allies which repair themselves when used. They do not follow through
   stairs but can be carried: shut down with `do`, stand on it, `get`, take the stairs, `use` it, which also starts
-  it. Shutting a badly wounded one down and starting it again made it healthy (seen by one player).
+  it. Shutting a badly wounded one down and starting it again makes it healthy.
 - Scippe shooters on the surface die quickly and do not follow underground. `explore` leaves them behind.
 
 Enemies
@@ -119,7 +125,8 @@ Enemies
 - Turrets (T) see about 7 tiles and usually hit weakly. Often worth destroying.
 - An "Iridan factory exit" constructs enemies and can't be hacked. Do not linger near it. A "Communications node" in the
   communications area, behind energy fences which can be hacked, gives access codes. With them `do` next to an exit shuts
-  it down and secure doors open without hacking, also in later areas. All five winners found it.
+  it down and secure doors open without hacking, also in later areas. All seven winners found it.
+  Without the codes the exits kept building enemies. The codes do not open energy fences.
   Plates on the floor near it ("Click.") have closed fences and activated exits.
 
 Areas
@@ -133,17 +140,21 @@ Areas
   around.
 - Do not use most of your calls in the second area. One player spent 280 of 448 there and did not have time for the core.
 - Order: communications or laboratories, nexus (connects them both), core approach, core. The mine is a side branch from
-  the core approach. Three winners went there before the core and took 5 to 10 rare materials. Two
-  won without it, having 311 and 455 materials already. About ten clones have come to its stairs.
-- "Click. Walls open around you!" is an ambush from several sides, seen 6 times in different areas. Retreat into the
+  the core approach, with an area of its own before it. Five winners went there before the core and took 5 to 10 rare
+  materials, one of them arriving with 56 HP and 16 materials. Two won without it, having 311 and 455 materials already.
+  About ten clones have come to its stairs. Going up, resting and coming back broke up their group.
+- The nexus and the core approach may have no materials at all (one dungeon, two players), while in another both had some.
+  When poor, the one of laboratories and communications not yet visited can be reached from the nexus.
+- "Click. Walls open around you!" is an ambush from several sides, seen 10 times in different areas. Retreat into the
   corridor at once.
-- Core: most winners arrived with 300-500 materials, with 86 and at first with 230 it was not enough. They used 270-400
-  there. Shut down the exits, also those outside the core room, before opening any secure door. About 20 enemies wait
-  behind the doors, the real fight of the area. One winner opened one door, stood diagonally next to it in a corridor and
-  let them come one at a time, losing nearly nothing in 250 turns.
+- Core: most winners arrived with 300-500 materials, with 86 and at first with 230 it was not enough. They used 240-400
+  there. Shut down the exits outside the core room before opening any secure door. There are also exits inside, seen only
+  after opening. From 20 to over 30 enemies wait behind the doors, the real fight of the area. `go` opens secure doors
+  without asking when you have the codes. One winner opened one door, stood diagonally next to it in a corridor and let
+  them come one at a time, losing nearly nothing in 250 turns.
 - The core itself did not attack visibly, but has two turrets. It can be destroyed from a distance without killing its
-  guards, or with a few hits of a strong melee weapon. Then a "Ghostly apparition" appears: talk to it with
-  `do`. After "Victory!" you are done.
+  guards, with 5 missiles from 10 tiles, or with a few hits of a strong melee weapon. Then a "Ghostly apparition"
+  appears: talk to it with `do`. After "Victory!" you are done.
 
 ## Report
 
