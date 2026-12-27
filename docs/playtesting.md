@@ -21,7 +21,7 @@ Raw data of the runs is not in git: logs and reports are in `user/play/runs` and
 ## Goal
 
 1. Agents can finish the Iridan scenario. Before that they can't tell a hard area from an impossible one. Reached
-   seven times, on seeds 9, 10, 12 and twice on both 13 and 14. Needs to happen on more seeds.
+   eight times, on seeds 9, 10, 12, 15 and twice on both 13 and 14.
 2. Calibrate how well agents play against how people play.
 3. Use them to make new areas and a longer game, with difficulty scaled to its length.
 
@@ -122,13 +122,17 @@ the start count as finishing.
 | 14 | Opus, 8 agents in turn, round 6 | Relay | 4214 | AI core | **Won**, 100 HP and 188 materials | 1 |
 | 14 | Sonnet, 8 agents in turn, round 6 | Relay | 4609 | AI core | **Won**, 79 HP and 134 materials | 0 |
 | 14 | Haiku, 2 agents in turn, round 6 | Relay | 522 | Relay underground | Died, sparrow, 20 materials left | 0 |
+| 15 | Opus, 8 agents in turn, round 7 | Relay | 4529 | AI core | **Won**, 119 HP and 324 materials | 0 |
+| 15 | Sonnet, 3 agents in turn, round 7 | Relay | 2171 | Nexus | Died, raven, 8 materials left | 0 |
+| 15 | Haiku, 2 agents in turn, round 7 | Relay | 522 | Relay underground | Died, turret, 200 materials left | 0 |
 
 Rounds 1 and 2 were played by Opus 5.6. Round 3 had the same game, tool and briefing as round 2. Between rounds 1 and 2
 three things changed at once: a better briefing, the tool refusing missiles which would hit the player, and shooting out
 of range no longer wasting energy. It is not known how much each of them helped.
 
-From round 4 on players play one after another, each with a briefing updated from the previous one. Rounds 5 and 6 are
-exceptions: three sequences with the same seed and briefing, to compare models.
+From round 4 on players play one after another, each with a briefing updated from the previous one. Rounds 5, 6 and 7
+are exceptions: three sequences with the same seed and briefing, to compare models. What they say together is in
+[Three rounds together](#three-rounds-together).
 
 Seed 12 was played by two agents, one life. The first (briefing of commit `255a7ec`) used its 448 calls to get to the
 stairs of the core with 82 HP and 118 materials, 280 of them in the relay underground. The second (`32f6c0d`) continued
@@ -139,6 +143,67 @@ from the save and the notes and won with 327 calls:
 - Closest call: from 61 to 8 HP by one hit of a clone, bypassing armor. It healed with its last energy.
 - It turned evasive stance on only after that, though the briefing recommends it.
 - It says that the hint of the mine decided the game. Missing from the notes were its stats and the names of some commands.
+
+### Three rounds together
+
+Rounds 5-7, seeds 13-15, one run of each model on each seed.
+
+| | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| Won | 3 of 3 | 1 of 3 | 1 of 3 |
+| Died in | | Relay underground, nexus | Relay underground twice |
+| Lowest HP in the runs won | 43, 60, 43 | 24 | 27 |
+| Heals in the runs won | 13, 8, 11 | 25 | 32 |
+| Cost of a run at API prices | $28-33 | $2-15 | $1-10 |
+| Cost of all runs for each win | $31 | $27 | $11 |
+
+- **Opus wins reliably, the others sometimes.** Three runs each show a direction, not a rate: 3 of 3 against 1 of 3 may still
+  be luck. How they won tells more: Opus was never close to dying, Sonnet and Haiku were in every run.
+- **Sonnet and Haiku can't be put in order** from this. Their short runs were cheap because they died.
+- **The first two areas decide.** All four deaths were in the relay underground or came from being poor after it. Everyone who
+  got to the core won in the end.
+- **Same information, different use.** All read the same briefing. Opus uses hacking, missiles and drones by it, Sonnet and
+  Haiku mostly shoot, hit and heal. In all, Opus captured 124 machines, Sonnet 10 and Haiku none.
+- **For testing areas:** Opus tells if an area can be won and what it costs a good player. Sonnet and Haiku tell where a weaker
+  one falls. An area where all three do well is easy.
+
+### The third set with the same three models
+
+Round 7, seed 15, briefing of commit `fc8ebf6`. Same tool, game and tasks as in round 6, played at the same time.
+
+| | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| Result | Won | Died in the nexus | Died in 2nd area |
+| Agents | 8 | 3 | 2 |
+| Actions | 4529 | 2171 | 522 |
+| Calls of the tool | 918 | 592 | 189 |
+| Lowest HP | 43 | 10, then died | 13, then died |
+| Heals, missiles | 11, 19 | 23, 0 | 7, 3 |
+| Rare materials | 17 | 4 | 0 |
+| Machines captured | 20 | 1 | 0 |
+| HP lost on the surface | 3 | 352 | 114 |
+| Arrived in relay underground with | 97 HP, 260 materials | 80 HP, 49 materials | 100 HP, 350 materials |
+| HP lost in relay underground | 31 | 235 | 151, died |
+| First arrival in core with | 500 materials | | |
+| Cost at API prices | $28.0 | $10.5 | $0.7 |
+
+- **Haiku thought that the medkit was used up.** Its first agent noted "one or more may be left", the second reported "none left".
+  It had 200 materials and energy for more heals. After its last heal it played 38 actions, 19 of them at 13 HP next to or near a
+  turret which killed it. The tool says only "You use Nomad medkit", so a new player might think the same. Now in the briefing.
+- **Sonnet lost its game on the surface.** It fought a tiger in the open, from 100 to 10 HP, and used 15 heals and no missiles
+  there. It went on poor for 1500 actions, winning the relay underground with 8 heals, until the landing among two tigers and a
+  tortoise in the nexus. Opus captured all three in the same place, for 50 HP. Sonnet went back for materials, found none, and
+  then explored at 10 HP. It never found the stairs to the laboratories, where Opus got four rare materials.
+- **Opus carried drones, a new way to win.** It started with one lying shut down at the landing of the relay underground and had
+  up to four, packed before stairs and started again on arrival. Together with a merged boser and later a merged smart gun
+  they made most areas safe. Its report calls them too strong.
+- **The core was the safest area of the run:** 1 HP lost in 579 actions. Opus shut down three exits, opened one secure door and
+  stood diagonally behind a gap one tile wide, while about 38 enemies came one at a time. The core died to 3 missiles.
+- **Same route as before:** relay, nexus, labs, core approach, mine, core. The mine gave 8 rare materials, from 252 to 500, and one
+  was left, as no more can be carried. The core used 226.
+- **Hacking** worked 8 times of 16 with skill 30 and 15 of 18 with 50 by Opus, 3 of 11 with 30 by Sonnet.
+- **Rules:** Opus sent several calls in one message 41 times and Sonnet 34, fewer than in round 6. Haiku never did. Nobody read
+  forbidden files.
 
 ### Opus, Sonnet and Haiku with one agent per level
 
@@ -326,11 +391,16 @@ Opinions. Few runs are behind them.
 | | Strong but not overpowered so far. The combination of infiltration gloves, evasive stance and doorways is untested | Claude |
 | | Tested by Opus with seed 13: 45 of 57 hacks worked after infiltration arms, and 52 machines were captured in all. The players call it too strong. Security is the same 30 for a scout and a bear | Players |
 | | Again with seed 14: 52 captured, 14 HP lost in the whole core. Sonnet won with 9 captured, but lost far more HP | Claude |
+| | Seed 15: 20 captured. Hacking saved the landings, but drones and guns did most of the rest | Claude |
 | Evasive stance | Too strong with defence 60 or more, in nearly every report of Opus and Sonnet. It has little cost, so it stays on for the whole game | Players |
 | The AI core itself | Does nothing and can be shot from out of reach of its turrets. The fight before it is the real end | Players |
+| | With seed 15 that fight was easy too: enemies queue at one open door and do not go around through the two others | Players |
+| | Third rich arrival in a row where the core is mop up work. Supports the author's view of the end being soft | Claude |
 | Nexus and core approach | Poor: many enemies, one or two items, no materials (seed 14). With seed 13 both had some | Players |
 | Stairs | Too good as a free rest. Both late runs used them so | Players, Claude |
 | Drones | Strong ally. Moving them being a chore is a hidden cost, fixing it may cause balance issues | Author, players |
+| | Too strong when there are several, seed 15. Packing four takes 5-8 calls before each stairs | Players |
+| | Supports the author's worry: if they followed through stairs, the only cost seen would be gone | Claude |
 | Heavy laser | Strong for its price of 3 components | Seed 9 |
 | Armor | At 44 most enemies can't hurt: ten turns under fire without damage | Seed 9 |
 | Factories | Tedious if the player does not find the access codes | Players |
@@ -392,7 +462,10 @@ By Claude:
 - Factory exits offer hacking with security 0, which never works.
 - The game does not end after victory and enemies keep attacking during the final talk.
 - Energy may stay over its maximum after changing armor, such as 140/120. Seen by two players, not looked into.
-- An opened energy fence can be picked up, or so `do` offers. Not tried.
+- An opened energy fence can be picked up and carried as an item. Seed 15 did so but never used it. It can't be recycled.
+- The medkit could tell that it is not used up. Haiku died thinking that it was, see
+  [round 7](#the-third-set-with-the-same-three-models).
+- "bypassing some of it's armor" should be "its".
 
 ## Changes made from the results
 
@@ -458,6 +531,14 @@ Reported in round 6, not fixed either:
 - `hit` at someone 2 tiles away and "new area" at all stairs were reported again, by several players.
 - "new enemy" is told again of the same creature when it comes back to sight.
 
+Reported in round 7, not fixed either:
+
+- `shoot` refused because of corners at someone who can attack the player, again in most reports.
+- `wait n` does not stop when an enemy already in sight attacks and misses, nor `go` when a trap misses. `go` went on to the next
+  trap, for 44 HP.
+- `do` lists several drones on one tile with the same name. Numbers change when friends move, so an old number may do something else.
+- `explore` stops every few steps for friends left behind.
+
 ## Token usage
 
 | Seed | Tool calls | Tokens | Time |
@@ -478,6 +559,9 @@ Reported in round 6, not fixed either:
 | 14, Opus, 8 agents | 1098 | 108 000 - 327 000 | 94 min |
 | 14, Sonnet, 8 agents | 1059 | 93 000 - 280 000 | 87 min |
 | 14, Haiku, 2 agents | 243 | 139 000 - 159 000 | 17 min |
+| 15, Opus, 8 agents | 949 | 100 000 - 219 000 | 77 min |
+| 15, Sonnet, 3 agents | 612 | 122 000 - 310 000 | 41 min |
+| 15, Haiku, 2 agents | 200 | 130 000 - 134 000 | 14 min |
 
 Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
@@ -499,6 +583,8 @@ Pairs are strategist + player. Tokens are the size of the conversation at the en
 - Round 6 took the 5-hour limit from 0 % to 69 % and the weekly one from 33 % to 42 %, including the main session. All three
   games were over in about 1 h 40 min, being played at the same time. The relay underground alone cost $13.4 of the $32.6 of
   Opus and $5.1 of the $14.9 of Sonnet.
+- Round 7 took the 5-hour limit from 1 % to 55 % and the weekly one from 42 % to 50 %, including the main session. Nearly all of
+  it was Opus and Sonnet.
 - Haiku costs five times as much per token when its conversation is over 100 000 tokens. Most of its cost came from there, so
   with it short parts matter the most.
 - Round 3 took the 5-hour limit from 1 % to 56 % and the weekly one from 12 % to 19 %, including the main session.
@@ -513,8 +599,8 @@ Cheaper models:
 - **Models as skill levels.** A small, a mid-size and the best model with the same briefing and seed might correspond to
   the [difficulty levels](#difficulty-levels). An area which demolishes all is probably brutal, one which only the best
   survives is hard but fair. First try in [round 5](#opus-sonnet-and-haiku-with-one-agent-per-level): the smallest won and the
-  mid-size died early. In [round 6](#the-same-three-models-again-with-the-same-areas) it was the other way round. The best won
-  both. About three each would be needed.
+  mid-size died early. In [round 6](#the-same-three-models-again-with-the-same-areas) it was the other way round. With
+  [three each](#three-rounds-together) only the best stands out. It is the one which wins reliably.
 - **Cheap one plays, good one plans.** Tried in [round 3](#one-strong-player-or-a-strategist-with-a-cheaper-player), with
   the player handing over by fixed rules. Saves little so far.
 
@@ -534,12 +620,12 @@ Scripted players without any AI are nearly free and right for questions like "ho
 
 ## Next
 
-1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further. Next is seed 15.
+1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further. Next is seed 16.
    - One level per agent, as with seed 13: each agent plays until it arrives to an area which is new in that run, writes its
      report and notes, and stops. The landing belongs to the part of the first one. A copy of the save is kept in
      `user/play/practice`.
 2. Improve the tool as above.
-3. Play the same seed and briefing with a small, a mid-size and the best model. Done with seeds 13 and 14, one more of
-   each needed for trusting it.
+3. Play the same seed and briefing with a small, a mid-size and the best model. Done with seeds 13-15, which is enough for the
+   author to get the idea. See [Three rounds together](#three-rounds-together).
 4. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
    with. Full runs with [one agent per level](#token-usage).
