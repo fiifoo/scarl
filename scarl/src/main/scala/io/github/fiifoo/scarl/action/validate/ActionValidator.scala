@@ -92,7 +92,8 @@ object ActionValidator {
   }
 
   private def validate(s: State, actor: CreatureId, action: EnterConduitAction): Boolean = {
-    actor(s).location == s.conduits.entrances(action.conduit)
+    // Of another area, when the key is pressed again before the UI knows about the arrival.
+    s.conduits.entrances.get(action.conduit) contains actor(s).location
   }
 
   private def validate(s: State, actor: CreatureId, action: HackCreatureAction): Boolean = {
