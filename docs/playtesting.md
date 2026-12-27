@@ -21,7 +21,7 @@ Raw data of the runs is not in git: logs and reports are in `user/play/runs` and
 ## Goal
 
 1. Agents can finish the Iridan scenario. Before that they can't tell a hard area from an impossible one. Reached
-   three times, on seeds 9, 10 and 12. Needs to happen on more seeds.
+   five times, on seeds 9, 10, 12 and twice on 13. Needs to happen on more seeds.
 2. Calibrate how well agents play against how people play.
 3. Use them to make new areas and a longer game, with difficulty scaled to its length.
 
@@ -115,12 +115,16 @@ the start count as finishing.
 | 10 | Opus & Sonnet, round 3 | Relay | 492 | Relay underground | Died, wolves, 390 materials left | 0 |
 | 11 | Opus & Sonnet, round 3 | Relay | 954 | Relay underground | Died, scout, out of materials | 0 |
 | 12 | Two agents in turn, round 4 | Relay | 3660 | AI core | **Won**, 100 HP and 110 materials | 2 |
+| 13 | Opus, 5 agents in turn, round 5 | Relay | 3423 | AI core | **Won**, 85 HP and 181 materials | 0 |
+| 13 | Sonnet, 2 agents in turn, round 5 | Relay | 517 | Relay underground | Died, raven, 230 materials left | 0 |
+| 13 | Haiku, 9 agents in turn, round 5 | Relay | 4966 | AI core | **Won**, 100 HP and 172 materials | 0 |
 
 Rounds 1 and 2 were played by Opus 5.6. Round 3 had the same game, tool and briefing as round 2. Between rounds 1 and 2
 three things changed at once: a better briefing, the tool refusing missiles which would hit the player, and shooting out
 of range no longer wasting energy. It is not known how much each of them helped.
 
-From round 4 on players play one after another, each with a briefing updated from the previous one.
+From round 4 on players play one after another, each with a briefing updated from the previous one. Round 5 is an exception:
+three sequences with the same seed and briefing, to compare models.
 
 Seed 12 was played by two agents, one life. The first (briefing of commit `255a7ec`) used its 448 calls to get to the
 stairs of the core with 82 HP and 118 materials, 280 of them in the relay underground. The second (`32f6c0d`) continued
@@ -131,6 +135,46 @@ from the save and the notes and won with 327 calls:
 - Closest call: from 61 to 8 HP by one hit of a clone, bypassing armor. It healed with its last energy.
 - It turned evasive stance on only after that, though the briefing recommends it.
 - It says that the hint of the mine decided the game. Missing from the notes were its stats and the names of some commands.
+
+### Opus, Sonnet and Haiku with one agent per level
+
+Round 5. Opus 5.6, Sonnet 5.6 and Haiku 5.5 each played seed 13 with the briefing of commit `85a2f57`. An agent played until it
+arrived to an area new in that run, or 450 calls, and left notes to the next one of the same model.
+
+| | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| Result | Won | Died in 2nd area | Won |
+| Agents | 5 | 2 | 9 |
+| Actions | 3423 | 517 | 4966 |
+| Calls of the tool | 918 | 138 | 1347 |
+| Lowest HP | 43 | 13, then died | 27 |
+| Heals, missiles | 13, 13 | 9, 0 | 32, 6 |
+| Rare materials | 10 | 0 | 17 |
+| Machines captured | 52 | 0 | 0 |
+| First arrival in core with | 455 materials | | 230 materials |
+| Cost at API prices | $32.6 | $1.7 | $9.7 |
+
+- **One run each is only a hint.** It does not show that Haiku is better than Sonnet. Sonnet landed in a closed room with
+  a scout and a tortoise adjacent and two more tortoises near, with no stairs back. Opus had a wolf and a scout at
+  distance 4. The same seed is not the same dungeon.
+- **Still, Sonnet played worse where it can be compared.** On the surface Opus used 5 missiles on the big group and lost no HP.
+  Sonnet used none, went to a dead end and got to 13 HP. Haiku stood in a gap and got to 43 HP. Below, Sonnet attacked at
+  30 HP with four machines around it, tried no hacking and died.
+- **Two different ways to win again.** Opus captured machines and let the garrison of the core come through one door:
+  only 4 of 109 attacks there did damage. Haiku never hacked a machine. It had merged Skyfarer heavy armor, plasma whip and
+  power gloves, and won by melee.
+- **Haiku lost in the core at first.** It opened a secure door to about 20 enemies and went from 230 to 20 materials. It went
+  between areas for about 1800 actions, looking for materials, before the last fight.
+- **Giving up is a problem of its own.** The 8th agent of Haiku stopped twice before its limit, with 4 materials. It was told
+  to go on after the first time. The 9th was told in its task not to stop because the situation looks bad. It went back to
+  the laboratories, got 100 materials from two turrets and won 485 actions later. So its instructions differed a little
+  from the others, and the 8th had already killed the avatar and shut down both exits of the core room.
+- **Notes carry mistakes too.** The notes of both Opus and Sonnet guessed that the landing from the surface had stairs back up. It
+  does not.
+- The first agent of Opus stopped at the landing at first, as the task did not say that it belongs to its part. It
+  continued from there. The task was corrected for the others.
+- Rules were mostly followed. Most often the first agents of Opus and Sonnet and the 8th of Haiku sent several calls in one
+  shell command. No sign of restoring saves or reading forbidden files.
 
 ### One strong player or a strategist with a cheaper player
 
@@ -234,6 +278,7 @@ Opinions. Few runs are behind them.
 | | Agreed. Worth watching if "retreat, mine, step back" solves every fight | Claude |
 | Hacking | Maybe overpowered, maybe not. Takes turns and gets harder. Captured ones can't be moved | Author |
 | | Strong but not overpowered so far. The combination of infiltration gloves, evasive stance and doorways is untested | Claude |
+| | Tested by Opus with seed 13: 45 of 57 hacks worked after infiltration arms, and 52 machines were captured in all. The players call it too strong. Security is the same 30 for a scout and a bear | Players |
 | Stairs | Too good as a free rest. Both late runs used them so | Players, Claude |
 | Drones | Strong ally. Moving them being a chore is a hidden cost, fixing it may cause balance issues | Author, players |
 | Heavy laser | Strong for its price of 3 components | Seed 9 |
@@ -339,6 +384,15 @@ Reported in round 4, not fixed, as the tool is kept the same while playing in se
 - `explore` and `go` stop for every enemy coming to sight, also for those walking away. This takes many calls.
 - `fight` waits when the target can be seen but not shot, and others get closer meanwhile.
 
+Reported in round 5, not fixed either:
+
+- `equip` with a name of several words takes the second word as the slot and crashes, for example `equip Skyfarer visor`
+  gives `MatchError: Equipment.visor`. The save is not harmed.
+- `recycle` by name may take the worn item instead of a spare one.
+- `hit` at someone 2 tiles away passes a turn without any message.
+- "new area" is told at all stairs, also when the area has been visited.
+- Messages do not tell friends from enemies of the same name, "Iridan wolf hits Iridan wolf."
+
 ## Token usage
 
 | Seed | Tool calls | Tokens | Time |
@@ -353,6 +407,9 @@ Reported in round 4, not fixed, as the tool is kept the same while playing in se
 | 11, pair | 42 + 302 | 130 000 + 310 000 | 31 min |
 | 12, first agent | 436 | 360 000 | 27 min |
 | 12, second agent | 332 | 265 000 | 26 min |
+| 13, Opus, 5 agents | 913 | 96 000 - 330 000 | 66 min |
+| 13, Sonnet, 2 agents | 133 | 78 000 - 116 000 | 9 min |
+| 13, Haiku, 9 agents | 1410 | 100 000 - 359 000 | 1 h 57 min |
 
 Pairs are strategist + player. Tokens are the size of the conversation at the end.
 
@@ -361,12 +418,18 @@ Pairs are strategist + player. Tokens are the size of the conversation at the en
   of seed 3 were single shots, steps, waits and hits. That is why commands with a plan come before a smaller output.
 - **Reading the old conversation again on every call is most of the cost:** $24 of the $28 of seed 10. It grows with the
   square of the length, so short runs are cheap and only long ones are a problem.
-- **Long games: one agent per level.** Decided by the author, first full run will be seed 13. Seed 12 changed
+- **Long games: one agent per level.** Decided by the author, first full runs were with seed 13. Opus read 126 million tokens
+  in all during 918 calls. It works: both long runs were won and the state was passed on with short notes. But levels are uneven,
+  the core alone cost $14.6 of the $32.6 of Opus, so a lower limit of calls would save more. Seed 12 changed
   agents once: the second read 50 million tokens during its calls. Had the first one gone on, the same number of calls
   would have read roughly 160 million (estimate from how its conversation grew). Usually a shorter run is enough. When not,
   an agent plays one level, the game is saved and the next agent continues from there with a fresh context. The save has
   the state of the game but not what the player knows, so each agent also leaves a short note to the next one: what it
   learned, what is unexplored and what it was planning. It is still one life.
+- Round 5 took the 5-hour limit from 1 % to 56 % and the weekly one from 25 % to 33 %, including the main session. It was at
+  46 % after Opus, Sonnet and the first two agents of Haiku, so the last seven of Haiku took about 10 %.
+- Haiku costs five times as much per token when its conversation is over 100 000 tokens. Most of its cost came from there, so
+  with it short parts matter the most.
 - Round 3 took the 5-hour limit from 1 % to 56 % and the weekly one from 12 % to 19 %, including the main session.
 - Two agents at the same time used a large part of a 5-hour limit on a Pro plan, but only a few percent of the weekly
   one. Games are saved after every call, so nothing is lost if the limit comes in the middle.
@@ -378,7 +441,8 @@ Cheaper models:
   and resembles how people learn. To be tried first.
 - **Models as skill levels.** A small, a mid-size and the best model with the same briefing and seed might correspond to
   the [difficulty levels](#difficulty-levels). An area which demolishes all is probably brutal, one which only the best
-  survives is hard but fair. Not known yet, but easy to test, about three runs each.
+  survives is hard but fair. First try in [round 5](#opus-sonnet-and-haiku-with-one-agent-per-level): the smallest won and the
+  mid-size died early, so luck covers the differences with one run each. About three each would be needed.
 - **Cheap one plays, good one plans.** Tried in [round 3](#one-strong-player-or-a-strategist-with-a-cheaper-player), with
   the player handing over by fixed rules. Saves little so far.
 
@@ -398,11 +462,12 @@ Scripted players without any AI are nearly free and right for questions like "ho
 
 ## Next
 
-1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further.
-   - **Seed 13: one level per agent from the start.** Each agent plays until it arrives to an area which is new in that
-     run, writes its report and notes, and stops. The game is saved there and a copy of the save is kept in
-     `user/play/practice`. The next agent continues with its own limit of calls.
+1. Runs in sequence, each on a new seed, with the briefing updated after each. See if they get further. Next is seed 14.
+   - One level per agent, as with seed 13: each agent plays until it arrives to an area which is new in that run, writes its
+     report and notes, and stops. The landing belongs to the part of the first one. A copy of the save is kept in
+     `user/play/practice`.
 2. Improve the tool as above.
-3. Play the same seed and briefing with a small, a mid-size and the best model.
+3. Play the same seed and briefing with a small, a mid-size and the best model. Done once with seed 13, two more of each
+   needed for trusting it.
 4. More wins on different seeds, with the current rules, before changing the game. They are what changes are compared
    with. Full runs with [one agent per level](#token-usage).
