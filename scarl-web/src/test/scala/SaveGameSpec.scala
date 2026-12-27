@@ -2,8 +2,10 @@ import game.{CreateGame, LoadGame, SaveGame}
 import io.github.fiifoo.scarl.action.PassAction
 import io.github.fiifoo.scarl.core.State
 import io.github.fiifoo.scarl.core.entity._
+import io.github.fiifoo.scarl.core.geometry.Location
 import io.github.fiifoo.scarl.game.api.GameAction
 import io.github.fiifoo.scarl.game.{ChangeArea, EndGame, RunState}
+import io.github.fiifoo.scarl.world.SiteId
 import models.GameSave
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -55,6 +57,24 @@ class SaveGameSpec extends AnyWordSpec with Matchers {
       (create(1) == create(2)) shouldBe false
     }
 
+    "generate same areas with the same seed whatever the player does before" in {
+      val start = CreateGame(assets, None, seed = Some(1))
+      val areas = descend(start)
+
+      areas.size should be > 3
+      (descend(start, changeRng) == areas) shouldBe true
+      (descend(CreateGame(assets, None, seed = Some(2))) == areas) shouldBe false
+    }
+
+    "generate areas for old save without seed" in {
+      val start = CreateGame(assets, None)
+      val old = start.copy(game = start.game.copy(world = start.game.world.copy(seed = None)))
+      val loaded = CreateGame(assets, Some(Json.parse((new SaveGame)(old))))
+
+      loaded.game.world.seed shouldBe None
+      descend(loaded).size shouldBe descend(start).size
+    }
+
     "load save made with different game data" in {
       val json = (new SaveGame)(CreateGame(assets.copy(goals = Map(), transports = Map()), None))
 
@@ -81,6 +101,40 @@ class SaveGameSpec extends AnyWordSpec with Matchers {
         })
         play(state).tick should be > state.instance.tick
       })
+    }
+  }
+
+  /** Changes random numbers and entity ids, as playing does. */
+  private def changeRng(state: RunState): RunState = {
+    val (_, rng) = state.instance.rng()
+    val (_, idSeq) = state.instance.idSeq()
+
+    state.copy(instance = state.instance.copy(idSeq = idSeq, rng = rng))
+  }
+
+  /** Goes down by the first way of each area. Returns where the player arrived and everything in the areas, without ids. */
+  private def descend(state: RunState,
+                      before: RunState => RunState = identity
+                     ): List[(SiteId, Location, List[String])] = {
+    val conduits = state.game.world.conduits.values.toList filter (_.source == state.game.area)
+
+    conduits sortBy (_.id.value) match {
+      case Nil => Nil
+      case conduit :: _ =>
+        val next = ChangeArea(conduit.target, Some(conduit.id))(before(state))
+        val s = next.instance
+        val player = next.game.player
+        val contents = s.entities.values.toList collect {
+          case x: Creature if x.id != player => s"${x.location} ${x.kind}"
+          case x: Item if x.container != player => x.container(s) match {
+            case container: Locatable => s"${container.location} ${x.kind}"
+            case _ => s"${x.kind}"
+          }
+          case x: Terrain => s"${x.location} ${x.kind}"
+          case x: Wall => s"${x.location} ${x.kind}"
+        }
+
+        (conduit.target, player(s).location, contents.sorted) :: descend(next, before)
     }
   }
 

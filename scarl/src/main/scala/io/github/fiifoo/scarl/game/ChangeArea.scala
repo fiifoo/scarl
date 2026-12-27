@@ -45,7 +45,9 @@ object ChangeArea {
           states = world.states + (destination -> instance.copy(idSeq = state.instance.idSeq))
         )
       }) getOrElse {
-        GenerateArea(destination, state.instance.rng, state.instance.idSeq)(world)
+        val rng = world.siteRng(destination) getOrElse state.instance.rng
+
+        GenerateArea(destination, rng, state.instance.idSeq)(world)
       }
     }
 

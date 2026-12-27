@@ -56,8 +56,9 @@ that agents run into the same problems as people.
   documents or logs of others. This simulates a new player and is what gives the results a meaning.
 - **One life.** No copying or restoring saves, no new game after dying.
 - **New seed for each round**, so that knowledge is general and not a map. The same seed only when comparing players or
-  versions of something, and even then the dungeon is not the same: it changes with what the player does before entering
-  an area. In round 3 both runs of seed 10 landed in different places and had different rooms below.
+  versions of something. After round 5 the same seed gives the same areas and landings, whatever the player does before
+  entering them. Fights and hacking still vary with what the player does. In rounds 1-5 only the start was the same: both
+  runs of seed 10 landed in different places and had different rooms below.
 - **The tool shows only what a person would see.** Making up for poor eyesight is fair, giving advice is not. Then the
   tool would be tested instead of the player.
 - **Change one thing at a time** when comparing: the game, the tool, the briefing or the model. Otherwise it is not known
@@ -156,7 +157,7 @@ arrived to an area new in that run, or 450 calls, and left notes to the next one
 
 - **One run each is only a hint.** It does not show that Haiku is better than Sonnet. Sonnet landed in a closed room with
   a scout and a tortoise adjacent and two more tortoises near, with no stairs back. Opus had a wolf and a scout at
-  distance 4. The same seed is not the same dungeon.
+  distance 4. The same seed was not the same dungeon yet, see [Changes](#changes-made-from-the-results).
 - **Still, Sonnet played worse where it can be compared.** On the surface Opus used 5 missiles on the big group and lost no HP.
   Sonnet used none, went to a dead end and got to 13 HP. Haiku stood in a gap and got to 43 HP. Below, Sonnet attacked at
   30 HP with four machines around it, tried no hacking and died.
@@ -351,6 +352,9 @@ By Claude:
 - After round 3: losing 20 HP or more during `shoot`, `hit` or `missile` skips the rest of the commands. Repeating the last
   commands of the two deaths by several attacks now stops at 28 and 31 HP. It does not help when they are sent as separate
   calls without looking, as seed 11 did.
+- After round 5: areas depend only on the seed of the game and the area, not on what the player has done before. Only unique
+  templates, of which there is one, and variants of regions still depend on earlier areas and goals. Seeds 1-13 give different
+  areas than in the runs above. Games saved before this continue as they were.
 
 ## Tool
 

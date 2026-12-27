@@ -59,6 +59,7 @@ node tools/play.js user/play/test.json help                  # lists commands
 ```
 
 Commands and their outcomes are logged to `user/play/test.json.log`. The same seed and commands give the same game.
+With other commands the areas are still the same, but fights go differently.
 
 Results of AI players are in `docs/playtesting.md`, which spoils the game. Their briefing is `playtests/briefing.md`.
 

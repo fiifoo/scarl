@@ -21,7 +21,12 @@ object GenerateGame {
     val (random, _) = rng()
     val system = world.system.apply(assets.stellarBodies, assets.spaceships, random)
 
-    val (worldState, player) = create(WorldState(assets, system = system, transports = world.transports))
+    val (worldState, player) = create(WorldState(
+      assets,
+      seed = Some(rng.seed),
+      system = system,
+      transports = world.transports
+    ))
 
     GameState(world.start, player, worldState)
   }
