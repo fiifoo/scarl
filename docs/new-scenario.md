@@ -606,33 +606,60 @@ starting one: no coil rifle and no harpoon gun.
 - **Another way to win than kiting:** melee and allies instead of ranged attacks, and as safe. That is the best news of these games.
 - **The first form** had its guards released by an ally before the player was ready, and it cost nothing.
 
-### After five games
+### Opus, third game, won
 
-| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 |
-|---|---|---|---|---|---|
-| Result | Died, cradle | Died, cradle, second form | Won | Died, stacks | Won |
-| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls |
-| HP lost | 546 | 523 | 244 | 292+ | 210 |
-| Kills seen | 57 | 105 | 116 | 47 | 77 |
-| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 |
-| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule |
-| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 |
-| Coil rifle | No | Yes | Yes | No | No |
-| Harpoon gun | Yes | Yes | Yes | No | No |
+Seed 17, version `e65f2b4`, one agent in a session of its own, 513 calls. Route: shaft, gardens, stacks (flooded), cold store, cradle. Won at action 2751
+with 71 HP, 5 materials and three ampoules. Log and report are in `user/play/archive-3-opus`.
 
-- **Knowing the scenario matters the most.** The author won both games after the first with different branches and equipment. The
-  same branch cost 546 HP at first and 210 now. All three first tries were lost.
-- **The branches are both winnable,** and the coil rifle is not needed. Earlier suspicions of both were too strong. The pump halls give
-  machines to capture, the gardens ampoules.
-- **Difficulty is right:** the author expected "a few attempts" for an expert. Do not make it easier. If anything, it may be too easy for someone who knows it: both wins
-  had over 200 materials left.
-- **Winners stay rich.** Both entered every area with 280 materials or more. The wins used 2 and 4 charges, Opus 11 and 12.
-- **Ushers** are the danger for all, but defence, distance or killing them first handles them. They ask for the right answer, which is what
-  they were made for. Do not weaken them.
-- **Still worth looking at:** coil rifle with the cell harness and the harpoon gun as its backup, free resting, a passive first form and what is not
-  explained: disorientation, draining, corners.
+It did not see the author's notes. Titles of commits and of memory notes were visible, among them the one about the trap of the pump halls. It says
+that they did not affect the choice of the branch. It sent two calls in one message twice, at the start.
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Ampoules | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|---|
+| Shaft | 398 | 0 | 79 | 9 | 0 | 0 | | 100 | 299 |
+| Gardens | 541 | 43 | 124 | 29 | 1.5 | 2 | | 59 | 178 |
+| Stacks, flooded | 878 | 30 | 147 | 34 | 0.9 | 1 | | 70 | 94 |
+| Cold store | 461 | 103 | 73 | 10 | 10 | 2 | 1 | 17 | 103 |
+| Cradle | 435 | 66 | 108 | 21 | 3.1 | 0 | 1 | 31 | 5 |
+
+Equipment at the end: pressure hull, blast hood, fins, mirror deflector, coil rifle with the harpoon gun as its backup.
+
+- **The first win on a first try.** Opus has now won one of three, which is what the plan expected of it.
+- **83 of the 242 HP lost were its own charge.** It was fired at a bailiff three tiles away, which moved next to it before the explosion: from 100 to
+  17 HP. A radius of 1 did not remove this mistake, it only made it rarer. Charges at fast enemies nearby are the danger.
+- **Harpoon gun first again,** crafted at action 511. It fired most of the shots after that and held enemies in corridors, for about 135 materials in all.
+  Opus calls it too strong: nearly the damage of the pistol, better attack, no energy.
+- **Poor and still won:** it came to the cradle with 103 materials and ended with 5. Doors, corridors and good armor and defence made up for it.
+- **The second form was a real fight:** from 73 to 31 HP in three turns, then an ampoule. The first form was killed from outside
+  its room without an answer, for the third time.
+- **The cold store** gave 7 canisters and cost 103 HP, 83 of them by its own charge.
+
+### After six games
+
+| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 | Opus 3 |
+|---|---|---|---|---|---|---|
+| Result | Died, cradle | Died, cradle | Won | Died, stacks | Won | Won |
+| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls | Gardens |
+| HP lost | 546 | 523 | 244 | 292+ | 210 | 242 |
+| Kills seen | 57 | 105 | 116 | 47 | 77 | 103 |
+| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 | 178 |
+| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule | 103, 4 ampoules |
+| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 | 5, 17 |
+| Coil rifle | No | Yes | Yes | No | No | Yes |
+| Harpoon gun | Yes | Yes | Yes | No | No | Yes |
+| Mirror deflector | No | No | No | No | Yes | Yes |
+
+- **Difficulty is right:** three wins of six. On first tries one of four, and the author two of two after the first. Nothing should be made
+  easier or harder in general.
+- **Losing little HP is what the wins have in common:** 210-244 against 292-546. Being rich helps but is not needed.
+- **Two branches and at least two styles win:** ranged attacks with the rifle and harpoon, and melee with captured machines.
+- **The harpoon gun is the first candidate for a change.** Both players and three of the games point to it, though one of the wins was without it. It
+  is cheap to craft, cheap to fire and holds enemies. A price of 2-3 materials for a shot would make it a choice against the pistol. Not decided.
+- **The first form of the Keeper is the second.** It has never fought back when shot from a distance. Not decided.
+- **Gardens:** two wins of three, pump halls one of three. Too few to say anything.
+- **Still worth looking at:** what is not explained: disorientation, draining, corners.
 - **Next to find out:** if agents improve when the briefing is updated from their own games, as in the Iridan scenario. Nothing from the author's games
-  goes there.
+  goes there. The first round of three runs of Opus is now done.
 
 ### For making levels in general
 
