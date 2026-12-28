@@ -535,23 +535,104 @@ Equipment at the end: cell harness, sounding helm, fins, bulkhead plate and coil
   nothing, as there was no melee.
 - **What draining does was not understood** after seeing both versions, only guessed right. The control should tell more.
 
-### After three games
+### Opus, second game
 
-| | Author 1 | Opus | Author 2 |
-|---|---|---|---|
-| Result | Died, cradle | Died, cradle, second form | Won |
-| Branch | Pump halls | Gardens | Gardens |
-| HP lost | 546 | 523 | 244 |
-| Kills seen | 57 | 105 | 116 |
-| Arrived in cradle with | 214 materials | 39 materials, 4 ampoules | 300 materials, 5 ampoules |
-| Heals | 16 | 9 | 10 |
-| Coil rifle | No | Yes | Yes |
+Seed 16, version `0151e9b`, one agent in a session of its own, 318 calls. Route: shaft, pump halls (drained), stacks. Died there at action 1302 to an
+usher, 18 materials left. Log and report are in `user/play/archive-2-opus`.
 
-- **The difficulty is about right:** a win on the second try fits "a few attempts" for an expert. Do not make it easier.
-- **The gap between a good and a bad game is large,** which is the snowball the plan tried to avoid. How much is from the rifle, the branch or
-  learning can't be told from three games.
-- **Suspects, in this order:** coil rifle with the cell harness and the harpoon gun as its backup, free resting, gardens being richer than the pump halls, a passive first form.
-- **Next to find out:** a game through the pump halls by someone who knows the scenario, and one without a coil rifle.
+Nearly blind: titles of the latest commits were visible to it, one of them about the trap of the pump halls. It says that it thought of that when
+choosing the branch. It did not see the author's notes.
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Charges | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|
+| Shaft | 420 | 21 | 79 | 12 | 1.8 | 1 | 4 | 244 |
+| Pump halls | 664 | 138 | 147 | 23 | 6.0 | 4 | 6 | 99 |
+| Stacks, drained | 211 | 133+ | 151 | 12 | 11 | 1 + ampoule | 2 | 18 |
+
+- **Charges made it poor:** 12 of them, 300 materials, against 180 for heals. It cleared all of the pump halls and left with 99.
+- **An usher killed again.** 117 HP or more of 292 were lost to ushers, all of it by bypassing armor: 8 hits did nothing, 7 did 9-30. It wore 52
+  armor and 35 defence, pressure hull and bulkhead plate, which is what the design says is not safe alone.
+- **No upgrade of a ranged weapon,** neither coil rifle nor harpoon gun. It had components for the harpoon but chose armor.
+- **It had a way out:** the hatch was 3-4 tiles away with 43 HP and 48 materials.
+- **Line of fire is not the same both ways.** Both agents reported it as a bug. It is a feature, see below.
+
+**Line of fire is a feature,** decided by the author: the one nearest to a corner has the advantage, so it is possible to shoot from the safety of a
+corner. Do not make it symmetric. The engine draws the line from the shooter, and lines each way differ for 56 of 216 positions within
+7 tiles (26 %). An example with a target 4 tiles away and 2 to the side:
+
+- Wall straight beside the shooter, towards the target: the shooter can shoot and the target can't answer. This is the corner to use.
+- Wall diagonally beside, with the straight tile open: the other way around. This is where Opus stood when it complained.
+
+No agent found this out. It could be told to players, as it looks like a bug.
+
+### The author, third game, won
+
+Seed 382168276, version `0151e9b`, about 40 minutes. Route: shaft, pump halls (drained), stacks, cold store, cradle. Won at action 2469 with 72 HP
+and 205 materials. Knew the scenario from two games.
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|
+| Shaft | 303 | 0 | 79 | 11 | 0 | 0 | 100 | 300 |
+| Pump halls | 620 | 24 | 147 | 12 | 2.0 | 1 | 76 | 300 |
+| Stacks, drained | 657 | 48 | 151 | 19 | 2.5 | 1 | 55 | 280 |
+| Cold store | 340 | 40 | 73 | 9 | 4.4 | 2 | 42 | 300 |
+| Cradle | 468 | 98 | 108 | 26 | 3.8 | 1 + ampoule | 32 | 205 |
+
+Kills include those of captured machines. HP lost is the net change of each turn.
+
+Equipment at the end: pressure hull, blast hood, fins, mirror deflector, long pike, and ram gauntlets or splice gloves by need. The arc pistol was the
+starting one: no coil rifle and no harpoon gun.
+
+- **Defence and armor together work.** The author focused on both and kept evasive stance on from the stacks to the end. 70 % of attacks were evaded,
+  against about 50 % in the first game and 57 % in the second. The first game and Opus 2 gave up defence for armor, and died to
+  bypassing hits. The mirror deflector is what makes both possible.
+- **Changing gloves** between ram gauntlets and splice gloves, eleven times. Both kinds are full strength when needed, for one turn. The trade
+  between them is smaller than planned, and the author found it by themself. Fun, not a problem.
+- **Hacking became a weapon:** 19 machines captured with 40 tries.
+
+  | | Porter | Sentry | Lamplighter | Bailiff | Usher |
+  |---|---|---|---|---|---|
+  | Splice gloves | 7 of 9 | 3 of 3 | 2 of 2 | 3 of 10 | 1 of 9 |
+  | Without | 2 of 5 | | 1 of 1 | | 0 of 1 |
+
+  Turns with a hacking try cost 93 HP, nearly half of all. Trying on ushers and bailiffs next to other enemies is what hurt. Security by the worth of the
+  machine works.
+- **Hacking in a swarm nearly lost the game.** In the cradle the author went from 100 to 32 HP in about 20 actions while several enemies attacked. Three
+  tries on an usher failed, then four in a row on a bailiff and a porter, and running away was the only choice left. A failed try costs a turn for everybody around, so its
+  price grows with the number of enemies. A success takes a second turn to capture the machine, and three of those captured there were destroyed
+  within a few turns. The author calls it risky with multiple enemies. This is a good limit for hacking and
+  should stay: it is for lone machines, or for those met at a doorway.
+- **Allies fought the last fight too.** They shot the Keeper, and the second form spent its attacks on them. Its four hits on the player did no damage.
+- **Another way to win than kiting:** melee and allies instead of ranged attacks, and as safe. That is the best news of these games.
+- **The first form** had its guards released by an ally before the player was ready, and it cost nothing.
+
+### After five games
+
+| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 |
+|---|---|---|---|---|---|
+| Result | Died, cradle | Died, cradle, second form | Won | Died, stacks | Won |
+| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls |
+| HP lost | 546 | 523 | 244 | 292+ | 210 |
+| Kills seen | 57 | 105 | 116 | 47 | 77 |
+| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 |
+| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule |
+| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 |
+| Coil rifle | No | Yes | Yes | No | No |
+| Harpoon gun | Yes | Yes | Yes | No | No |
+
+- **Knowing the scenario matters the most.** The author won both games after the first with different branches and equipment. The
+  same branch cost 546 HP at first and 210 now. All three first tries were lost.
+- **The branches are both winnable,** and the coil rifle is not needed. Earlier suspicions of both were too strong. The pump halls give
+  machines to capture, the gardens ampoules.
+- **Difficulty is right:** the author expected "a few attempts" for an expert. Do not make it easier. If anything, it may be too easy for someone who knows it: both wins
+  had over 200 materials left.
+- **Winners stay rich.** Both entered every area with 280 materials or more. The wins used 2 and 4 charges, Opus 11 and 12.
+- **Ushers** are the danger for all, but defence, distance or killing them first handles them. They ask for the right answer, which is what
+  they were made for. Do not weaken them.
+- **Still worth looking at:** coil rifle with the cell harness and the harpoon gun as its backup, free resting, a passive first form and what is not
+  explained: disorientation, draining, corners.
+- **Next to find out:** if agents improve when the briefing is updated from their own games, as in the Iridan scenario. Nothing from the author's games
+  goes there.
 
 ### For making levels in general
 
