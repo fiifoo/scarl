@@ -25,7 +25,7 @@ from a copy outside the repository.
 
 | Belief | What is true | Source |
 |---|---|---|
-| Evasive stance is too strong | The base defence does the work. In the logs 81 % of attacks were evaded with the stance and 75 % without. It also makes fights longer: with starting equipment, one to one, it costs about 20 % **more** HP for each kill, and late in the game makes no difference. It is only good when not attacking: moving, healing, waiting, letting friends fight. Changing it takes no time, so it can be used for exactly those turns | Exact, logs, model |
+| Evasive stance is too strong (**true after all** with good equipment, see [Evasive stance](#evasive-stance)) | The base defence does the work. In the logs 81 % of attacks were evaded with the stance and 75 % without. It also makes fights longer: with starting equipment, one to one, it costs about 20 % **more** HP for each kill, and late in the game makes no difference. It is only good when not attacking: moving, healing, waiting, letting friends fight. Changing it takes no time, so it can be used for exactly those turns | Exact, logs, model |
 | Enemies queue at one open door of the core because they are passive | They can't open the others. Creatures have no keys, and pathfinding treats a locked door as a wall. Iridans also use the roaming strategy, which reacts only to what is in the next sector or two | Code |
 | Hacking is too strong because it always succeeds with the gloves | 50 % with skill 30 and 70 % with 50, as measured. What makes it strong is the flat security of 30 whatever the machine is worth. Only the hunters of the core approach have 60 | Exact, data |
 | Components run out | Winners gained 13-30 of them, and up to 9 were left unused. Merging costs 1 and recycling the replaced item gives 1, so the best upgrades are free | Logs, data |
@@ -700,15 +700,53 @@ Equipment at the end: pressure hull, blast hood, starting gloves, magnet boots, 
 - **All wins had fins,** and both games without them were lost. Two of the games with them were lost too, so fins are not enough alone. This is the clearest
   "one item is too good" so far.
 - **Arriving rich in the cradle does not win:** the author came there with 300 materials and five ampoules and used nearly all of it.
-- **Candidates for a change,** in this order, none decided:
-  1. Fins against magnet boots: less defence for fins, for example 5 as the starting boots have, or more for magnet boots.
-  2. The harpoon gun: 2-3 materials for a shot. Less urgent after this game.
-  3. The first form of the Keeper does not answer when shot from afar.
-  4. The second form: less swing, for example a little less attack or weaker disorientation, or a turn between getting up and
+- **Candidates for a change,** in this order, none decided. The author wants to decide and make the changes as a whole later, not one by one:
+  1. Evasive stance, by the author. See below.
+  2. Fins against magnet boots: less defence for fins, for example 5 as the starting boots have, or more for magnet boots.
+  3. The harpoon gun: 2-3 materials for a shot. Less urgent after this game.
+  4. The first form of the Keeper does not answer when shot from afar.
+  5. The second form: less swing, for example a little less attack or weaker disorientation, or a turn between getting up and
      the first attack. The last would also make the moment readable.
 - **Still worth looking at:** what is not explained: disorientation, draining, corners.
 - **Next to find out:** if agents improve when the briefing is updated from their own games, as in the Iridan scenario. Nothing from the author's games
   goes there. The first round of three runs of Opus is done.
+
+### Evasive stance
+
+The author's top candidate for a change: too strong, though it depends on the equipment, and turning it on and off is free. In the fourth game it was off
+by default, because both weapons used resources and the stance makes them miss more. The author thinks that it was still a bad idea.
+
+**The rules:** defence +20 %, both attacks -20 %. Changing takes no time. Aim stance is held for at least 2 turns, evasive for 1, which means that it can be turned
+off again after any turn. So it can be on for exactly those turns when the player moves, heals or hacks, without any price.
+
+**When attacking,** one to one until the enemy is dead, HP lost with the stance off and on, from a model with the rules of the engine:
+
+| Equipment, defence / armor | Porter | Usher | Bailiff | Sentry | Second form |
+|---|---|---|---|---|---|
+| Start, 50 / 30 | 11.5, 13.8 | 6.6, 7.8 | 12.1, 13.0 | 6.8, 7.8 | 47, 51 |
+| Third game with long pike, 51 / 46 | 1.9, 2.0 | 0.4, 0.4 | 1.2, 0.9 | 0.5, 0.5 | 6.1, 5.2 |
+| Fourth game with arc pistol, 43 / 50 | 3.5, 4.3 | 1.6, 1.3 | 5.4, 3.2 | 2.6, 1.2 | 20, 14 |
+
+**When not attacking,** HP for each attack of an enemy, off and on:
+
+| Equipment | Usher | Bailiff | Second form |
+|---|---|---|---|
+| Start | 2.1, 1.8 | 4.5, 3.4 | 6.3, 4.9 |
+| Third game | 0.3, 0.3 | 1.1, 0.6 | 1.9, 1.2 |
+| Fourth game | 0.5, 0.3 | 2.0, 0.9 | 2.8, 1.4 |
+
+- **The earlier verdict was only about starting equipment,** where attacking in the stance costs more HP than it saves. With high armor it turns around: what is left
+  are the bypassing hits, and those depend on the attack being above the defence. A little more defence then removes half of the damage.
+- **In the games of the author** attacks did damage 8-9 % of the time with the stance in games 2-4, and 12-32 % without. In the first game, 22 % both ways. Situations differ,
+  so this is a hint and not a proof.
+- **The same was said of the Iridan scenario:** "too strong with defence 60 or more".
+
+**Ways to change it,** not decided. It is a rule of the engine, so it changes the Iridan scenario and the published game too:
+
+1. A minimum of 3 turns, as aim stance has 2. Removes the free switching for a single heal or hack, and makes it a decision. One number.
+2. A bigger price or a smaller gain, for example defence +15 %. Needed if it is still always on, as the minimum does nothing to that.
+
+The first one is the smaller change.
 
 ### For making levels in general
 
