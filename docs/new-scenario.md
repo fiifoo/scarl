@@ -634,32 +634,81 @@ Equipment at the end: pressure hull, blast hood, fins, mirror deflector, coil ri
   its room without an answer, for the third time.
 - **The cold store** gave 7 canisters and cost 103 HP, 83 of them by its own charge.
 
-### After six games
+### The author, fourth game, an experiment
 
-| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 | Opus 3 |
-|---|---|---|---|---|---|---|
-| Result | Died, cradle | Died, cradle | Won | Died, stacks | Won | Won |
-| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls | Gardens |
-| HP lost | 546 | 523 | 244 | 292+ | 210 | 242 |
-| Kills seen | 57 | 105 | 116 | 47 | 77 | 103 |
-| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 | 178 |
-| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule | 103, 4 ampoules |
-| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 | 5, 17 |
-| Coil rifle | No | Yes | Yes | No | No | Yes |
-| Harpoon gun | Yes | Yes | Yes | No | No | Yes |
-| Mirror deflector | No | No | No | No | Yes | Yes |
+Seed -1416915019, version `415013d`, about 35 minutes. Route: shaft, gardens, stacks (flooded), cold store, cradle. Died at action 2284 to the second form of
+the Keeper, 87 materials left, all five ampoules used. The question was if the scenario can be won without fins. The author says that it is possible but
+much harder.
 
-- **Difficulty is right:** three wins of six. On first tries one of four, and the author two of two after the first. Nothing should be made
-  easier or harder in general.
-- **Losing little HP is what the wins have in common:** 210-244 against 292-546. Being rich helps but is not needed.
-- **Two branches and at least two styles win:** ranged attacks with the rifle and harpoon, and melee with captured machines.
-- **The harpoon gun is the first candidate for a change.** Both players and three of the games point to it, though one of the wins was without it. It
-  is cheap to craft, cheap to fire and holds enemies. A price of 2-3 materials for a shot would make it a choice against the pistol. Not decided.
-- **The first form of the Keeper is the second.** It has never fought back when shot from a distance. Not decided.
-- **Gardens:** two wins of three, pump halls one of three. Too few to say anything.
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Ampoules | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|---|
+| Shaft | 259 | 9 | 79 | 8 | 1.1 | 1 | | 91 | 295 |
+| Gardens | 483 | 66 | 124 | 29 | 2.3 | 2 | | 34 | 300 |
+| Stacks, flooded | 780 | 164 | 147 | 42 | 3.9 | 5 | | 25 | 260 |
+| Cold store | 329 | 58 | 73 | 10 | 5.8 | 3 | | 52 | 300 |
+| Cradle | 369 | 479 | 108 | 24 | 20 | 7 | 5 | 1, then died | 87 |
+
+HP lost includes here what was hidden behind heals and ampoules, 100 HP in the cradle. The tables of the other games do not.
+
+Equipment at the end: pressure hull, blast hood, starting gloves, magnet boots, mirror deflector, ice saw and harpoon gun.
+
+| | Defence | Armor | Speed |
+|---|---|---|---|
+| This game | 43 | 50 | 85 |
+| The same with fins | 53 | 43 | 135 |
+| Third game, won | 51 | 46 | 135 |
+
+- **Fins are too good a trade.** They were meant to be speed for armor. But they also have the best defence of all boots, 10 more than magnet boots, for 7 less
+  armor. The author wanted the most defence and armor, and lost defence with it. Being slow should pay more than it does.
+- **The swarm of the cradle cost 379 HP in about 60 actions,** standing in the open with up to four enemies around: five ampoules and four heals, down
+  to 1 HP. The harpoon and patience got out of it. The author calls it a strategic error, and the recovery a miracle.
+- **Slow means that a bad place can't be left.** In the third game the author ran from the same situation with 32 HP. Here there was no such choice. Speed is
+  the way to repair mistakes, more than a way to fight.
+- **The Keeper: 100 HP in three turns,** four hits of four, all bypassing armor. It got up next to the player, whose evasive stance was
+  off, and the first hit disoriented.
+
+  | Calculated for one attack of the second form | HP |
+  |---|---|
+  | Defence 43 | 2.8 |
+  | With evasive stance | 1.4 |
+  | Disoriented | 12.4 |
+
+  That much from four attacks, disoriented after the first, happens about once in 40. So it was bad luck, but of the kind which disorientation makes common.
+  One step at this speed while disoriented let it attack twice. The author names moving as the mistake.
+- **The same enemy did 0 HP in the third game** to nearly the same armor, with evasive stance on and allies around. It did 49 and 7 to Opus 1
+  and 42 to Opus 3. The second form is the swingiest thing of the scenario.
+- **The harpoon gun did not carry this game,** though it was the only ranged weapon: 63 shots in the cradle. It is strong with distance and speed.
+- **The ice saw** was tried for the first time by anyone.
+
+### After seven games
+
+| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 | Opus 3 | Author 4 |
+|---|---|---|---|---|---|---|---|
+| Result | Died, cradle | Died, cradle | Won | Died, stacks | Won | Won | Died, cradle |
+| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls | Gardens | Gardens |
+| HP lost | 546 | 523 | 244 | 292+ | 210 | 242 | 776 |
+| Kills seen | 57 | 105 | 116 | 47 | 77 | 103 | 113 |
+| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 | 178 | 300 |
+| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule | 103, 4 ampoules | 300, 5 ampoules |
+| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 | 5, 17 | 18, 0 |
+| Coil rifle | No | Yes | Yes | No | No | Yes | No |
+| Harpoon gun | Yes | Yes | Yes | No | No | Yes | Yes |
+| Mirror deflector | No | No | No | No | Yes | Yes | Yes |
+| Fins | Yes | Yes | Yes | No | Yes | Yes | No |
+
+- **Difficulty is right:** three wins of seven. The author, knowing the scenario, won two of three and lost the one which was an experiment. Do not change it in general.
+- **All wins had fins,** and both games without them were lost. Two of the games with them were lost too, so fins are not enough alone. This is the clearest
+  "one item is too good" so far.
+- **Arriving rich in the cradle does not win:** the author came there with 300 materials and five ampoules and used nearly all of it.
+- **Candidates for a change,** in this order, none decided:
+  1. Fins against magnet boots: less defence for fins, for example 5 as the starting boots have, or more for magnet boots.
+  2. The harpoon gun: 2-3 materials for a shot. Less urgent after this game.
+  3. The first form of the Keeper does not answer when shot from afar.
+  4. The second form: less swing, for example a little less attack or weaker disorientation, or a turn between getting up and
+     the first attack. The last would also make the moment readable.
 - **Still worth looking at:** what is not explained: disorientation, draining, corners.
 - **Next to find out:** if agents improve when the briefing is updated from their own games, as in the Iridan scenario. Nothing from the author's games
-  goes there. The first round of three runs of Opus is now done.
+  goes there. The first round of three runs of Opus is done.
 
 ### For making levels in general
 
