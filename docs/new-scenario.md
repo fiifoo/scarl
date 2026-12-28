@@ -496,7 +496,62 @@ Counted from the log, net change of each command:
   either, nor try to talk to the Keeper, though the goal says to talk.
 - **Length** was 2771 actions with the cold store, inside the planned 2000-2800.
 
-**After two games:** look at the cradle first. A third and a fourth game are needed before changing numbers.
+### The author, second game, won
+
+Seed 329590095, 2026-12-28, about 49 minutes. Route: shaft, gardens, stacks (flooded), cold store, cradle. Won at action 2999 with 100 HP,
+260 materials and five ampoules unused. No longer blind, except for the gardens, the flooded stacks, the cold store and the ending.
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|
+| Shaft | 283 | 0 | 79 | 7 | 0 | 0 | 100 | 300 |
+| Gardens | 609 | 15 | 124 | 29 | 0.5 | 1 | 85 | 300 |
+| Stacks, flooded | 1003 | 128 | 147 | 44 | 2.9 | 4 | 34 | 285 |
+| Cold store | 416 | 47 | 73 | 10 | 4.7 | 3 | 65 | 300 |
+| Cradle | 636 | 54 | 108 | 26 | 2.1 | 2 | 46 | 260 |
+
+Equipment at the end: cell harness, sounding helm, fins, bulkhead plate and coil rifle. Long pike and harpoon gun in the other set.
+
+- **Coil rifle and cell harness are the likely winners.** The rifle was found in the gardens. The harness gives 140 energy and nearly twice the
+  regeneration, about 9 for each action against 5, and a shot costs 28. The table of sets above never tried them together.
+- **The harpoon gun covers the only weakness of the rifle.** When energy ran out, the author took a few steps back, changed the weapon set
+  and went on with materials, while energy came back and enemies were held still. 20 shots, 16 hits, 9 of which immobilized, for 20 materials in
+  the whole game. Changing the set takes a turn, which the steps back pay for. So the 28 energy of the rifle is not a limit, and the two should be balanced
+  together: making the rifle cost more would only move shots to the harpoon.
+- **Kiting:** 257 shots against 26 melee attacks, two thirds of the shots from 4 tiles or more. 81 % of shots hit, against 60 % in the first game.
+  The author says that enemies are melee oriented, and that speed with some armor was very effective.
+- **Same thing in all three games:** ranged attacks from afar with free energy have no counter. Opus also did best with the rifle.
+  Only sentries and ushers answer from a distance, and those did 167 of the 244 HP lost.
+- **The last fight cost nothing.** The Keeper was hit, the guards were shot from the doors one by one, the first form was shot from outside,
+  and the second form died to three hits of four shots. It cost Opus 56 HP in two hits, so its danger depends on not getting its turn.
+- **Supplies were never needed.** Five ampoules and 260 materials left are 460 HP of healing. The author notes that the gardens gave lots of
+  ampoules. The sign "materials unused at the end" of the plan was met, but by a player who was winning.
+- **HP for each kill in the cradle was 2.1,** against 13 and 9 in the lost games. The limit for "growth is too fast" was 2.
+- **Vents** were welded shut in both areas. The author says it could have been checked earlier. The one of the stacks was open
+  for most of the visit: 15 eels and 11 shoals were killed there.
+- **The decoy worked** as planned once: a sentry shot it four times before it was destroyed.
+- **The Keeper was talked to** before attacking, as the goal tells, and "does not respond". Both the goal and the story ask for
+  talking, so an answer would be worth writing.
+- **Hacking** was used only for doors. The author forgot to look which enemies are machines, and thinks that hacking gloves would have cost
+  nothing, as there was no melee.
+- **What draining does was not understood** after seeing both versions, only guessed right. The control should tell more.
+
+### After three games
+
+| | Author 1 | Opus | Author 2 |
+|---|---|---|---|
+| Result | Died, cradle | Died, cradle, second form | Won |
+| Branch | Pump halls | Gardens | Gardens |
+| HP lost | 546 | 523 | 244 |
+| Kills seen | 57 | 105 | 116 |
+| Arrived in cradle with | 214 materials | 39 materials, 4 ampoules | 300 materials, 5 ampoules |
+| Heals | 16 | 9 | 10 |
+| Coil rifle | No | Yes | Yes |
+
+- **The difficulty is about right:** a win on the second try fits "a few attempts" for an expert. Do not make it easier.
+- **The gap between a good and a bad game is large,** which is the snowball the plan tried to avoid. How much is from the rifle, the branch or
+  learning can't be told from three games.
+- **Suspects, in this order:** coil rifle with the cell harness and the harpoon gun as its backup, free resting, gardens being richer than the pump halls, a passive first form.
+- **Next to find out:** a game through the pump halls by someone who knows the scenario, and one without a coil rifle.
 
 ### For making levels in general
 
