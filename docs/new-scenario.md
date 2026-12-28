@@ -9,9 +9,10 @@
 - [Design](#design), [Areas](#areas), [Creatures](#creatures), [Equipment](#equipment): what will be made.
 - [Budget](#budget): how hard it should be, in numbers.
 - [Building](#building) and [Playtesting](#playtesting): how to get there.
+- [Results](#results): what was measured when it was played.
 - [Risks](#risks): what may turn out wrong.
 
-Status: built, not playtested. Numbers are starting values for the first playtest. What was settled while building is in
+Status: built, first playtests going on. Numbers are starting values for them. What was settled while building is in
 [As built](#as-built).
 
 How the claims were checked: *code* is read from the engine, *exact* is calculated from its rules, *logs* are the 19 logs
@@ -319,7 +320,8 @@ What to change if it is off, in this order, one at a time:
   where they are, how they are turned and where in them things lie. The kinds of equipment are random.
 - **Storage doors** in the pump halls, the stacks and the cold store are locked bulkheads with security 30, and nothing happens on a
   failed hack. There is no key for them.
-- **The trap of the pump halls** is in the room of the pump control. A plate behind its door brings a bulkhead down. It is
+- **The trap of the pump halls** is in the room of the pump control. A plate behind its door brings a bulkhead down, in a passage
+  one tile wide. At first there was open floor on both sides of it, and the author walked around it. It is
   opened by a button in the same room, by using the control or by hacking, so nobody is stuck there.
 - **Ambush of the stacks:** two porters, an usher and a bailiff when drained, and a lamplighter instead of one porter when flooded.
 - **Cradle:** a chamber with a ring of six rooms around it, inside the area. None of its doors is locked. Sea life attacks from the start too, so that what comes from the vent finds the player.
@@ -372,6 +374,136 @@ Signs that something is wrong:
 | Nobody uses the pump control or goes to the cold store | The choice is not understood or not worth it |
 | Players end with materials unused | Too much of them, or they do not know that they are about to die |
 | Actions over 3500 | Too long, or resting is too useful |
+
+## Results
+
+Data for balancing, not for players: nothing here goes to a briefing.
+
+### The author, blind
+
+Seed 942965702, 2026-12-28, version `0fcacf0`, about 44 minutes after leaving the station. Route: shaft, pump halls (drained), stacks,
+cradle. Died there at action 1724, killed by an usher, 15 materials left. Saw the Keeper but did not attack it. The log is in
+`user/play/browser`.
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|
+| Shaft | 342 | 6 | 79 | 9 | 0.7 | 1 | 94 | 300 |
+| Pump halls | 557 | 76 | 147 | 14 | 5.4 | 3 | 66 | 300 |
+| Stacks, drained | 605 | 250 | 151 | 17 | 15 | 7 + ampoule | 7 | 214 |
+| Cradle | 209 | 214+ | 108 | 17 | 13 | 5 | 4, then died | 15 |
+
+HP lost is the net change of each turn, so a hit during a heal is hidden: in all about 576 instead of 546. Kills are from
+messages.
+
+**Where the HP went**
+
+| Enemy | Hits, with damage | HP | Killed | HP for each kill | Planned, start and late |
+|---|---|---|---|---|---|
+| Usher | 31, 13 | about 200, 30 more during heals | 8 | 25+ | 22, 3 |
+| Sentry | 20, 8 | 135 | 8 | 17 | 7, 2 |
+| Bailiff | 3, 3 | 85 | 7 | 12 | 12, 2 |
+| Eel | 4, 3 | about 41 | 4 | 10 | 8, 2 |
+| Lamplighter | 17, 6 | 38 | 11 | 3 | 5, 1 |
+| Porter | 3, 1 | 34 | 13 | 3 | 11, 3 |
+
+**What it says**
+
+- **The total fits, the shape does not.** 546 HP against the planned 485 for the route, but it goes 0.7, 5, 15, 13 for each kill when the plan
+  was flat. In the Iridan scenario it falls. The shaft and the pump halls taught nothing about what kills later.
+- **Ushers decide the end.** 40 % of all HP lost, and the killer. Upgrades did not make them cheaper as planned.
+- **Disorientation is the multiplier, not damage.** It halves defence. With the equipment at the end, calculated from the rules:
+
+  | Defence / armor | HP for each attack of an usher | Bailiff | Sentry |
+  |---|---|---|---|
+  | 50 / 30, start | 2.1 | 4.5 | 3.0 |
+  | 40 / 45, blast hood, bulkhead plate, fins | 1.0 | 3.2 | 1.9 |
+  | The same, disoriented | 7.6 | 11.6 | 9.5 |
+  | The same, evasive stance | 0.3 | 1.5 | 0.7 |
+
+  It takes hold also from a hit without damage, and in the cradle 16 messages of it came from 21 hits of ushers. The model fought
+  one or two enemies at a time and undervalued this.
+- **Armor bypass was 76 % of the damage**, 440 of 576. By design armor alone is not safe, but trading defence for armor also makes
+  nearly all remaining damage bypasses: rare and big, not small and steady. Largest hits were 44, 37 and 34. A player sees
+  many "without any damage" and then loses a third of the health.
+- **The first bailiff was bad luck.** 85 HP in three hits. The chance for that much in three attacks is about 1 in 4000. Do not
+  balance by it.
+- **Materials went to healing:** 16 heals, 480 materials. Three charges, 75. 22 for the harpoon and 5 for the scanner. Of the 325
+  in 13 canisters, 28 were wasted by the cap.
+- **The cradle was entered with 214 materials and 100 HP**, near what the budget assumes, and the materials were down to 90 after 70 actions. The
+  end was not lost by arriving poor. It was lost by what the ushers took there.
+- **Both ran out** in the last fight: 15 materials and 7-27 energy, when a heal needs 30 of each. The last 61 actions were played without a
+  possibility to heal. The arc pistol and the medkit share the energy.
+- **Components:** 13 gained, 12 used, on pike, harpoon, plate and fins. Together with the found hood five upgrades, as planned.
+- **Vents** brought one eel in each area. Neither was welded shut. The first one at the cradle came in the middle of the worst fight.
+- **Cold store** was not visited.
+- **The harpoon worked** when used: bailiffs in the cradle did no damage at all, four were killed.
+
+**What the author said**
+
+| Note | Reading |
+|---|---|
+| Choosing between equipment felt interesting | Trades work. Keep |
+| Not sure what being disoriented does. First guess was random movement | The effect which matters the most is not explained where it is seen. The message could say it, as a fix of the UI and not of balance |
+| Never found a right moment for the decoy | Its description tells that it must be placed before being seen, so the problem is recognizing the moment, or the fear of wasting the only one |
+| Thought of closing the vent, then forgot | The pressure is too weak to be remembered, or welding is not suggested when something comes up |
+| Forgot the harpoon against the first bailiff | Conditions are not yet a habit at that point |
+| Lost a lot at the stacks | As measured |
+| Wondered what not draining would have done | The choice is noticed, its result is not. Fine for a second game |
+| Starting items can't be recycled, asked if on purpose | Not told anywhere |
+
+**Ideas, not decided.** One game is a hint, and nothing is changed before there are more:
+
+1. Explain disorientation and closing of vents in texts first. It costs no balance.
+2. One usher alone earlier, in the open, so that it is learned before it comes with others. There are two in the pump halls and the author
+   met them without losing HP.
+3. If others die to ushers too: strength of the disorientation from 22 down, or a few turns of immunity after it ends. Not fewer canisters or
+   enemies, which would not change what kills.
+4. The shaft may be a little too easy for this player, but beginners have not been seen there. Leave it.
+
+### Opus, the same seed
+
+One agent, 566 calls, version `0fcacf0` with the bulkhead of the pump halls fixed. Route: shaft, gardens, stacks (flooded), cold store, cradle. Died at
+action 2771 to a sentry while fleeing the second form, 20 materials left. Log and reports are in `user/play/archive-1-opus`.
+
+**Not a clean run.** The agent got the author's notes of their game as background, and says that they affected its choice of the
+gardens and how much it gathered before the cradle. It also sent two calls in one message three times. Next runs should be started from a
+session where the game has not been discussed.
+
+Counted from the log, net change of each command:
+
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Ampoules | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|---|
+| Shaft | 428 | 59 | 79 | 8 | 7.4 | 2 | | 41 | 289 |
+| Gardens | 476 | 117 | 124 | 29 | 4.0 | 4 | | 43 | 136 |
+| Stacks, flooded | 727 | 84 | 147 | 33 | 2.5 | 2 | | 33 | 39 |
+| Cold store | 356 | 10 | 73 | 8 | 1.3 | | 1 | 66 | 39 |
+| Cradle | 731 | 253 | 108 | 27 | 9.4 | 1 | 4 | died | 20 |
+
+- **Both died in the cradle, where both lost about twice what was planned.** That is the clearest finding so far. The areas before it
+  differ: the stacks cost the author 250 and Opus 84, but on different routes, so it says nothing of the route yet.
+- **Opus arrived poor, the author did not:** 39 materials against 214. Opus got further, to the second form with 59 HP. Ampoules
+  replaced heals there.
+- **Ushers were not its problem,** at least 60 HP for 9 killed against 230 for 8. It shot them from a distance and through doors, so
+  how they are fought matters. This speaks against weakening them yet.
+- **The first form is too passive.** After its guards were dead it was shot from 7 tiles in ten shots, with rests in between, without any answer.
+  The plan accepted this. In play it is a pause before the real fight.
+- **The second form hits hard:** 49 HP in one hit bypassing armor, then 7. From 59 HP that is nearly death from one mistake.
+- **Coil rifle and resting:** energy comes back for free, so nothing limits the rifle when nobody is hunting. Its shortage of
+  shots is not a real cost.
+- **Harpoon gun** may be too good for 1 material. Opus says that it carried the run, and bailiffs did little to either player when it was used.
+- **Splice gloves** were called a waste: all 7 hacks with them failed. That is partly luck.
+- **Nobody has used** the decoy or closed a vent. Opus tried a vent with 1 material and was refused. Opus did not use stances
+  either, nor try to talk to the Keeper, though the goal says to talk.
+- **Length** was 2771 actions with the cold store, inside the planned 2000-2800.
+
+**After two games:** look at the cradle first. A third and a fourth game are needed before changing numbers.
+
+### For making levels in general
+
+- Measure HP for each kill by area. The curve tells more than the total.
+- A model of duels misses what conditions do in groups. Test groups with the condition on.
+- A lot of armor and little defence turns damage into rare big hits. That feels unfair even when the average is low.
+- Everything new needs one safe place where it is met alone.
 
 ## Risks
 
