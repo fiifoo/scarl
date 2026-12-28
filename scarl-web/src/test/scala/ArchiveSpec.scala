@@ -1,5 +1,5 @@
 import game.{CreateGame, LoadGame, SaveGame}
-import io.github.fiifoo.scarl.action.{CommunicateAction, ConverseAction, PassAction, UseItemAction}
+import io.github.fiifoo.scarl.action.{CommunicateAction, ConverseAction, MoveAction, PassAction, UseItemAction}
 import io.github.fiifoo.scarl.area.AreaId
 import io.github.fiifoo.scarl.core.State
 import io.github.fiifoo.scarl.core.communication.CommunicationId
@@ -13,6 +13,7 @@ import io.github.fiifoo.scarl.core.world.GoalId
 import io.github.fiifoo.scarl.effect.combat.{DamageEffect, HitEffect}
 import io.github.fiifoo.scarl.game.api.GameAction
 import io.github.fiifoo.scarl.game.{ChangeArea, EndGame, RunState}
+import io.github.fiifoo.scarl.mechanism.CreateEntityMechanism
 import io.github.fiifoo.scarl.rule.AttackRule
 import io.github.fiifoo.scarl.world.{GenerateArea, SiteId, WorldId, WorldState}
 import org.scalatest.matchers.should.Matchers
@@ -210,6 +211,45 @@ class ArchiveSpec extends AnyWordSpec with Matchers {
       val world = arrive(used, "stacks").game.world
       world.goals should contain(drained)
       world.usedAreas should contain(AreaId("archive/stacks-drained"))
+    }
+
+    "close the way out of the pump control with the trap" in {
+      val state = arrive(start, "pumps")
+      val s = state.instance
+      val (_, control) = (items(s) find (_._1.kind == item("pump-control"))).get
+      val (release, button) = (items(s) find (_._1.kind == item("door-release"))).get
+      val trap = (s.entities.values collectFirst {
+        case x: Machinery if x.mechanism.isInstanceOf[CreateEntityMechanism] => x
+      }).get
+      val exit = s.conduits.entrances.values.head
+
+      def isOpen(state: RunState): Boolean = {
+        val blocked = items(state.instance) exists (x => {
+          x._1.kind == item("bulkhead-closed") && trap.targets.contains(x._2)
+        })
+        // Ordinary doors do not matter, only the bulkhead of the trap.
+        val free = reach(state.instance, control, closedDoors = false) -- (if (blocked) trap.targets else Set())
+
+        @tailrec
+        def step(queue: List[Location], found: Set[Location]): Set[Location] = queue match {
+          case Nil => found
+          case location :: rest =>
+            val next = location.adjacent intersect free diff found
+            step(next.toList ::: rest, found ++ next)
+        }
+
+        step(List(control), Set(control)) contains exit
+      }
+
+      isOpen(state) shouldBe true
+
+      val plate = trap.controls.head
+      val from = (plate.adjacent -- trap.targets find (l => Obstacle.movement(s)(l).isEmpty)).get
+      val beside = edit(state)(LocatableLocationMutation(state.game.player, from)(_))
+      val closed = GameAction(MoveAction(plate))(beside)._1
+      isOpen(closed) shouldBe false
+
+      isOpen(GameAction(UseItemAction(release.id))(teleport(closed, button))._1) shouldBe true
     }
 
     "write saves which can be loaded in every area" in {
