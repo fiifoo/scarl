@@ -680,26 +680,56 @@ Equipment at the end: pressure hull, blast hood, starting gloves, magnet boots, 
 - **The harpoon gun did not carry this game,** though it was the only ranged weapon: 63 shots in the cradle. It is strong with distance and speed.
 - **The ice saw** was tried for the first time by anyone.
 
-### After seven games
+### The author, fifth game, won with two weapons
 
-| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 | Opus 3 | Author 4 |
-|---|---|---|---|---|---|---|---|
-| Result | Died, cradle | Died, cradle | Won | Died, stacks | Won | Won | Died, cradle |
-| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls | Gardens | Gardens |
-| HP lost | 546 | 523 | 244 | 292+ | 210 | 242 | 776 |
-| Kills seen | 57 | 105 | 116 | 47 | 77 | 103 | 113 |
-| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 | 178 | 300 |
-| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule | 103, 4 ampoules | 300, 5 ampoules |
-| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 | 5, 17 | 18, 0 |
-| Coil rifle | No | Yes | Yes | No | No | Yes | No |
-| Harpoon gun | Yes | Yes | Yes | No | No | Yes | Yes |
-| Mirror deflector | No | No | No | No | Yes | Yes | Yes |
-| Fins | Yes | Yes | Yes | No | Yes | Yes | No |
+Seed -1106194464, version `724a8ad`, about 28 minutes, the shortest of all. Route: shaft, gardens, stacks (flooded), cold store, cradle. Won at action 2280
+with 96 HP, 210 materials and five ampoules unused. The last game of the author for now.
 
-- **Difficulty is right:** three wins of seven. The author, knowing the scenario, won two of three and lost the one which was an experiment. Do not change it in general.
-- **All wins had fins,** and both games without them were lost. Two of the games with them were lost too, so fins are not enough alone. This is the clearest
+| Area | Actions | HP lost | Planned | Kills seen | HP for each kill | Heals | Lowest HP | Materials on leaving |
+|---|---|---|---|---|---|---|---|---|
+| Shaft | 349 | 0 | 79 | 7 | 0 | 0 | 100 | 300 |
+| Gardens | 465 | 60 | 124 | 29 | 2.1 | 2 | 62 | 295 |
+| Stacks, flooded | 692 | 68 | 147 | 31 | 2.2 | 3 | 52 | 300 |
+| Cold store | 273 | 75 | 73 | 10 | 7.5 | 2 | 47 | 295 |
+| Cradle | 490 | 154 | 108 | 24 | 6.4 | 5 | 36 | 210 |
+
+Equipment at the end: diving suit, blast hood, ram gauntlets, fins, long pike with the ice saw in the other hand. For sentries another set with the bulkhead plate, and
+splice gloves.
+
+- **One hit, one kill.** 65 hits with the saw in the other hand killed 58 times, 89 %. The other hand adds half of its attack and damage: pike, saw and gauntlets make
+  82 damage, against 52 with the pike and a shield. The price is defence 28 and armor 36, the weakest protection of all wins, and 7 energy for an attack.
+- **It takes patience.** The author waited for enemies to come next to them, 116 turns of waiting. This is what the design asks for: a strong attack with a
+  condition. HP lost was 357, the most of the wins.
+- **Sentries can't be lured,** so they were walked up to with the shield on and hacked: 5 tries, 5 captured. Sentries did 128 of the 357 HP lost, about a third. A captured sentry then
+  shot the first form of the Keeper to death, and took the first attack of the second, which died to two hits.
+- **The first game was an attempt at the same build** and was lost with 546 HP. Knowledge of the scenario made the difference, as the author also says.
+- **Evasive stance was turned on at action 73 and never off.** With such an attack the 20 % less is hardly a price. A minimum of turns would have changed
+  nothing in this game.
+
+### After eight games
+
+| | Author 1 | Opus 1 | Author 2 | Opus 2 | Author 3 | Opus 3 | Author 4 | Author 5 |
+|---|---|---|---|---|---|---|---|---|
+| Result | Died, cradle | Died, cradle | Won | Died, stacks | Won | Won | Died, cradle | Won |
+| Branch | Pump halls | Gardens | Gardens | Pump halls | Pump halls | Gardens | Gardens | Gardens |
+| Main way to fight | Mixed | Shooting | Shooting | Shooting, charges | Hacking, melee | Shooting | Slow and armored | Two weapons |
+| HP lost | 546 | 523 | 244 | 292+ | 210 | 242 | 776 | 357 |
+| Kills seen | 57 | 105 | 116 | 47 | 77 | 103 | 113 | 101 |
+| Arrived in stacks with | 300 materials | 136 | 300 | 99 | 300 | 178 | 300 | 295 |
+| Arrived in cradle with | 214 materials | 39, 4 ampoules | 300, 5 ampoules | | 300, 1 ampoule | 103, 4 ampoules | 300, 5 ampoules | 300, 5 ampoules |
+| Heals, charges | 16, 3 | 9, 11 | 10, 2 | 7, 12 | 5, 4 | 5, 17 | 18, 0 | 12, 0 |
+| Coil rifle | No | Yes | Yes | No | No | Yes | No | No |
+| Harpoon gun | Yes | Yes | Yes | No | No | Yes | Yes | No |
+| Mirror deflector | No | No | No | No | Yes | Yes | Yes | No |
+| Fins | Yes | Yes | Yes | No | Yes | Yes | No | Yes |
+
+- **Difficulty is right:** four wins of eight. The author lost the first try and won three of the four after it. Do not change it in general.
+- **Three clearly different builds have won:** shooting from afar, hacking with defence, and two weapons. The goal "no set wins" is met.
+- **All four wins had fins,** and both games without them were lost. Two of the games with them were lost too, so fins are not enough alone. This is the clearest
   "one item is too good" so far.
-- **Arriving rich in the cradle does not win:** the author came there with 300 materials and five ampoules and used nearly all of it.
+- **Knowing the scenario matters more than the build.** The same idea with two weapons was lost first and won last.
+- **Arriving rich in the cradle does not win alone:** the author came there with 300 materials and five ampoules in game 4 and used nearly all of it.
+- **Ampoules pile up through the gardens:** two wins ended with all five unused.
 - **Candidates for a change,** in this order, none decided. The author wants to decide and make the changes as a whole later, not one by one:
   1. Evasive stance, by the author. See below.
   2. Fins against magnet boots: less defence for fins, for example 5 as the starting boots have, or more for magnet boots.
@@ -741,12 +771,26 @@ off again after any turn. So it can be on for exactly those turns when the playe
   so this is a hint and not a proof.
 - **The same was said of the Iridan scenario:** "too strong with defence 60 or more".
 
+- **Two weapons, the best case for it** according to the author: chance to hit is excellent anyway and the build is squishy, so keeping it on was a
+  no-brainer. Calculated for the fifth game, attack 99 and 79, defence 28 and 33, armor 36:
+
+  | Off, on | Porter | Usher | Bailiff | Sentry | Second form |
+  |---|---|---|---|---|---|
+  | Chance to hit | 87, 84 % | 80, 75 % | 82, 77 % | 87, 84 % | 81, 76 % |
+  | HP lost one to one | 2.1, 2.2 | 1.9, 1.7 | 3.3, 3.4 | 2.5, 2.2 | 14.5, 13.4 |
+  | HP for each attack when not attacking | 5.5, 4.8 | 4.9, 3.3 | 9.7, 7.3 | 7.1, 5.2 | 12.2, 9.4 |
+
+  One to one it is even. The gain comes when waiting, moving and being shot by others, which this build does a lot. So it never costs anything and
+  often helps. The price is a percentage of the attack, which means the least to those who have the most of it.
 **Ways to change it,** not decided. It is a rule of the engine, so it changes the Iridan scenario and the published game too:
 
 1. A minimum of 3 turns, as aim stance has 2. Removes the free switching for a single heal or hack, and makes it a decision. One number.
+   It would not have touched the fifth game of the author, where the stance was on from start to end.
 2. A bigger price or a smaller gain, for example defence +15 %. Needed if it is still always on, as the minimum does nothing to that.
+3. Another kind of price: slower moving, as aim stance has. It would be paid when moving enemies into place or running, which is when the stance is free
+   now, and by all builds alike. Not calculated.
 
-The first one is the smaller change.
+The first one is the smaller change. After the fifth game of the author the second looks like the one which matters, or both together.
 
 ### For making levels in general
 
